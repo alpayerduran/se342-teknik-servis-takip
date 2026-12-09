@@ -1,0 +1,62 @@
+tests/negative_tests.sql sonuçları — PostgreSQL 18.6 · veritabanı: servis_takip · çalıştırma: 2026-12-09 14:28
+
+   test_no   | sonuc | beklenen | gerceklesen |                                            aciklama                                             |                                                    mesaj                                                     
+-------------+-------+----------+-------------+-------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------
+ TC-N1-01    | GEÇTİ | RED      | RED         | Tanımsız durum değeri ile talep açma (BR-01, CHECK status)                                      | BR-01: yeni talep OPENED durumunda açılmalıdır
+ TC-N1-02    | GEÇTİ | RED      | RED         | Var olmayan müşteriye cihaz kaydı (FK customer_id + rol trigger'ı)                              | device: cihaz sahibi CUSTOMER rolünde olmalıdır
+ TC-N1-03    | GEÇTİ | RED      | RED         | Var olmayan cihaz için talep açma (FK device_id)                                                | insert or update on table "service_request" violates foreign key constraint "service_request_device_id_fkey"
+ TC-N1-04    | GEÇTİ | RED      | RED         | Var olmayan teknisyene atama (BR-02, FK technician_id + rol trigger'ı) — talep 8                | BR-02: talep yalnızca TECHNICIAN rolündeki kullanıcıya atanabilir
+ TC-N1-05    | GEÇTİ | RED      | RED         | Var olmayan talep için teklif (FK request_id + teklif trigger'ı)                                | FR-03: talep 999 bulunamadı
+ TC-N1-06    | GEÇTİ | RED      | RED         | Tutarı 0 olan teklif (BR-04, CHECK amount > 0) — talep 6 IN_INSPECTION                          | new row for relation "quote" violates check constraint "quote_amount_check"
+ TC-N1-07    | GEÇTİ | RED      | RED         | Negatif tutarlı teklif (BR-04, CHECK amount > 0) — talep 6                                      | new row for relation "quote" violates check constraint "quote_amount_check"
+ TC-N1-08    | GEÇTİ | RED      | RED         | Geçerli teklifi olan talebe ikinci teklif (BR-04, uq_quote_active + teklif trigger'ı) — talep 5 | FR-03: teklif yalnızca IN_INSPECTION durumundaki talebe verilebilir
+ TC-N1-09    | GEÇTİ | RED      | RED         | Kabul edilmiş teklif olmadan onarıma geçiş (BR-05) — talep 5, teklif PENDING                    | BR-05: kabul edilmiş teklif olmadan onarım başlatılamaz
+ TC-N1-10    | GEÇTİ | RED      | RED         | Durum atlama: OPENED → QUOTED (BR-09) — talep 8                                                 | BR-09: tanımsız durum geçişi (OPENED → QUOTED)
+ TC-N1-11    | GEÇTİ | RED      | RED         | Geri yönde geçiş: IN_REPAIR → QUOTED (BR-09) — talep 4                                          | BR-09: tanımsız durum geçişi (IN_REPAIR → QUOTED)
+ TC-N1-12    | GEÇTİ | RED      | RED         | Reddedilen talebi yeniden açma: CLOSED_REJECTED → OPENED (BR-07) — talep 2                      | BR-07: kapanmış talep değiştirilemez
+ TC-BR-01    | GEÇTİ | RED      | RED         | Müşteri rolündeki kullanıcıya teknisyen ataması (BR-02) — talep 8                               | BR-02: talep yalnızca TECHNICIAN rolündeki kullanıcıya atanabilir
+ TC-BR-02    | GEÇTİ | RED      | RED         | Karara bağlanmış teklifin kararını değiştirme (BR-06) — talep 2, REJECTED                       | BR-06: karara bağlanmış teklif değiştirilemez
+ TC-BR-03    | GEÇTİ | RED      | RED         | Teslim tarihi girilmeden teslim (BR-08) — talep 3, REPAIRED, ödeme alınmış                      | new row for relation "service_request" violates check constraint "chk_request_delivered_at"
+ TC-BR-04    | GEÇTİ | RED      | RED         | İnceleme yapılmamış talebe teklif (FR-03) — talep 7, ASSIGNED                                   | FR-03: teklif yalnızca IN_INSPECTION durumundaki talebe verilebilir
+ TC-BR-05    | GEÇTİ | RED      | RED         | Aynı e-posta ile ikinci kullanıcı (UNIQUE email)                                                | duplicate key value violates unique constraint "app_user_email_key"
+ TC-BR-06    | GEÇTİ | RED      | RED         | Talebe atanmamış teknisyenin incelemeyi başlatması (BR-03) — talep 7, teknisyeni 3              | BR-03/BR-06: kullanıcı 4 bu durum değişikliğini (IN_INSPECTION) yapmaya yetkili değil
+ TC-BR-07    | GEÇTİ | RED      | RED         | Talep sahibi olmayan müşterinin teklifi kabul etmesi (BR-06) — talep 5, sahibi 10               | BR-03/BR-06: kullanıcı 7 bu durum değişikliğini (IN_REPAIR) yapmaya yetkili değil
+ TC-N3-01    | GEÇTİ | RED      | RED         | Geçmiş kaydını güncelleme (BR-10)                                                               | BR-10: durum geçmişi değiştirilemez veya silinemez (UPDATE)
+ TC-N3-02    | GEÇTİ | RED      | RED         | Geçmiş kaydını silme (BR-10)                                                                    | BR-10: durum geçmişi değiştirilemez veya silinemez (DELETE)
+ TC-N3-03    | GEÇTİ | RED      | RED         | Gerçek durumla uyuşmayan geçmiş kaydı ekleme (BR-10) — talep 8 OPENED                           | BR-10: new_status (ASSIGNED) talebin güncel durumuyla (OPENED) aynı olmalıdır
+ TC-N3-04    | GEÇTİ | RED      | RED         | Önceki değişiklik geçmişe yazılmadan yeni geçiş (BR-10) — talep 4 IN_REPAIR                     | BR-10: önceki durum değişikliği status_history tablosuna yazılmamış
+ TC-N3-05    | GEÇTİ | RED      | RED         | Geçmiş kaydı yazılmadan durum değişikliğini tamamlama — COMMIT denetimi (BR-10) — talep 7       | BR-10: talep 7 için IN_INSPECTION durumu status_history tablosuna yazılmadı
+ TC-N3-06    | GEÇTİ | RED      | RED         | Geçmiş tablosunu tamamen boşaltma: TRUNCATE (BR-10)                                             | BR-10: durum geçmişi değiştirilemez veya silinemez (TRUNCATE)
+ TC-N1-S2-01 | GEÇTİ | KABUL    | KABUL       | Talep 8'in teknisyen 5'e atanması (T1) ve geçmiş kaydı                                          | başarılı
+ TC-N1-S2-02 | GEÇTİ | KABUL    | KABUL       | Talep 6 için geçerli teklif ve QUOTED geçişi (T3)                                               | başarılı
+ TC-N1-S2-03 | GEÇTİ | KABUL    | KABUL       | Talep 5 sahibinin teklifi kabul etmesi ve onarıma geçiş (T4, BR-05)                             | başarılı
+ TC-N1-S2-04 | GEÇTİ | KABUL    | KABUL       | Talep 3'ün ödemesi alınıp teslim tarihiyle teslimi (T7, BR-08, BR-13)                           | başarılı
+ TC-N1-S2-05 | GEÇTİ | KABUL    | KABUL       | Yeni müşterinin talep açması ve açılış kaydı (T0, BR-01)                                        | başarılı
+ TC-09-01    | GEÇTİ | KABUL    | KABUL       | Talep 7'nin teknisyen 3'ten 5'e gerekçeyle yeniden atanması                                     | başarılı
+ TC-09-02    | GEÇTİ | RED      | RED         | Atama kaydı yazılmadan yeniden atama — COMMIT denetimi (BR-12) — talep 7                        | BR-12: talep 7 için yeniden atama assignment_history tablosuna yazılmadı
+ TC-09-03    | GEÇTİ | RED      | RED         | Teklif verilmiş talebi yeniden atama (BR-12) — talep 5 QUOTED                                   | BR-12: yeniden atama yalnızca ASSIGNED veya IN_INSPECTION durumunda, durum değişmeden yapılabilir
+ TC-09-04    | GEÇTİ | RED      | RED         | Yeniden atamayı teknisyenin kaydetmesi (BR-12, yalnızca servis görevlisi) — talep 7             | BR-12: yeniden atamayı yalnızca servis görevlisi yapabilir
+ TC-09-05    | GEÇTİ | RED      | RED         | Gerekçesiz yeniden atama kaydı (CHECK reason) — talep 7                                         | new row for relation "assignment_history" violates check constraint "assignment_history_reason_check"
+ TC-09-06    | GEÇTİ | RED      | RED         | Atama geçmişini tamamen boşaltma: TRUNCATE (BR-12, B-07)                                        | assignment_history: kayıt değiştirilemez veya silinemez (TRUNCATE)
+ TC-10-01    | GEÇTİ | KABUL    | KABUL       | Talep 5 teklifinin revize edilmesi: sürüm 1 SUPERSEDED, sürüm 2 PENDING                         | başarılı
+ TC-10-02    | GEÇTİ | RED      | RED         | Yeni sürüm verilmeden teklifi SUPERSEDED yapma — COMMIT denetimi (BR-14) — talep 5              | BR-14: talep 5 için revize teklif (sürüm 2) verilmedi
+ TC-10-03    | GEÇTİ | RED      | RED         | Talebe atanmamış teknisyenin revize teklif vermesi (BR-03) — talep 5, teknisyeni 3              | BR-03: teklifi yalnızca talebe atanmış teknisyen verebilir
+ TC-10-04    | GEÇTİ | RED      | RED         | Bekleyen teklifin tutarını yerinde değiştirme (BR-14) — talep 5                                 | BR-14: teklif içeriği değiştirilemez; revize teklif yeni sürüm olarak verilir
+ TC-10-05    | GEÇTİ | RED      | RED         | Üçüncü sürümden sonra yeniden revizyon (BR-14, en fazla 3 sürüm) — talep 9                      | BR-14: bir talep için en fazla 3 teklif sürümü verilebilir
+ TC-11-01    | GEÇTİ | KABUL    | KABUL       | T1 sonrası müşteriye ve teknisyene bildirim oluşması — talep 8                                  | başarılı
+ TC-11-02    | GEÇTİ | KABUL    | KABUL       | Bildirimin okundu olarak işaretlenmesi                                                          | başarılı
+ TC-11-03    | GEÇTİ | RED      | RED         | Bildirim metnini değiştirme (FR-11)                                                             | FR-11: bildirimde yalnızca okundu zamanı bir kez girilebilir
+ TC-12-01    | GEÇTİ | RED      | RED         | Ödeme alınmadan teslim (BR-13) — talep 3 REPAIRED                                               | BR-13: ödeme alınmadan cihaz teslim edilemez
+ TC-12-02    | GEÇTİ | RED      | RED         | Kabul edilen tekliften farklı tutarda ödeme (BR-13) — talep 3, teklif 1.350 TL                  | BR-13: ödeme tutarı (1000.00) kabul edilen teklif tutarına (1350.00) eşit olmalıdır
+ TC-12-03    | GEÇTİ | RED      | RED         | Onarımı bitmemiş talep için ödeme (BR-13) — talep 4 IN_REPAIR                                   | BR-13: ödeme yalnızca REPAIRED durumundaki talep için alınabilir
+ TC-12-04    | GEÇTİ | RED      | RED         | Ödemeyi müşterinin kaydetmesi (BR-13, yalnızca servis görevlisi) — talep 3                      | BR-13: ödemeyi yalnızca servis görevlisi alabilir
+ TC-12-05    | GEÇTİ | RED      | RED         | Tanımsız ödeme yöntemi (CHECK method) — talep 3                                                 | new row for relation "payment" violates check constraint "payment_method_check"
+ TC-12-06    | GEÇTİ | RED      | RED         | Ödeme kaydını silme (denetim izi)                                                               | payment: kayıt değiştirilemez veya silinemez (DELETE)
+ TC-12-07    | GEÇTİ | RED      | RED         | Ödeme tablosunu tamamen boşaltma: TRUNCATE (BR-13, B-07)                                        | payment: kayıt değiştirilemez veya silinemez (TRUNCATE)
+ TC-13-01    | GEÇTİ | KABUL    | KABUL       | İş yükü raporunun Sorgu 1 ile tutarlı olması (teknisyen 3: 3 açık talep)                        | başarılı
+ TC-13-02    | GEÇTİ | RED      | RED         | Yöneticiye talep atanması (BR-02, MANAGER teknisyen değildir) — talep 8                         | BR-02: talep yalnızca TECHNICIAN rolündeki kullanıcıya atanabilir
+
+ gecen | kalan | toplam 
+-------+-------+--------
+    53 |     0 |     53
+

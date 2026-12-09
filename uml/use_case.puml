@@ -1,0 +1,85 @@
+@startuml use_case
+' Metin kaynağı: use_case.py ile aynı modeli tanımlar (teslim edilen görsel use_case.py ile üretilir).
+!pragma layout smetana
+left to right direction
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam actorStyle default
+skinparam actor {
+  BorderColor #1F2937
+  BackgroundColor white
+}
+skinparam usecase {
+  BorderColor #1F3A5F
+  BackgroundColor #EEF4FB
+  ArrowColor #1F2937
+}
+skinparam rectangle {
+  BorderColor #1F3A5F
+  BorderThickness 1.5
+  FontStyle bold
+}
+skinparam ArrowColor #1F2937
+skinparam ArrowFontSize 11
+
+title Teknik Servis ve Tamir Takip Sistemi — Use Case Diyagramı
+
+actor "Müşteri" as MUS
+actor "Servis Görevlisi" as SG
+actor "Teknisyen" as TEK
+actor "Servis Yöneticisi" as YON
+
+rectangle "Teknik Servis ve Tamir Takip Sistemi" {
+  usecase "UC-01\nServis talebi aç" as UC01
+  usecase "UC-05\nFiyat teklifine karar ver\n(kabul / ret)" as UC05
+  usecase "UC-08\nDurum geçmişini görüntüle" as UC08
+  usecase "UC-02\nTalebi teknisyene ata" as UC02
+  usecase "UC-07\nCihazı teslim et" as UC07
+  usecase "UC-09\nTeknisyene atanmış\naçık talepleri listele" as UC09
+  usecase "UC-10\nKarar bekleyen\nteklifleri listele" as UC10
+  usecase "UC-03\nCihazı incele" as UC03
+  usecase "UC-04\nFiyat teklifi hazırla" as UC04
+  usecase "UC-06\nOnarımı tamamla" as UC06
+  usecase "UC-11\nDurum değişikliğini kaydet" as UC11
+  usecase "UC-12\nCihazı kaydet" as UC12
+  usecase "UC-13\nTalebi yeniden ata" as UC13
+  usecase "UC-14\nTeklifi revize et" as UC14
+  usecase "UC-15\nBildirimleri görüntüle" as UC15
+  usecase "UC-16\nÖdemeyi kaydet" as UC16
+  usecase "UC-17\nYönetici raporlarını\ngörüntüle" as UC17
+}
+
+MUS -- UC01
+MUS -- UC05
+MUS -- UC08
+MUS -- UC15
+
+SG -- UC02
+SG -- UC07
+SG -- UC08
+SG -- UC09
+SG -- UC10
+SG -- UC13
+SG -- UC16
+
+UC03 -- TEK
+UC04 -- TEK
+UC06 -- TEK
+UC09 -- TEK
+UC14 -- TEK
+UC15 -- TEK
+
+UC17 -- YON
+
+UC01 ..> UC11 : <<include>>
+UC02 ..> UC11 : <<include>>
+UC05 ..> UC11 : <<include>>
+UC07 ..> UC11 : <<include>>
+UC03 ..> UC11 : <<include>>
+UC04 ..> UC11 : <<include>>
+UC06 ..> UC11 : <<include>>
+UC12 ..> UC01 : <<extend>>\n[cihaz sistemde kayıtlı değil]
+
+@enduml

@@ -1,0 +1,168 @@
+@startuml erd
+' Teknik Servis ve Tamir Takip Sistemi — ERD (Crow's Foot / Information Engineering gösterimi)
+' PK = birincil anahtar, FK = yabancı anahtar, * = NOT NULL
+!pragma layout smetana
+skinparam dpi 200
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam linetype ortho
+skinparam nodesep 80
+skinparam ranksep 90
+skinparam class {
+  BorderColor #1F3A5F
+  BackgroundColor white
+  HeaderBackgroundColor #DCE7F5
+  ArrowColor #1F2937
+  FontStyle bold
+  AttributeFontSize 11
+}
+skinparam legendFontSize 11
+skinparam legendBorderColor #9CA3AF
+skinparam legendBackgroundColor #FAFAFA
+hide circle
+hide methods
+hide stereotypes
+
+title Teknik Servis ve Tamir Takip Sistemi — Varlık–İlişki Diyagramı (ERD)
+
+entity "app_user" as U {
+  * <b>user_id</b> : INTEGER  <<PK>>
+  --
+  * full_name : VARCHAR(100)
+  * email : VARCHAR(120)  <<UNIQUE>>
+    phone : VARCHAR(20)
+  * role : VARCHAR(20)  <<CHECK>>
+    {CUSTOMER, SERVICE_AGENT, TECHNICIAN, MANAGER}
+  * created_at : TIMESTAMP
+}
+
+entity "device" as D {
+  * <b>device_id</b> : INTEGER  <<PK>>
+  --
+  * <i>customer_id</i> : INTEGER  <<FK>>
+  * device_type : VARCHAR(40)
+  * brand : VARCHAR(40)
+  * model : VARCHAR(60)
+  * serial_no : VARCHAR(60)  <<UNIQUE>>
+}
+
+entity "service_request" as SR {
+  * <b>request_id</b> : INTEGER  <<PK>>
+  --
+  * <i>device_id</i> : INTEGER  <<FK>>
+    <i>technician_id</i> : INTEGER  <<FK>>
+  * fault_description : TEXT
+  * status : VARCHAR(20)  <<CHECK>>
+    {OPENED, ASSIGNED, IN_INSPECTION, QUOTED,
+     IN_REPAIR, REPAIRED, DELIVERED, CLOSED_REJECTED}
+  * created_at : TIMESTAMP
+    delivered_at : TIMESTAMP
+}
+
+entity "quote" as Q {
+  * <b>quote_id</b> : INTEGER  <<PK>>
+  --
+  * <i>request_id</i> : INTEGER  <<FK>>
+  * version : SMALLINT  <<CHECK>> (1–3)
+  * <i>created_by</i> : INTEGER  <<FK>>
+  * amount : NUMERIC(10,2)  <<CHECK>> (> 0)
+  * description : TEXT
+  * estimated_days : INTEGER  <<CHECK>> (> 0)
+  * status : VARCHAR(10)  <<CHECK>>
+    {PENDING, ACCEPTED, REJECTED, SUPERSEDED}
+  * created_at : TIMESTAMP
+    decided_at : TIMESTAMP
+}
+
+entity "status_history" as SH {
+  * <b>history_id</b> : INTEGER  <<PK>>
+  --
+  * <i>request_id</i> : INTEGER  <<FK>>
+    old_status : VARCHAR(20)
+  * new_status : VARCHAR(20)
+  * <i>changed_by</i> : INTEGER  <<FK>>
+  * changed_at : TIMESTAMP
+}
+
+entity "assignment_history" as AH {
+  * <b>assignment_id</b> : INTEGER  <<PK>>
+  --
+  * <i>request_id</i> : INTEGER  <<FK>>
+  * <i>old_technician_id</i> : INTEGER  <<FK>>
+  * <i>new_technician_id</i> : INTEGER  <<FK>>
+  * <i>changed_by</i> : INTEGER  <<FK>>
+  * changed_at : TIMESTAMP
+  * reason : TEXT
+}
+
+entity "payment" as P {
+  * <b>payment_id</b> : INTEGER  <<PK>>
+  --
+  * <i>request_id</i> : INTEGER  <<FK, UNIQUE>>
+  * amount : NUMERIC(10,2)  <<CHECK>> (> 0)
+  * method : VARCHAR(10)  <<CHECK>>
+    {CASH, CARD, TRANSFER}
+  * <i>received_by</i> : INTEGER  <<FK>>
+  * paid_at : TIMESTAMP
+}
+
+entity "notification" as N {
+  * <b>notification_id</b> : INTEGER  <<PK>>
+  --
+  * <i>user_id</i> : INTEGER  <<FK>>
+  * <i>request_id</i> : INTEGER  <<FK>>
+  * event : VARCHAR(20)  <<CHECK>>
+    {STATUS_CHANGED, ASSIGNED, REASSIGNED,
+     QUOTE_READY, QUOTE_REVISED, PAYMENT_RECEIVED}
+  * message : TEXT
+  * created_at : TIMESTAMP
+    read_at : TIMESTAMP
+}
+
+U  ||--o{ D  : "sahibidir\n(müşteri)"
+D  ||--o{ SR : "için açılır"
+U  |o--o{ SR : "atanır\n(teknisyen)"
+SR ||--o{ Q  : "fiyat teklifi\n(sürümler)"
+U  ||--o{ Q  : "hazırlar\n(teknisyen)"
+SR ||--|{ SH : "durum geçmişi"
+U  ||--o{ SH : "değiştirir"
+SR ||--o| P  : "ödeme"
+U  ||--o{ P  : "tahsil eder"
+SR ||--o{ N  : "bildirim\n(talep)"
+U  ||--o{ N  : "alır"
+SR ||--o{ AH : "yeniden atama"
+U  ||--o{ AH : "eski / yeni teknisyen,\ndeğiştiren"
+
+Q  -[hidden]right- AH
+AH  -[hidden]right- SH
+SH  -[hidden]right- P
+P  -[hidden]right- N
+
+legend bottom left
+  <b>Gösterim</b>
+  <b>PK</b> birincil anahtar · <b>FK</b> yabancı anahtar (<i>italik</i>) · ● NOT NULL
+  İlişki uçları (crow's foot): iki dik çizgi = tam olarak bir · çember + çizgi = sıfır veya bir
+  çember + karga ayağı = sıfır veya çok · çizgi + karga ayağı = bir veya çok
+  
+  <b>Tablo düzeyi kısıtlar ve trigger'lar</b>
+  service_request: status = DELIVERED ise delivered_at NOT NULL (BR-08)
+  service_request: technician_id yalnızca role = TECHNICIAN kullanıcıyı gösterebilir — trigger (BR-02)
+  service_request: IN_REPAIR geçişi için ACCEPTED teklif şartı — trigger (BR-05)
+  service_request: yalnızca geçiş tablosundaki (T0–T7) durum geçişlerine izin — trigger (BR-09)
+  quote: status = PENDING ise decided_at NULL, değilse NOT NULL (BR-06); UNIQUE (request_id, version)
+  quote: talep başına tek etkin teklif — kısmi UNIQUE indeks uq_quote_active (status <> SUPERSEDED); en fazla 3 sürüm (BR-04, BR-14)
+  quote: created_by talebin teknisyeni olmalı; revizyon önceki sürümü SUPERSEDED yapar — trigger (BR-03, BR-14)
+  service_request: teknisyen değişikliği yalnızca ASSIGNED / IN_INSPECTION'da ve assignment_history kaydıyla — trigger (BR-12)
+  service_request: DELIVERED geçişi için payment kaydı şartı — trigger (BR-13)
+  payment: tutar ACCEPTED teklife eşit, talep REPAIRED olmalı — trigger (BR-13)
+  notification: durum, atama, revizyon ve ödeme olaylarında trigger ile üretilir; yalnızca read_at bir kez güncellenebilir (FR-11)
+  assignment_history, payment: UPDATE / DELETE engelli (denetim kaydı)
+  status_history: durum değişikliğiyle aynı transaction'da yazılır; tutarlılık ve yetki denetimi — trigger (BR-10)
+  status_history: kaydı eksik durum değişikliği COMMIT edilemez (ertelenmiş trigger); UPDATE / DELETE / TRUNCATE engelli (BR-10)
+  device.customer_id: role = CUSTOMER kullanıcıyı gösterir; status_history.changed_by: işlemi yapan kullanıcı
+  assignment_history: U ile ilişki üç ayrı FK'dir (old_technician_id, new_technician_id, changed_by)
+endlegend
+
+@enduml

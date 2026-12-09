@@ -1,0 +1,156 @@
+@startuml sequence
+' Teknik Servis ve Tamir Takip Sistemi — Sequence Diyagramı
+' Kapsam: servis talebinin açılmasından müşterinin fiyat teklifi kararına kadar (kabul ve ret yolları).
+' v1.1: bu aralıkta kalan yeniden atama (FR-09), teklif revizyonu (FR-10) ve bildirimler (FR-11) eklendi.
+' Durum adları gereksinimler.md Bölüm 2.2 ile birebir aynıdır.
+' Gösterim: senkron çağrı = düz çizgi + dolu ok, dönüş = kesikli çizgi, alt = koşullu alternatif.
+
+autonumber "<b>00"
+hide footbox
+skinparam dpi 200
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam sequence {
+  ArrowColor #1F2937
+  ArrowThickness 1.1
+  LifeLineBorderColor #6B7280
+  LifeLineBackgroundColor #EEF4FB
+  ParticipantBorderColor #1F3A5F
+  ParticipantBackgroundColor #EEF4FB
+  ParticipantFontStyle bold
+  ActorBorderColor #1F2937
+  ActorBackgroundColor white
+  ActorFontStyle bold
+  GroupBorderColor #1F3A5F
+  GroupBorderThickness 1.4
+  GroupBackgroundColor #DCE7F5
+  GroupHeaderFontStyle bold
+  DividerBackgroundColor #F3F4F6
+  DividerBorderColor #9CA3AF
+  DividerFontStyle bold
+}
+skinparam database {
+  BorderColor #1F3A5F
+  BackgroundColor #EEF4FB
+  FontStyle bold
+}
+skinparam note {
+  BorderColor #B45309
+  BackgroundColor #FFF7E6
+  FontSize 11
+}
+
+title Teknik Servis ve Tamir Takip Sistemi — Sequence Diyagramı\n<size:12>Servis talebinin açılmasından müşterinin fiyat teklifi kararına kadar (FR-01 … FR-05, FR-07; v1.1: FR-09 … FR-11)</size>
+
+actor "Müşteri" as MUS
+actor "Servis Görevlisi" as SG
+actor "Teknisyen" as TEK
+participant "Servis Takip\nSistemi" as SYS
+database "Veritabanı" as DB
+
+== 1. Servis talebinin açılması (FR-01) ==
+MUS -> SYS ++ : servisTalebiAç(cihazBilgisi, arızaAçıklaması)
+opt cihaz sistemde kayıtlı değil
+  SYS -> DB : INSERT device\n(customer_id, tür, marka, model, seri no)
+end
+SYS -> DB : INSERT service_request\n(device_id, status = OPENED)
+SYS -> DB : INSERT status_history\n(NULL → OPENED, müşteri, now)
+note right of DB
+  Her durum değişikliği ve onun status_history
+  kaydı tek bir transaction içinde yazılır
+  (4. bölümde açıkça gösterilmiştir).
+  Trigger: kayıt talebin güncel durumuyla ve
+  işlemi yapanın yetkisiyle tutarlı olmalıdır;
+  kayıt eksikse COMMIT reddedilir; geçmiş
+  değiştirilemez ve silinemez (BR-10).
+end note
+SYS --> MUS -- : talep numarası (requestId)
+
+== 2. Talebin teknisyene atanması ve yeniden atama (FR-02, FR-09) ==
+SG -> SYS ++ : teknisyeneAta(requestId, technicianId)
+SYS -> DB ++ : SELECT rol, durum
+return rol = TECHNICIAN, status = OPENED
+SYS -> DB : UPDATE service_request\n(technician_id, status = ASSIGNED)
+SYS -> DB : INSERT status_history\n(OPENED → ASSIGNED, görevli, now)
+note right of DB
+  Bildirim trigger'ları (FR-11): teknisyene ASSIGNED,
+  müşteriye STATUS_CHANGED bildirimi yazılır.
+  Sonraki her durum değişikliğinde müşteri
+  aynı şekilde bilgilendirilir.
+end note
+SYS --> SG -- : atama tamamlandı
+
+opt teknisyen değiştirilecek (FR-09; yalnızca ASSIGNED / IN_INSPECTION)
+  SG -> SYS ++ : yenidenAta(requestId, yeniTeknisyenId, gerekçe)
+  SYS -> DB : UPDATE service_request\n(technician_id = yeni; durum değişmez)
+  SYS -> DB : INSERT assignment_history\n(eski → yeni teknisyen, görevli, now, gerekçe)
+  note right of DB
+    Ertelenmiş trigger: atama kaydı yazılmazsa
+    COMMIT reddedilir (BR-12).
+    Yeni teknisyene REASSIGNED bildirimi.
+  end note
+  SYS --> SG -- : yeniden atama tamamlandı
+end
+
+== 3. İnceleme, fiyat teklifi ve revizyon (FR-03, FR-10) ==
+TEK -> SYS ++ : incelemeyiBaşlat(requestId)
+SYS -> SYS : atanan teknisyen mi? (BR-03)
+SYS -> DB : UPDATE service_request (status = IN_INSPECTION)
+SYS -> DB : INSERT status_history\n(ASSIGNED → IN_INSPECTION, teknisyen, now)
+SYS --> TEK -- : inceleme başladı
+
+TEK -> SYS ++ : teklifOluştur(requestId, tutar, açıklama, tahminiSüre)
+SYS -> SYS : tutar > 0 ve talebin teklifi yok mu? (BR-04)
+SYS -> DB : INSERT quote\n(version = 1, status = PENDING)
+SYS -> DB : UPDATE service_request (status = QUOTED)
+SYS -> DB : INSERT status_history\n(IN_INSPECTION → QUOTED, teknisyen, now)
+SYS --> TEK -- : teklif kaydedildi (quoteId)
+
+opt teklif revize edilecek (FR-10; talep QUOTED, teklif PENDING, en fazla 3 sürüm)
+  TEK -> SYS ++ : teklifiRevizeEt(quoteId, yeniTutar, açıklama, tahminiSüre)
+  SYS -> DB : UPDATE quote (status = SUPERSEDED)
+  SYS -> DB : INSERT quote\n(version + 1, status = PENDING)
+  note right of DB
+    İki yazım aynı transaction'dadır; yeni sürüm
+    yoksa COMMIT reddedilir (BR-14). Talep QUOTED
+    kalır; müşteriye QUOTE_REVISED bildirimi.
+  end note
+  SYS --> TEK -- : revize teklif kaydedildi
+end
+
+== 4. Müşterinin teklifi incelemesi ve kararı (FR-04, FR-05) ==
+MUS -> SYS ++ : teklifiGörüntüle(requestId)
+SYS -> DB ++ : SELECT quote (status = PENDING)
+return teklif (tutar, açıklama, tahminiSüre)
+SYS --> MUS -- : teklif ayrıntıları
+
+MUS -> SYS ++ : teklifeKararVer(quoteId, karar)
+SYS -> SYS : talebin sahibi mi ve teklif PENDING mi? (BR-06)
+
+alt karar = KABUL
+  SYS -> DB ++ : BEGIN TRANSACTION
+  SYS -> DB : UPDATE quote (status = ACCEPTED, decided_at = now)
+  SYS -> DB : UPDATE service_request (status = IN_REPAIR)
+  note right of DB
+    Trigger: talebin ACCEPTED teklifi
+    yoksa IN_REPAIR geçişi
+    reddedilir (BR-05)
+  end note
+  SYS -> DB : INSERT status_history\n(QUOTED → IN_REPAIR, müşteri, now)
+  SYS -> DB : COMMIT
+  return işlem başarılı
+  SYS --> MUS : teklif kabul edildi, onarım başladı
+else karar = RET
+  SYS -> DB ++ : BEGIN TRANSACTION
+  SYS -> DB : UPDATE quote (status = REJECTED, decided_at = now)
+  SYS -> DB : UPDATE service_request (status = CLOSED_REJECTED)
+  SYS -> DB : INSERT status_history\n(QUOTED → CLOSED_REJECTED, müşteri, now)
+  SYS -> DB : COMMIT
+  return işlem başarılı
+  SYS --> MUS : teklif reddedildi, talep kapatıldı (onarım yapılmaz)
+end
+deactivate SYS
+
+@enduml
