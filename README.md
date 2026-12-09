@@ -42,7 +42,7 @@ Karar toplantısı (roller, durum modeli, iş kuralları) ve statik incelemenin 
 | `veritabani/sorgu_ciktilari/` | Kaydedilmiş çıktılar (aşağıya bakın) |
 | `veritabani/test_ekran_goruntuleri/` | Test çıktılarının ekran görüntüleri (gerçek PowerShell penceresi): `calistir.py` çalıştırması, 53/53 negatif test, NFR-02 performans testi (2 parça), Sorgu 1 ve 2 |
 | `statik_inceleme.md`, `statik_inceleme/` | Statik test raporu: 4 yöntem, kontrol listesi, 9 bulgu (B-01…B-06; v1.1 ek incelemesi B-07…B-09) ve önce/sonra kanıtları |
-| `llm_kullanim_kaydi.md` | LLM kullanım kaydı (SVATMP-29): her kullanımda istenen, LLM çıktısı, doğrulama ve yapılan düzeltmeler (L-01…L-15) |
+| `llm_kullanim_kaydi.md` | LLM kullanım kaydı (SVATMP-29): her kullanımda istenen, LLM çıktısı, doğrulama ve yapılan düzeltmeler (L-01…L-16) |
 | `tools/plantuml.jar` | Diyagramları yeniden üretmek için PlantUML |
 
 ## Veritabanı
@@ -140,7 +140,7 @@ Kaydedilmiş çıktı: `veritabani/sorgu_ciktilari/sorgu_ciktilari.txt`
 |-------|-------|-------|
 | `tests/negative_tests.sql` | 53/53 test geçti (NFR-01 yetki/geçerlilik, iş kuralları, NFR-03 geçmiş bütünlüğü, v1.1: TC-09…13) | `sorgu_ciktilari/negatif_test_ciktilari.txt` |
 | `queries.sql` NFR-03 kontrolü | 10 talebin 10'u tutarlı (`UYGUN`) | `sorgu_ciktilari/sorgu_ciktilari.txt` |
-| `tests/performance_test.sql` | 10.010 talepte Sorgu 1 ortalama ≈1,8 ms, Sorgu 2 ≈5,6 ms (ölçüt: < 1 sn). Plan, `idx_request_technician_status` ve `idx_quote_status_created` indekslerini kullanıyor. | `sorgu_ciktilari/performans_test_ciktisi.txt` |
+| `tests/performance_test.sql` | 10.010 talepte Sorgu 1 ortalama ≈1,6 ms, Sorgu 2 ≈4,7 ms (ölçüt: < 1 sn). Plan, `idx_request_technician_status` ve `idx_quote_status_created` indekslerini kullanıyor. | `sorgu_ciktilari/performans_test_ciktisi.txt` |
 
 Süreler bilgisayara göre değişir; ölçüt yalnızca 1 saniyenin altında kalmasıdır.
 

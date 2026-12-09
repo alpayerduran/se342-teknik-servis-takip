@@ -77,7 +77,7 @@ Teknik Servis ve Tamir Takip Sistemi – SE 342 Vize Projesi
 | **Doğrulama** | LLM'in yazdıkları vize senaryosu ve SRS ile karşılaştırıldı. Senaryo bu özelliklerden hiçbirini istemiyor. |
 | **Düzeltme** | Beş özelliğin hiçbiri teslim edilen sürüme alınmadı. SRS'te bunlar açıkça dışarıda bırakıldı: (1) V-02 "vize kapsamında yeniden atama yoktur"; (2) V-03 ve BR-04 "bir talep için tek teklif"; (3) Kapsam dışı: "SMS / e-posta bildirimleri"; (4) Kapsam dışı: "Online ödeme, faturalama ve muhasebe"; (5) Sistemde yönetici rolü yok, roller yalnızca Müşteri, Servis Görevlisi ve Teknisyen. Şemada bunlara ait tablo ya da alan yok. |
 
-> **L-09…L-15:** Aynı araç (Claude, Claude masaüstü uygulaması – Code), 09.12.2026. Kullanan: **Alpay Erduran**. Bu kayıtlar ayrı bir çalışma oturumunda tutuldu; L-01…L-08 değiştirilmedi.
+> **L-09…L-16:** Aynı araç (Claude, Claude masaüstü uygulaması – Code), 09.12.2026. Kullanan: **Alpay Erduran**. Bu kayıtlar ayrı bir çalışma oturumunda tutuldu; L-01…L-08 değiştirilmedi.
 
 ### L-09 · Statik inceleme raporunun hazırlanması
 | | |
@@ -134,6 +134,14 @@ Teknik Servis ve Tamir Takip Sistemi – SE 342 Vize Projesi
 | **LLM çıktısı** | v1.1 eklemeleri (FR-09…13) K-01…K-10 kontrol listesiyle incelendi; `statik_inceleme.md` Bölüm 5'e 3 bulgu yazıldı: B-07 `assignment_history` ve `payment` tabloları TRUNCATE ile boşaltılabiliyordu; B-08 sequence diyagramı yeniden atama, teklif revizyonu ve bildirim adımlarını göstermiyordu; B-09 12 test izlenebilirlik matrisinde yoktu. Düzeltmeler: iki TRUNCATE trigger'ı ve TC-09-06, TC-12-07 testleri; mevcut sequence diyagramına iki `opt` parçası ve bildirim notları (mesaj 01–50); SRS'teki mesaj numaraları ve test aralıkları. |
 | **Doğrulama** | `calistir.py`: 53/53 negatif test geçti (yeni iki test dahil), NFR-03 10/10, 2/2 sorgu 1 saniyenin altında. Diyagram PlantUML ile hatasız üretildi ve parça parça gözle kontrol edildi. SRS'teki her mesaj numarası yeni diyagramla tek tek karşılaştırıldı. |
 | **Düzeltme** | LLM ilk raporunda v1.1 için ikinci bir sequence diyagramı önerdi; ekip diyagramın tek kalmasını istedi, bu yüzden yeni adımlar mevcut diyagrama eklendi. Bölüm 1–4'teki B-01…B-06 ve "30/30" gibi değerler o anın kaydı olduğu için değiştirilmedi. |
+
+### L-16 · GitHub reposu, veritabanı dökümü ve test ekran görüntüleri
+| | |
+|---|---|
+| **İstenen** | Projenin hocayla paylaşılacak bir GitHub reposuna konması; hocanın istediği veritabanı dosyasının eklenmesi; test çıktılarının ekran görüntüsü olarak eklenmesi. |
+| **LLM çıktısı** | Yerel git deposu kuruldu (iç planlama notu `YOL_HARITASI.md` `.gitignore` ile dışarıda bırakıldı), private GitHub reposu açılıp proje gönderildi. `pg_dump` ile `veritabani/servis_takip_dump.sql` alındı ve README'ye geri yükleme komutu yazıldı. `calistir.py` gerçek bir PowerShell penceresinde çalıştırıldı; pencerelerin ekran görüntüleri `veritabani/test_ekran_goruntuleri/` klasörüne kondu (5 görsel). Değişen dosyalar Jira'daki ilgili görevlere yüklendi. |
+| **Doğrulama** | Döküm boş bir veritabanına geri yüklendi: 10 talep, 44 geçmiş kaydı, 8 tablo, 23 trigger (asıl veritabanıyla aynı). Yerel dal ile GitHub'daki dal aynı commit'te. Her ekran görüntüsü açılıp çıktı dosyasıyla karşılaştırıldı: 53/53 negatif test, NFR-02 ortalamaları ≈1,6 ms ve ≈4,7 ms. |
+| **Düzeltme** | LLM ilk denemede ekran görüntüsü almak yerine çıktı metinlerini terminal görünümünde çizdi ve görsellere gerçekte yazılmamış bir PowerShell komut satırı ile pencere başlığı ekledi. Ekip çıktıların nereden alındığını sorunca bu ortaya çıktı. Görseller, testler gerçek konsol penceresinde yeniden çalıştırılarak alınan ekran görüntüleriyle değiştirildi; çıktı dosyaları da bu çalıştırmaya (09.12.2026 15:18) ait olanlarla güncellendi. README ve sunumdaki performans değerleri yeni ölçüme göre düzeltildi. |
 
 ---
 
