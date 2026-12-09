@@ -149,4 +149,6 @@ Teknik Servis ve Tamir Takip Sistemi – SE 342 Vize Projesi
 
 **L-06:** LLM «extend» ilişkisini diyagrama ve belgelere doğru ekledi, ama Jira kaydını güncellemeyi atladı. Ekip, Jira açıklamasını diyagramla karşılaştırırken bu tutarsızlığı yakaladı ve düzeltti. Bu örnek, LLM çıktısının teslimden önce belgeler arası tutarlılık açısından kontrol edildiğini gösteriyor.
 
+**L-12:** LLM'in yazdığı ERD etiket denetimi "çakışma yok" dedi, ama görsel kontrolde bir etiketin çizginin altında kaldığı görüldü. Denetimdeki yazı yüksekliği hesabı düzeltildi ve yerleşim yeniden seçildi. Bu örnek, LLM'in yazdığı otomatik denetimin sonucuna da gözle kontrol etmeden güvenilmediğini gösteriyor.
+
 **L-08 (alternatif):** LLM'e beş ek özellik yazdırıldı. Ekip bunları senaryoyla karşılaştırınca kapsam dışında kaldığını gördü ve teslime almadı. Bu kararlar SRS'teki varsayımlarda (V-02, V-03) ve kapsam dışı listesinde kayıtlı.
