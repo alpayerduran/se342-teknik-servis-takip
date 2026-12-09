@@ -5,7 +5,7 @@ Teknik Servis ve Tamir Takip Sistemi – SE 342 Vize Projesi
 | | |
 |---|---|
 | **Kullanılan araç** | Claude (Anthropic), Claude masaüstü uygulaması (Code) |
-| **Kullanan** | Bıra Cengiz Derin |
+| **Kullanan** | Cengiz Derin |
 | **Tarih** | 09.12.2026 |
 | **İlke** | LLM'in her çıktısı çalıştırılarak, dosyalarla karşılaştırılarak veya gözle incelenerek kontrol edildi. Kontrol edilmeyen çıktı teslime girmedi. |
 

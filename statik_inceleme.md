@@ -3,7 +3,7 @@
 
 | | |
 |---|---|
-| **Ekip** | Alpay Erduran · Bıra Cengiz Derin |
+| **Ekip** | Alpay Erduran · Cengiz Derin |
 | **Tarih** | 9 Aralık 2026 |
 | **İncelenen belgeler** | `gereksinimler.md` v0.1, `uml/use_case.png`, `uml/sequence.puml/.png`, `uml/erd.puml/.png`, `veritabani/schema.sql` |
 | **Jira** | SVATMP-9 (epic) · SVATMP-38, 39, 40, 41 |
@@ -28,8 +28,8 @@
 
 | Denetçi | İncelediği belgeler | Yazar | Jira |
 |---------|---------------------|-------|------|
-| Bıra Cengiz Derin | Gereksinimler (`gereksinimler.md`), Use Case ve Sequence diyagramları | Alpay Erduran | SVATMP-39 |
-| Alpay Erduran | ERD ve `schema.sql` (eksik FK, CHECK, trigger, adlandırma) | Bıra Cengiz Derin | SVATMP-40 |
+| Cengiz Derin | Gereksinimler (`gereksinimler.md`), Use Case ve Sequence diyagramları | Alpay Erduran | SVATMP-39 |
+| Alpay Erduran | ERD ve `schema.sql` (eksik FK, CHECK, trigger, adlandırma) | Cengiz Derin | SVATMP-40 |
 
 **Süreç:** (1) Planlama: belgeler ve kontrol listesi dağıtıldı → (2) Bireysel hazırlık: her denetçi listeyi tek başına uyguladı → (3) Toplantı: bulgular okunup sınıflandırıldı (tartışma çözümde değil, bulguda) → (4) Yeniden çalışma: yazar düzeltti → (5) Takip: denetçi önce/sonra kanıtına bakıp bulguyu kapattı (SVATMP-41).
 
@@ -54,10 +54,10 @@
 
 | Bulgu | Denetçi | Kontrol | Önem | Durum |
 |-------|---------|---------|------|-------|
-| B-01 | Bıra | K-05 | Yüksek | Kapatıldı |
-| B-02 | Bıra | K-03 | Yüksek | Kapatıldı |
-| B-03 | Bıra | K-03, K-04 | Orta | Kapatıldı |
-| B-04 | Bıra | K-04 | Düşük | Kapatıldı |
+| B-01 | Cengiz | K-05 | Yüksek | Kapatıldı |
+| B-02 | Cengiz | K-03 | Yüksek | Kapatıldı |
+| B-03 | Cengiz | K-03, K-04 | Orta | Kapatıldı |
+| B-04 | Cengiz | K-04 | Düşük | Kapatıldı |
 | B-05 | Alpay | K-09 | Yüksek | Kapatıldı |
 | B-06 | Alpay | K-06 | Orta | Kapatıldı |
 

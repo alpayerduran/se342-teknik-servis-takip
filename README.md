@@ -11,7 +11,7 @@ Müşterilerin arızalı cihazları için servis talebi açtığı, talebin tekn
 | Üye | Öğrenci no | Sorumlu olduğu işler (Jira epikleri) |
 |-----|-----------|--------------------------------------|
 | Alpay Erduran | 230706002 | Gereksinim analizi ve SRS (SVATMP-1): kapsam ve varsayımlar, roller ve yetki matrisi, iş kuralları, belirsizlikler, SRS belgesi, izlenebilirlik matrisi · FR-01…05, NFR-01, NFR-03 · v1.1: FR-09 yeniden atama (SVATMP-127), FR-10 teklif revizyonu (SVATMP-128) · Use Case ve Sequence diyagramları (SVATMP-30, 31) · Negatif testler (SVATMP-37) · Statik test yöntemleri (SVATMP-38) ve ERD/SQL incelemesi (SVATMP-40) |
-| Bıra Cengiz Derin | 230706011 | Durum modeli ve geçiş tablosu (SVATMP-24) · FR-06…08, NFR-02 · v1.1: FR-11 bildirimler (SVATMP-129), FR-12 ödeme takibi (SVATMP-130), FR-13 yönetici raporları (SVATMP-131) · ERD (SVATMP-32), `schema.sql`, `seed.sql`, sorgular ve performans testi (SVATMP-33…36, 65) · Gereksinim/UML incelemesi (SVATMP-39), bulguların kaydı ve düzeltmeler (SVATMP-41) · LLM kullanım kaydı (SVATMP-29) · README (SVATMP-43) |
+| Cengiz Derin | 230706011 | Durum modeli ve geçiş tablosu (SVATMP-24) · FR-06…08, NFR-02 · v1.1: FR-11 bildirimler (SVATMP-129), FR-12 ödeme takibi (SVATMP-130), FR-13 yönetici raporları (SVATMP-131) · ERD (SVATMP-32), `schema.sql`, `seed.sql`, sorgular ve performans testi (SVATMP-33…36, 65) · Gereksinim/UML incelemesi (SVATMP-39), bulguların kaydı ve düzeltmeler (SVATMP-41) · LLM kullanım kaydı (SVATMP-29) · README (SVATMP-43) |
 
 Karar toplantısı (roller, durum modeli, iş kuralları) ve statik incelemenin bulgu toplantısı birlikte yapıldı.
 
