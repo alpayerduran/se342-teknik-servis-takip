@@ -40,7 +40,7 @@ Karar toplantısı (roller, durum modeli, iş kuralları) ve statik incelemenin 
 | `veritabani/calistir.py` | Hepsini sırayla çalıştırıp çıktıları kaydeden betik |
 | `veritabani/servis_takip_dump.sql` | Veritabanının tam dökümü (`pg_dump`, PostgreSQL 18): şema, trigger'lar, görünümler ve örnek veri tek dosyada; tek komutla geri yüklenir |
 | `veritabani/sorgu_ciktilari/` | Kaydedilmiş çıktılar (aşağıya bakın) |
-| `veritabani/test_ekran_goruntuleri/` | Test çıktılarının ekran görüntüleri: `calistir.py` konsolu, 53/53 negatif test, NFR-02 performans testi, Sorgu 1 ve 2 |
+| `veritabani/test_ekran_goruntuleri/` | Test çıktılarının ekran görüntüleri (gerçek PowerShell penceresi): `calistir.py` çalıştırması, 53/53 negatif test, NFR-02 performans testi (2 parça), Sorgu 1 ve 2 |
 | `statik_inceleme.md`, `statik_inceleme/` | Statik test raporu: 4 yöntem, kontrol listesi, 9 bulgu (B-01…B-06; v1.1 ek incelemesi B-07…B-09) ve önce/sonra kanıtları |
 | `llm_kullanim_kaydi.md` | LLM kullanım kaydı (SVATMP-29): her kullanımda istenen, LLM çıktısı, doğrulama ve yapılan düzeltmeler (L-01…L-15) |
 | `tools/plantuml.jar` | Diyagramları yeniden üretmek için PlantUML |

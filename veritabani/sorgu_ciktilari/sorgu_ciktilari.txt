@@ -1,4 +1,4 @@
-queries.sql çıktıları — PostgreSQL 18.6 · veritabanı: servis_takip · çalıştırma: 2026-12-09 14:28
+queries.sql çıktıları — PostgreSQL 18.6 · veritabanı: servis_takip · çalıştırma: 2026-12-09 15:18
 
 -- =====================================================================
 --  Teknik Servis ve Tamir Takip Sistemi — queries.sql

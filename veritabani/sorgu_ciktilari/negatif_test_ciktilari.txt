@@ -1,4 +1,4 @@
-tests/negative_tests.sql sonuçları — PostgreSQL 18.6 · veritabanı: servis_takip · çalıştırma: 2026-12-09 14:28
+tests/negative_tests.sql sonuçları — PostgreSQL 18.6 · veritabanı: servis_takip · çalıştırma: 2026-12-09 15:18
 
    test_no   | sonuc | beklenen | gerceklesen |                                            aciklama                                             |                                                    mesaj                                                     
 -------------+-------+----------+-------------+-------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------
