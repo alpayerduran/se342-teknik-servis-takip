@@ -38,6 +38,7 @@ Karar toplantısı (roller, durum modeli, iş kuralları) ve statik incelemenin 
 | `veritabani/tests/negative_tests.sql` | 53 test: geçersiz işlemlerin reddedildiğinin ve geçerli işlemlerin çalıştığının kontrolü |
 | `veritabani/tests/performance_test.sql` | NFR-02: 10.000 talep ve 50+ teknisyenle süre ölçümü |
 | `veritabani/calistir.py` | Hepsini sırayla çalıştırıp çıktıları kaydeden betik |
+| `veritabani/servis_takip_dump.sql` | Veritabanının tam dökümü (`pg_dump`, PostgreSQL 18): şema, trigger'lar, görünümler ve örnek veri tek dosyada; tek komutla geri yüklenir |
 | `veritabani/sorgu_ciktilari/` | Kaydedilmiş çıktılar (aşağıya bakın) |
 | `statik_inceleme.md`, `statik_inceleme/` | Statik test raporu: 4 yöntem, kontrol listesi, 9 bulgu (B-01…B-06; v1.1 ek incelemesi B-07…B-09) ve önce/sonra kanıtları |
 | `llm_kullanim_kaydi.md` | LLM kullanım kaydı (SVATMP-29): her kullanımda istenen, LLM çıktısı, doğrulama ve yapılan düzeltmeler (L-01…L-15) |
@@ -89,6 +90,16 @@ python calistir.py
 ```
 
 Betik `servis_takip` veritabanını **silip yeniden oluşturur** ve beş dosyayı yukarıdaki sırayla çalıştırır. Çıktıları `veritabani/sorgu_ciktilari/` klasörüne yazar. Testlerden biri başarısız olursa hata koduyla çıkar. `psql` bulunamazsa PostgreSQL'in `bin` klasörünü PATH'e ekleyin veya `PSQL` ortam değişkenine `psql.exe` yolunu verin.
+
+### Hazır döküm dosyasından
+
+`servis_takip_dump.sql`, `schema.sql` + `seed.sql` çalıştırıldıktan sonraki veritabanının birebir kopyasıdır (10 talep, 44 geçmiş kaydı, 8 tablo, 23 trigger). Sorgu ve testleri çalıştırmadan veritabanını incelemek için:
+
+```powershell
+cd veritabani
+psql -U postgres -c "CREATE DATABASE servis_takip"
+psql -U postgres -d servis_takip -v ON_ERROR_STOP=1 -f servis_takip_dump.sql
+```
 
 ### Elle (psql ile)
 
