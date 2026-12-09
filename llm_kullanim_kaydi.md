@@ -145,17 +145,7 @@ Teknik Servis ve Tamir Takip Sistemi – SE 342 Vize Projesi
 
 ---
 
-## 2. Projenin önceki aşamalarındaki LLM kullanımı
-
-> Bu bölümü, önceki aşamalarda LLM kullanan ekip üyesi doldurur: tarih, araç, istenen, LLM çıktısı, doğrulama, düzeltme.
-
-| # | Tarih | Araç | İstenen | Doğrulama | Düzeltme |
-|---|-------|------|---------|-----------|----------|
-| | | | | | |
-
----
-
-## 3. Sunum için örnek (5. slayt)
+## 2. Sunum için örnek (5. slayt)
 
 **L-06:** LLM «extend» ilişkisini diyagrama ve belgelere doğru ekledi, ama Jira kaydını güncellemeyi atladı. Ekip, Jira açıklamasını diyagramla karşılaştırırken bu tutarsızlığı yakaladı ve düzeltti. Bu örnek, LLM çıktısının teslimden önce belgeler arası tutarlılık açısından kontrol edildiğini gösteriyor.
 
