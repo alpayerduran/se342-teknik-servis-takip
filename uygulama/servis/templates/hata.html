@@ -1,0 +1,6 @@
+{% extends "taban.html" %}
+{% block baslik %}{{ baslik }}{% endblock %}
+{% block icerik %}
+<section class="kart dar"><h1>{{ baslik }}</h1><p>{{ metin }}</p>
+<p><a href="{{ url_for('talepler.ana') }}">Taleplere dön</a></p></section>
+{% endblock %}

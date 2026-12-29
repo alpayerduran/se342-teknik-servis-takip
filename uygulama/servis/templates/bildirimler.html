@@ -1,0 +1,30 @@
+{% extends "taban.html" %}
+{% block baslik %}Bildirimler{% endblock %}
+{% block icerik %}
+<div class="baslik">
+  <h1>Bildirimler</h1>
+  {% if g.kullanici.okunmamis and bildirimler %}
+  <form method="post" action="{{ url_for('takip.hepsini_oku') }}">{% include "_csrf.html" %}
+    <input type="hidden" name="son" value="{{ bildirimler|map(attribute='notification_id')|max }}">
+    <button class="sade">Hepsini okundu işaretle</button></form>
+  {% endif %}
+</div>
+<nav class="sekme" aria-label="Bildirim süzgeci">
+  <a href="{{ url_for('takip.bildirimler') }}" {% if not tumu %}aria-current="page"{% endif %}>Okunmamış ({{ g.kullanici.okunmamis }})</a>
+  <a href="{{ url_for('takip.bildirimler', tumu=1) }}" {% if tumu %}aria-current="page"{% endif %}>Tümü</a>
+</nav>
+{% if bildirimler %}
+<ul class="kart bildirimler">
+  {% for b in bildirimler %}
+  <li class="{{ 'yeni' if not b.read_at }}">
+    <div><p>{{ metin(b) }}</p><small>{{ b.brand }} {{ b.model }}, {{ b.created_at|tarih }}</small></div>
+    {% if not b.read_at %}
+    <form method="post" class="yan" action="{{ url_for('takip.oku', no=b.notification_id) }}">{% include "_csrf.html" %}
+      {% if b.acilabilir %}<button class="sade" name="ac" value="1">Talebi aç</button>{% endif %}
+      <button class="sade">Okundu</button></form>
+    {% elif b.acilabilir %}<a href="{{ url_for('talepler.detay', talep_id=b.request_id) }}">Talebi aç</a>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}<p class="kart bos">{{ "Henüz bildiriminiz yok." if tumu else "Okunmamış bildiriminiz yok." }}</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,138 @@
+{% extends "taban.html" %}
+{% set rol = g.kullanici.role %}
+{% block baslik %}Talep {{ t.request_id }}{% endblock %}
+{% macro ac(islem) %}<form method="post" class="form" action="{{ url_for('talepler.islem_yap', talep_id=t.request_id, islem=islem) }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">{% endmacro %}
+{% macro teklif_alanlari(tutar="", gun="", aciklama="") %}
+        <label>Tutar (TL, KDV dahil) <input name="tutar" inputmode="decimal" required placeholder="1250,50" value="{{ form.get('tutar', tutar) }}"></label>
+        <label>Tahmini süre (gün) <input name="gun" type="number" min="1" max="365" required value="{{ form.get('gun', gun) }}"></label>
+        <label>Açıklama <textarea name="aciklama" rows="3" maxlength="2000" required placeholder="Bulunan arıza ve yapılacak işlem">{{ form.get('aciklama', aciklama) }}</textarea></label>
+{% endmacro %}
+{% block icerik %}
+<p><a href="{{ url_for('talepler.liste') }}">← Talepler</a></p>
+<div class="baslik">
+  <h1>{{ t.brand }} {{ t.model }} <span class="no">Talep {{ t.request_id }}</span></h1>
+  <span class="durum {{ t.status }}">{{ DURUMLAR[t.status] }}</span>
+</div>
+
+{% set adimlar = ANA_AKIS[:4] + ["CLOSED_REJECTED"] if t.status == "CLOSED_REJECTED" else ANA_AKIS %}
+{% set sira = adimlar.index(t.status) %}
+<ol class="adimlar">
+  {% for a in adimlar %}<li class="{{ 'gecti' if loop.index0 < sira else 'simdi' if loop.index0 == sira }}" {% if loop.index0 == sira %}aria-current="step"{% endif %}>{{ DURUMLAR[a] }}</li>{% endfor %}
+</ol>
+
+<div class="iki">
+<div>
+  <section class="kart">
+    <h2>Arıza</h2>
+    <p class="metin">{{ t.fault_description }}</p>
+    <dl>
+      <dt>Cihaz türü</dt><dd>{{ t.device_type }}</dd>
+      <dt>Seri numarası</dt><dd>{{ t.serial_no }}</dd>
+      {% if rol != "CUSTOMER" %}<dt>Müşteri</dt><dd>{{ t.musteri }}{% if t.musteri_telefon and rol == "SERVICE_AGENT" %}, {{ t.musteri_telefon }}{% endif %}</dd>{% endif %}
+      <dt>Teknisyen</dt><dd>{{ t.teknisyen or "Henüz atanmadı" }}</dd>
+      <dt>Açılış</dt><dd>{{ t.created_at|tarih }}</dd>
+      {% if t.delivered_at %}<dt>Teslim</dt><dd>{{ t.delivered_at|tarih }}</dd>{% endif %}
+    </dl>
+  </section>
+
+  {% for q in teklifler %}
+  <section class="kart {{ 'eski' if q.status == 'SUPERSEDED' }}">
+    <h2>Fiyat teklifi{% if teklifler|length > 1 %}, sürüm {{ q.version }}{% endif %} <small>{{ TEKLIF_DURUMLARI[q.status] }}</small></h2>
+    <p class="tutar">{{ q.amount|tl }} <small>KDV dahil, tahmini {{ q.estimated_days }} gün</small></p>
+    <p class="metin">{{ q.description }}</p>
+    {% if odeme and q.status == "ACCEPTED" %}<p class="odendi">Ödendi: {{ YONTEMLER[odeme.method] }}, {{ odeme.paid_at|tarih }}</p>{% endif %}
+  </section>
+  {% endfor %}
+</div>
+
+<div>
+  <section class="kart islem">
+    <h2>Sıradaki adım</h2>
+    {% if rol == "SERVICE_AGENT" and t.status == "OPENED" %}
+      {{ ac("ata") }}
+        <label>Teknisyen
+          <select name="teknisyen" required>
+            {% for k in teknisyenler %}<option value="{{ k.user_id }}">{{ k.full_name }} ({{ k.acik_is }} açık iş)</option>{% endfor %}
+          </select></label>
+        <button>Teknisyene ata</button></form>
+    {% elif rol == "TECHNICIAN" and t.status == "ASSIGNED" %}
+      {{ ac("incele") }}<button>İncelemeyi başlat</button></form>
+    {% elif rol == "TECHNICIAN" and t.status == "IN_INSPECTION" %}
+      {{ ac("teklif") }}
+        {{ teklif_alanlari() }}
+        <button>Teklifi gönder</button></form>
+    {% elif rol == "CUSTOMER" and t.status == "QUOTED" %}
+      <p>{{ teklifler[0].amount|tl }} tutarındaki teklifi onaylarsanız onarım başlar. Reddederseniz talep kapanır. Kararınız geri alınamaz.</p>
+      {{ ac("karar") }}
+        <input type="hidden" name="teklif" value="{{ teklifler[0].quote_id }}">
+        <div class="yan"><button name="karar" value="kabul">Teklifi kabul et</button>
+        <button name="karar" value="ret" class="ikincil">Teklifi reddet</button></div></form>
+    {% elif rol == "TECHNICIAN" and t.status == "IN_REPAIR" %}
+      {{ ac("onarildi") }}<button>Onarımı tamamla</button></form>
+    {% elif rol == "SERVICE_AGENT" and t.status == "REPAIRED" and not odeme %}
+      <p>Teslimden önce {{ teklifler[0].amount|tl }} ödeme alınmalı.</p>
+      {{ ac("odeme") }}
+        <label>Ödeme yöntemi <select name="yontem" required>{% for k, ad in YONTEMLER.items() %}<option value="{{ k }}">{{ ad }}</option>{% endfor %}</select></label>
+        <button>Ödemeyi kaydet</button></form>
+    {% elif rol == "SERVICE_AGENT" and t.status == "REPAIRED" %}
+      {{ ac("teslim") }}
+        <label>Teslim tarihi <input type="datetime-local" name="teslim_tarihi" value="{{ form.get('teslim_tarihi') or simdi }}" max="{{ simdi }}" required></label>
+        <button>Cihazı teslim et</button></form>
+    {% else %}
+      <p>{{ {"OPENED": "Servis görevlisinin teknisyen ataması bekleniyor.",
+             "ASSIGNED": "Teknisyenin incelemeyi başlatması bekleniyor.",
+             "IN_INSPECTION": "Teknisyen cihazı inceliyor; ardından fiyat teklifi verecek.",
+             "QUOTED": "Müşterinin teklif kararı bekleniyor.",
+             "IN_REPAIR": "Teknisyen onarımı sürdürüyor.",
+             "REPAIRED": "Cihaz hazır; servis görevlisi ödemeyi alıp teslim edecek.",
+             "DELIVERED": "Cihaz teslim edildi. Yapılacak işlem kalmadı.",
+             "CLOSED_REJECTED": "Teklif reddedildiği için talep kapandı."}[t.status] }}</p>
+    {% endif %}
+  </section>
+
+  {% if rol == "SERVICE_AGENT" and t.status in ("ASSIGNED", "IN_INSPECTION") %}
+  <section class="kart">
+    <h2>Başka teknisyene devret</h2>
+    {{ ac("yeniden-ata") }}
+      <input type="hidden" name="onceki" value="{{ t.technician_id }}">
+      <label>Yeni teknisyen
+        <select name="teknisyen" required>
+          <option value="">Seçin</option>
+          {% for k in teknisyenler if k.user_id != t.technician_id %}<option value="{{ k.user_id }}" {{ 'selected' if form.get('teknisyen') == k.user_id|string }}>{{ k.full_name }} ({{ k.acik_is }} açık iş)</option>{% endfor %}
+        </select></label>
+      <label>Gerekçe <textarea name="gerekce" rows="2" maxlength="500" required>{{ form.get('gerekce', '') }}</textarea></label>
+      <button class="sade">Devret</button></form>
+  </section>
+  {% elif rol == "TECHNICIAN" and t.status == "QUOTED" %}
+  <section class="kart">
+    <h2>Teklifi revize et <small>Sürüm {{ teklifler[0].version }} / {{ en_fazla_surum }}</small></h2>
+    {% if teklifler[0].version < en_fazla_surum %}
+    {{ ac("revize") }}
+      <input type="hidden" name="teklif" value="{{ teklifler[0].quote_id }}">
+      {{ teklif_alanlari((teklifler[0].amount|string).replace(".", ","), teklifler[0].estimated_days, teklifler[0].description) }}
+      <button class="sade">Revize teklifi gönder</button></form>
+    {% else %}<p>En fazla {{ en_fazla_surum }} sürüm verilebildiği için teklif artık değiştirilemez.</p>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if gecmis is not none %}
+  <section class="kart">
+    <h2>Durum geçmişi</h2>
+    <ol class="gecmis">
+      {% for h in gecmis|reverse %}<li><strong>{{ DURUMLAR[h.new_status] }}</strong><span>{{ h.changed_at|tarih }}</span><small>{{ h.full_name }}, {{ ROLLER[h.role]|lower }}</small></li>{% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% if devirler %}
+  <section class="kart">
+    <h2>Teknisyen değişiklikleri</h2>
+    <ol class="gecmis">
+      {% for d in devirler %}<li><strong>{{ d.eski }} → {{ d.yeni }}</strong><span>{{ d.changed_at|tarih }}</span><small>{{ d.reason }}<br>Devreden: {{ d.yapan }}</small></li>{% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+</div>
+</div>
+{% endblock %}

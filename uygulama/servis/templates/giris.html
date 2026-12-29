@@ -1,0 +1,13 @@
+{% extends "taban.html" %}
+{% block baslik %}Giriş{% endblock %}
+{% block icerik %}
+<section class="kart dar">
+  <h1>Giriş yap</h1>
+  <form method="post" class="form">
+    {% include "_csrf.html" %}
+    <label>E-posta <input type="email" name="eposta" value="{{ eposta }}" autocomplete="username" required autofocus></label>
+    <label>Şifre <input type="password" name="sifre" autocomplete="current-password" required></label>
+    <button>Giriş yap</button>
+  </form>
+</section>
+{% endblock %}

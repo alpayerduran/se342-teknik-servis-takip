@@ -1,0 +1,43 @@
+{% extends "taban.html" %}
+{% block baslik %}İş takibi{% endblock %}
+{% block icerik %}
+<div class="baslik"><h1>İş takibi</h1></div>
+
+<div class="baslik altbaslik">
+  <h2>Açık işler <span class="sayi">{{ isler|length }}</span></h2>
+  <form method="get" class="suz">
+    <label for="teknisyen">Teknisyen</label>
+    <select id="teknisyen" name="teknisyen">
+      <option value="">Tüm teknisyenler</option>
+      {% for t in teknisyenler %}<option value="{{ t.user_id }}" {{ 'selected' if secili and secili.user_id == t.user_id }}>{{ t.full_name }}</option>{% endfor %}
+    </select>
+    <button>Göster</button>
+  </form>
+</div>
+{% if isler %}
+<div class="kart tablo"><table>
+  <thead><tr><th>No</th><th>Cihaz</th><th>Müşteri</th>{% if not secili %}<th class="genis">Teknisyen</th>{% endif %}<th class="genis">Açılış</th><th>Durum</th></tr></thead>
+  <tbody>{% for t in isler %}
+    <tr><td>{{ t.request_id }}</td>
+      <td><a href="{{ url_for('talepler.detay', talep_id=t.request_id) }}">{{ t.brand }} {{ t.model }}</a></td>
+      <td>{{ t.musteri }}</td>{% if not secili %}<td class="genis">{{ t.teknisyen }}</td>{% endif %}
+      <td class="zaman genis">{{ t.created_at|tarih }}</td>
+      <td><span class="durum {{ t.status }}">{{ DURUMLAR[t.status] }}</span></td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}<p class="kart bos">{{ secili.full_name ~ " üzerinde açık iş yok." if secili else "Teknisyenlerin üzerinde açık iş yok." }}</p>{% endif %}
+
+<div class="baslik altbaslik"><h2>Müşteri kararı bekleyen teklifler <span class="sayi">{{ teklifler|length }}</span></h2></div>
+{% if teklifler %}
+<div class="kart tablo"><table>
+  <thead><tr><th>No</th><th>Cihaz</th><th>Müşteri</th><th class="genis">Teknisyen</th><th class="genis">Teklif tarihi</th><th class="sag">Tutar</th></tr></thead>
+  <tbody>{% for q in teklifler %}
+    <tr><td>{{ q.request_id }}</td>
+      <td><a href="{{ url_for('talepler.detay', talep_id=q.request_id) }}">{{ q.brand }} {{ q.model }}</a></td>
+      <td>{{ q.musteri }}{% if q.phone and g.kullanici.role == "SERVICE_AGENT" %}<small>{{ q.phone }}</small>{% endif %}</td>
+      <td class="genis">{{ q.teknisyen }}</td><td class="zaman genis">{{ q.created_at|tarih }}</td>
+      <td class="sag zaman">{{ q.amount|tl }}{% if q.version > 1 %}<small>sürüm {{ q.version }}</small>{% endif %}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}<p class="kart bos">Karar bekleyen teklif yok.</p>{% endif %}
+{% endblock %}
