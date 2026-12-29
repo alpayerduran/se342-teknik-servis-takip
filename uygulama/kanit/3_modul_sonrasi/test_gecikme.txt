@@ -1,0 +1,26 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Scripts\python.exe
+rootdir: C:\Users\Alpy\Desktop\Midterm project\uygulama
+configfile: pytest.ini
+collecting ... collected 15 items
+
+tests/test_gecikme.py::test_TC_F01_geciken_onarim_gorunur PASSED
+tests/test_gecikme.py::test_TC_F02_onarim_siniri[fark0-0] PASSED
+tests/test_gecikme.py::test_TC_F02_onarim_siniri[fark1-0] PASSED
+tests/test_gecikme.py::test_TC_F02_onarim_siniri[fark2-1] PASSED
+tests/test_gecikme.py::test_TC_F03_karar_siniri[fark0-0] PASSED
+tests/test_gecikme.py::test_TC_F03_karar_siniri[fark1-0] PASSED
+tests/test_gecikme.py::test_TC_F03_karar_siniri[fark2-1] PASSED
+tests/test_gecikme.py::test_TC_F04_onarim_bitince_uyari_kalkar PASSED
+tests/test_gecikme.py::test_TC_F05_karar_verilince_uyari_kalkar PASSED
+tests/test_gecikme.py::test_TC_F06_revizyon_sureyi_yeniden_baslatir PASSED
+tests/test_gecikme.py::test_TC_F07_geciken_is_yok PASSED
+tests/test_gecikme.py::test_TC_F08_yetki PASSED
+tests/test_gecikme.py::test_TC_F09_performans gecikme uyarilari: 2505 satir, en yavas 21.6 ms
+acik isler (FR-08 a): 100 satir, en yavas 0.9 ms
+bekleyen teklifler (FR-08 b): 1256 satir, en yavas 5.3 ms
+PASSED
+tests/test_gecikme.py::test_S01_veritabani_kopunca_hata_sayfasi PASSED
+tests/test_gecikme.py::test_S02_kurulu_veritabanina_modul_eklenir PASSED
+
+============================= 15 passed in 30.34s =============================

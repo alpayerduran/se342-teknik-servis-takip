@@ -1,0 +1,47 @@
+{% extends "taban.html" %}
+{% block baslik %}Raporlar{% endblock %}
+{% macro saat(s) %}{{ (s|string).replace(".", ",") ~ " saat" if s is not none else "–" }}{% endmacro %}
+{% block icerik %}
+<div class="baslik"><h1>Raporlar</h1></div>
+
+<h2>Teknisyen iş yükü</h2>
+<div class="kart tablo"><table>
+  <thead><tr><th>Teknisyen</th><th class="sag">Açık iş</th><th class="sag">Atandı</th><th class="sag">İnceleniyor</th><th class="sag">Teklif verildi</th><th class="sag">Onarımda</th><th class="sag">Onarıldı</th><th class="sag">Teslim edilen</th></tr></thead>
+  <tbody>{% for t in is_yuku %}
+    <tr><td><a href="{{ url_for('takip.liste', teknisyen=t.technician_id) }}">{{ t.technician }}</a></td><td class="sag"><strong>{{ t.open_requests }}</strong></td>
+    {% for s in ("assigned", "in_inspection", "quoted", "in_repair", "repaired", "delivered") %}<td class="sag">{{ t[s] }}</td>{% endfor %}</tr>
+  {% else %}<tr><td colspan="8">Kayıtlı teknisyen yok.</td></tr>{% endfor %}</tbody>
+</table></div>
+
+<h2>Ortalama süreler <small>Teslim edilen talepler</small></h2>
+<div class="kart tablo"><table>
+  <thead><tr><th>Teknisyen</th><th class="sag">Teslim edilen</th><th class="sag">Açılıştan teslime</th><th class="sag">Onarım süresi</th></tr></thead>
+  <tbody>{% for s in sureler %}
+    <tr><td>{{ s.technician }}</td><td class="sag">{{ s.delivered_requests }}</td><td class="sag">{{ saat(s.avg_turnaround_hours) }}</td><td class="sag">{{ saat(s.avg_repair_hours) }}</td></tr>
+  {% else %}<tr><td colspan="4">Henüz teslim edilen talep yok.</td></tr>{% endfor %}</tbody>
+</table></div>
+
+<div class="iki esit">
+<section class="kart">
+  <h2>Teklifler</h2>
+  <dl class="sayilar">
+    <dt>Karar bekleyen</dt><dd>{{ teklif.pending }}</dd>
+    <dt>Kabul edilen</dt><dd>{{ teklif.accepted }}</dd>
+    <dt>Reddedilen</dt><dd>{{ teklif.rejected }}</dd>
+    <dt>Revize edilen sürüm</dt><dd>{{ teklif.revised }}</dd>
+    <dt>Kabul oranı</dt><dd><strong>{{ "%" ~ (teklif.acceptance_rate_pct|string).replace(".", ",") if teklif.acceptance_rate_pct is not none else "–" }}</strong></dd>
+    <dt>Ortalama kabul edilen tutar</dt><dd>{{ teklif.avg_accepted_amount|tl if teklif.avg_accepted_amount is not none else "–" }}</dd>
+  </dl>
+</section>
+<section class="kart tablo">
+  <h2>Tahsilat</h2>
+  <table>
+    <thead><tr><th>Ay</th><th>Yöntem</th><th class="sag">Adet</th><th class="sag">Tutar</th></tr></thead>
+    <tbody>{% for p in tahsilat %}
+      <tr><td>{{ p.month|ay }}</td><td>{{ YONTEMLER[p.method] }}</td><td class="sag">{{ p.payments }}</td><td class="sag zaman">{{ p.total_amount|tl }}</td></tr>
+    {% else %}<tr><td colspan="4">Henüz ödeme alınmadı.</td></tr>{% endfor %}</tbody>
+    {% if tahsilat %}<tfoot><tr><th colspan="2">Toplam</th><td class="sag">{{ tahsilat|sum(attribute="payments") }}</td><td class="sag zaman"><strong>{{ tahsilat|sum(attribute="total_amount")|tl }}</strong></td></tr></tfoot>{% endif %}
+  </table>
+</section>
+</div>
+{% endblock %}

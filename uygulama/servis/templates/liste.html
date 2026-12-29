@@ -1,0 +1,32 @@
+{% extends "taban.html" %}
+{% set rol = g.kullanici.role %}
+{% set ad = {"CUSTOMER": "Taleplerim", "TECHNICIAN": "Üzerimdeki işler"}.get(rol, "Tüm talepler") %}
+{% block baslik %}{{ ad }}{% endblock %}
+{% block icerik %}
+<div class="baslik">
+  <h1>{{ ad }} <span class="sayi">{{ talepler|length }}</span></h1>
+  {% if rol == "CUSTOMER" %}<a class="dugme" href="{{ url_for('talepler.yeni') }}">Yeni talep aç</a>{% endif %}
+</div>
+{% if talepler %}
+<div class="kart tablo">
+<table>
+  <thead><tr><th>No</th><th>Cihaz</th>{% if rol != "CUSTOMER" %}<th>Müşteri</th>{% endif %}
+    {% if rol != "TECHNICIAN" %}<th class="genis">Teknisyen</th>{% endif %}<th class="genis">Açılış</th><th>Durum</th></tr></thead>
+  <tbody>
+  {% for t in talepler %}
+    <tr>
+      <td>{{ t.request_id }}</td>
+      <td><a href="{{ url_for('talepler.detay', talep_id=t.request_id) }}">{{ t.brand }} {{ t.model }}</a><small>{{ t.device_type }}</small></td>
+      {% if rol != "CUSTOMER" %}<td>{{ t.musteri }}</td>{% endif %}
+      {% if rol != "TECHNICIAN" %}<td class="genis">{{ t.teknisyen or "–" }}</td>{% endif %}
+      <td class="zaman genis">{{ t.created_at|tarih }}</td>
+      <td><span class="durum {{ t.status }}">{{ DURUMLAR[t.status] }}</span></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p class="kart bos">{{ {"CUSTOMER": "Henüz talebiniz yok. Arızalı cihazınız için yeni talep açabilirsiniz.", "TECHNICIAN": "Üzerinizde açık iş yok."}.get(rol, "Henüz talep yok.") }}</p>
+{% endif %}
+{% endblock %}

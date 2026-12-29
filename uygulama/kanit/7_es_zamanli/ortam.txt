@@ -1,0 +1,5 @@
+Es zamanli kullanim testleri, ilk calistirma: 29.12.2026 13:52:28
+Beklenen sonuclar: commit fcb83e4
+
+Duzeltmeden sonra butun testler: 29.12.2026 13:53:38
+Surum: e25e02c

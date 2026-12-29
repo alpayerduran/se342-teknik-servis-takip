@@ -1,0 +1,18 @@
+{% extends "taban.html" %}
+{% block baslik %}Gecikmeler{% endblock %}
+{% block icerik %}
+<div class="baslik"><h1>Gecikmeler <span class="sayi">{{ gecikmeler|length }}</span></h1></div>
+{% if gecikmeler %}
+<div class="kart tablo"><table>
+  <thead><tr><th>No</th><th>Cihaz</th><th class="genis">Müşteri</th><th class="genis">Teknisyen</th><th>Uyarı</th><th class="genis">Son tarih</th><th class="sag">Gecikme</th></tr></thead>
+  <tbody>{% for x in gecikmeler %}
+    <tr><td>{{ x.request_id }}</td>
+      <td><a href="{{ url_for('talepler.detay', talep_id=x.request_id) }}">{{ x.brand }} {{ x.model }}</a></td>
+      <td class="genis">{{ x.musteri }}{% if x.phone and g.kullanici.role == "SERVICE_AGENT" %}<small>{{ x.phone }}</small>{% endif %}</td>
+      <td class="genis">{{ x.teknisyen }}</td><td>{{ x|uyari_metni }}</td>
+      <td class="zaman genis">{{ x.son_tarih|tarih }}</td>
+      <td class="sag zaman"><strong class="gec">{{ x.gecikme|sure }}</strong></td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% else %}<p class="kart bos">Geciken iş yok.</p>{% endif %}
+{% endblock %}

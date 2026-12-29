@@ -1,0 +1,27 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Scripts\python.exe
+rootdir: C:\Users\Alpy\Desktop\Midterm project\uygulama
+configfile: pytest.ini
+collecting ... collected 19 items
+
+tests/test_giris_yetki.py::test_girissiz_sayfa_giris_ekranina_gider PASSED [  5%]
+tests/test_giris_yetki.py::test_hatali_giris[ayse.yilmaz@mail.example-yanlis] PASSED [ 10%]
+tests/test_giris_yetki.py::test_hatali_giris[yok@mail.example-Demo-2026] PASSED [ 15%]
+tests/test_giris_yetki.py::test_hatali_giris[-] PASSED                   [ 21%]
+tests/test_giris_yetki.py::test_hatali_giris[' OR 1=1 ---x] PASSED       [ 26%]
+tests/test_giris_yetki.py::test_sifre_acik_saklanmaz PASSED              [ 31%]
+tests/test_giris_yetki.py::test_cikis_oturumu_kapatir PASSED             [ 36%]
+tests/test_giris_yetki.py::test_csrf_kodu_olmayan_form_reddedilir PASSED [ 42%]
+tests/test_giris_yetki.py::test_islemi_yalnizca_yetkili_rol_yapar[OPENED-ata-1] PASSED [ 47%]
+tests/test_giris_yetki.py::test_islemi_yalnizca_yetkili_rol_yapar[ASSIGNED-incele-3] PASSED [ 52%]
+tests/test_giris_yetki.py::test_islemi_yalnizca_yetkili_rol_yapar[IN_INSPECTION-teklif-3] PASSED [ 57%]
+tests/test_giris_yetki.py::test_islemi_yalnizca_yetkili_rol_yapar[QUOTED-karar-6] PASSED [ 63%]
+tests/test_giris_yetki.py::test_islemi_yalnizca_yetkili_rol_yapar[IN_REPAIR-onarildi-3] PASSED [ 68%]
+tests/test_giris_yetki.py::test_islemi_yalnizca_yetkili_rol_yapar[REPAIRED-odeme-1] PASSED [ 73%]
+tests/test_giris_yetki.py::test_islemi_yalnizca_yetkili_rol_yapar[ODENDI-teslim-1] PASSED [ 78%]
+tests/test_giris_yetki.py::test_talep_acma_yalnizca_musteride PASSED     [ 84%]
+tests/test_giris_yetki.py::test_talebi_gorebilenler PASSED               [ 89%]
+tests/test_giris_yetki.py::test_teknisyen_durum_gecmisini_gormez PASSED  [ 94%]
+tests/test_giris_yetki.py::test_olmayan_kayit_ve_islem_404 PASSED        [100%]
+
+============================= 19 passed in 28.07s =============================

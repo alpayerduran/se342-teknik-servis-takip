@@ -1,0 +1,16 @@
+Hatanin yeniden uretimi: duzeltme satiri (islemler.py, max(zaman, odeme)) ayri bir kopyada kaldirildi - 29.12.2026 13:12:51
+Hata ilk kez 28.12.2026 21:14'teki test calistirmasinda bulundu (59 gecti, 1 kaldi) ve ayni aksam duzeltildi.
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Scripts\python.exe
+rootdir: C:\Users\Alpy\AppData\Local\Temp\claude\s\439879418944\scratchpad\hata\uygulama
+configfile: pytest.ini
+collecting ... collected 42 items / 40 deselected / 2 selected
+
+tests/test_ana_akis.py::test_bastan_sona_teslim PASSED                   [ 50%]
+tests/test_ana_akis.py::test_ayni_dakikada_odeme_ve_teslim FAILED        [100%]
+
+================================== FAILURES ===================================
+C:\Users\Alpy\AppData\Local\Temp\claude\s\439879418944\scratchpad\hata\uygulama\tests\conftest.py:89: AssertionError: <!doctype html>
+=========================== short test summary info ===========================
+FAILED tests/test_ana_akis.py::test_ayni_dakikada_odeme_ve_teslim - Assertion...
+================= 1 failed, 1 passed, 40 deselected in 9.98s ==================

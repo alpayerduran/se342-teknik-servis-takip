@@ -1,0 +1,133 @@
+Surum: 7d84b8b (statik inceleme duzeltmelerinden once) - 29.12.2026 13:08:54
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Scripts\python.exe
+rootdir: C:\Users\Alpy\Desktop\Midterm project\uygulama
+configfile: pytest.ini
+collecting ... collected 15 items
+
+tests/test_gecikme.py::test_TC_F01_geciken_onarim_gorunur PASSED
+tests/test_gecikme.py::test_TC_F02_onarim_siniri[fark0-0] PASSED
+tests/test_gecikme.py::test_TC_F02_onarim_siniri[fark1-0] PASSED
+tests/test_gecikme.py::test_TC_F02_onarim_siniri[fark2-1] PASSED
+tests/test_gecikme.py::test_TC_F03_karar_siniri[fark0-0] PASSED
+tests/test_gecikme.py::test_TC_F03_karar_siniri[fark1-0] PASSED
+tests/test_gecikme.py::test_TC_F03_karar_siniri[fark2-1] PASSED
+tests/test_gecikme.py::test_TC_F04_onarim_bitince_uyari_kalkar PASSED
+tests/test_gecikme.py::test_TC_F05_karar_verilince_uyari_kalkar FAILED
+tests/test_gecikme.py::test_TC_F06_revizyon_sureyi_yeniden_baslatir PASSED
+tests/test_gecikme.py::test_TC_F07_geciken_is_yok PASSED
+tests/test_gecikme.py::test_TC_F08_yetki PASSED
+tests/test_gecikme.py::test_TC_F09_performans gecikme uyarilari: 2506 satir, en yavas 19.0 ms
+acik isler (FR-08 a): 100 satir, en yavas 1.2 ms
+bekleyen teklifler (FR-08 b): 1257 satir, en yavas 4.5 ms
+PASSED
+tests/test_gecikme.py::test_S01_veritabani_kopunca_hata_sayfasi FAILED
+tests/test_gecikme.py::test_S02_kurulu_veritabanina_modul_eklenir FAILED
+
+================================== FAILURES ===================================
+__________________ test_TC_F05_karar_verilince_uyari_kalkar ___________________
+tests\test_gecikme.py:92: in test_TC_F05_karar_verilince_uyari_kalkar
+    assert "Teklif 3 günden uzun süredir karar bekliyor 1 gün" in re.sub(
+E   AssertionError: assert 'Teklif 3 günden uzun süredir karar bekliyor 1 gün' in ' 20 Test T1 Ayşe Yılmaz Mert Kaya Teklif 3 günden uzun süredir karar bekliyor1 gün '
+E    +  where ' 20 Test T1 Ayşe Yılmaz Mert Kaya Teklif 3 günden uzun süredir karar bekliyor1 gün ' = <built-in method replace of str object at 0x000001E697284300>('  ', ' ')
+E    +    where <built-in method replace of str object at 0x000001E697284300> = ' 20 Test T1 Ayşe Yılmaz Mert Kaya Teklif 3 günden uzun süredir karar bekliyor1 gün '.replace
+E    +      where ' 20 Test T1 Ayşe Yılmaz Mert Kaya Teklif 3 günden uzun süredir karar bekliyor1 gün ' = <function sub at 0x000001E69384F880>(' \\d\\d\\.\\d\\d\\.\\d{4} \\d\\d:\\d\\d ', '', ' 20 Test T1 Ayşe Yılmaz Mert Kaya Teklif 3 günden uzun süredir karar bekliyor 28.12.2026 13:09 1 gün ')
+E    +        where <function sub at 0x000001E69384F880> = re.sub
+E    +        and   ' 20 Test T1 Ayşe Yılmaz Mert Kaya Teklif 3 günden uzun süredir karar bekliyor 28.12.2026 13:09 1 gün ' = satir(<function kisi.<locals>.<lambda> at 0x000001E696B658A0>, 11, 20)
+__________________ test_S01_veritabani_kopunca_hata_sayfasi ___________________
+tests\test_gecikme.py:161: in test_S01_veritabani_kopunca_hata_sayfasi
+    assert k.get("/bildirimler").status_code == 200
+E   AssertionError: assert 500 == 200
+E    +  where 500 = <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]>.status_code
+E    +    where <WrapperTestResponse streamed [500 INTERNAL SERVER ERROR]> = get('/bildirimler')
+E    +      where get = <conftest.Tarayici object at 0x000001E69846A010>.get
+------------------------------ Captured log call ------------------------------
+ERROR    servis:app.py:875 Exception on /bildirimler [GET]
+Traceback (most recent call last):
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Lib\site-packages\flask\app.py", line 917, in full_dispatch_request
+    rv = self.dispatch_request()
+         ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Lib\site-packages\flask\app.py", line 902, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\servis\giris.py", line 51, in ic
+    return f(*a, **k)
+           ^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\servis\takip.py", line 70, in bildirimler
+    return render_template("bildirimler.html", bildirimler=satirlar, tumu=tumu, metin=bildirim_metni)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\servis\templates\bildirimler.html", line 1, in top-level template code
+    {% extends "taban.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\servis\templates\taban.html", line 18, in top-level template code
+    {% if g.kullanici.role in GECIKME_GOREBILEN %}{% set geciken = gecikme_sayisi() %}<a href="{{ url_for('gecikme.liste') }}" {% if yer == "gecikme.liste" %}aria-current="page"{% endif %}>Gecikmeler{% if geciken %} <span class="adet">{{ geciken }}<span class="gizli"> geciken iş</span></span>{% endif %}</a>{% endif %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\servis\gecikme.py", line 24, in sayi
+    return baglanti().execute(f"SELECT count(*) AS n FROM fn_gecikmeler() x{kosul}", deger).fetchone()["n"]
+           ^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\tests\test_gecikme.py", line 157, in kopuk
+    raise psycopg.OperationalError("bağlantı koptu")
+psycopg.OperationalError: bağlantı koptu
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Lib\site-packages\flask\app.py", line 1511, in wsgi_app
+    response = self.full_dispatch_request()
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Lib\site-packages\flask\app.py", line 919, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Lib\site-packages\flask\app.py", line 809, in handle_user_exception
+    return self.ensure_sync(handler)(e)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\servis\__init__.py", line 39, in <lambda>
+    return lambda e: (render_template("hata.html", baslik=baslik, metin=metin), kod)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Lib\site-packages\flask\templating.py", line 151, in render_template
+    return _render(app, template, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Lib\site-packages\flask\templating.py", line 132, in _render
+    rv = template.render(context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\servis\templates\hata.html", line 1, in top-level template code
+    {% extends "taban.html" %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\servis\templates\taban.html", line 18, in top-level template code
+    {% if g.kullanici.role in GECIKME_GOREBILEN %}{% set geciken = gecikme_sayisi() %}<a href="{{ url_for('gecikme.liste') }}" {% if yer == "gecikme.liste" %}aria-current="page"{% endif %}>Gecikmeler{% if geciken %} <span class="adet">{{ geciken }}<span class="gizli"> geciken iş</span></span>{% endif %}</a>{% endif %}
+    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\servis\gecikme.py", line 24, in sayi
+    return baglanti().execute(f"SELECT count(*) AS n FROM fn_gecikmeler() x{kosul}", deger).fetchone()["n"]
+           ^^^^^^^^^^
+  File "C:\Users\Alpy\Desktop\Midterm project\uygulama\tests\test_gecikme.py", line 157, in kopuk
+    raise psycopg.OperationalError("bağlantı koptu")
+psycopg.OperationalError: bağlantı koptu
+_________________ test_S02_kurulu_veritabanina_modul_eklenir __________________
+tests\test_gecikme.py:170: in test_S02_kurulu_veritabanina_modul_eklenir
+    assert db.execute("SELECT count(*) AS n FROM fn_gecikmeler()").fetchone()["n"] >= 0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\psycopg\connection.py:316: in execute
+    raise ex.with_traceback(None)
+E   psycopg.errors.UndefinedFunction: function fn_gecikmeler() does not exist
+E   LINE 1: SELECT count(*) AS n FROM fn_gecikmeler()
+E                                     ^
+E   HINT:  No function matches the given name and argument types. You might need to add explicit type casts.
+=========================== short test summary info ===========================
+FAILED tests/test_gecikme.py::test_TC_F05_karar_verilince_uyari_kalkar - Asse...
+FAILED tests/test_gecikme.py::test_S01_veritabani_kopunca_hata_sayfasi - Asse...
+FAILED tests/test_gecikme.py::test_S02_kurulu_veritabanina_modul_eklenir - ps...
+======================== 3 failed, 12 passed in 24.22s ========================

@@ -2,3 +2,5 @@ YOL_HARITASI.md
 __pycache__/
 *.pyc
 .claude/
+*.zip
+node_modules/

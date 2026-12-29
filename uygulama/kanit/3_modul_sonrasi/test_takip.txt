@@ -1,0 +1,46 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Scripts\python.exe
+rootdir: C:\Users\Alpy\Desktop\Midterm project\uygulama
+configfile: pytest.ini
+collecting ... collected 38 items
+
+tests/test_takip.py::test_sayfa_yetkileri[/takip-izinli0] PASSED
+tests/test_takip.py::test_sayfa_yetkileri[/raporlar-izinli1] PASSED
+tests/test_takip.py::test_sayfa_yetkileri[/bildirimler-izinli2] PASSED
+tests/test_takip.py::test_devir_ve_revizyon_yetkisi PASSED
+tests/test_takip.py::test_acik_isler_yalnizca_secilen_teknisyenin PASSED
+tests/test_takip.py::test_isi_olmayan_teknisyen PASSED
+tests/test_takip.py::test_gecersiz_teknisyen_suzgeci[abc] PASSED
+tests/test_takip.py::test_gecersiz_teknisyen_suzgeci[1] PASSED
+tests/test_takip.py::test_gecersiz_teknisyen_suzgeci[99999999999999] PASSED
+tests/test_takip.py::test_gecersiz_teknisyen_suzgeci[-3] PASSED
+tests/test_takip.py::test_yalnizca_bekleyen_teklifler_eskiden_yeniye PASSED
+tests/test_takip.py::test_gecerli_devir[ASSIGNED] PASSED
+tests/test_takip.py::test_gecerli_devir[IN_INSPECTION] PASSED
+tests/test_takip.py::test_geri_devir PASSED
+tests/test_takip.py::test_gecersiz_devir[ASSIGNED-ek0] PASSED
+tests/test_takip.py::test_gecersiz_devir[ASSIGNED-ek1] PASSED
+tests/test_takip.py::test_gecersiz_devir[ASSIGNED-ek2] PASSED
+tests/test_takip.py::test_gecersiz_devir[ASSIGNED-ek3] PASSED
+tests/test_takip.py::test_gecersiz_devir[ASSIGNED-ek4] PASSED
+tests/test_takip.py::test_gecersiz_devir[QUOTED-ek5] PASSED
+tests/test_takip.py::test_gecersiz_devir[OPENED-ek6] PASSED
+tests/test_takip.py::test_ayni_anda_iki_devir PASSED
+tests/test_takip.py::test_revizyon_ve_surum_siniri PASSED
+tests/test_takip.py::test_gecersiz_revizyon[ek0] PASSED
+tests/test_takip.py::test_gecersiz_revizyon[ek1] PASSED
+tests/test_takip.py::test_gecersiz_revizyon[ek2] PASSED
+tests/test_takip.py::test_gecersiz_revizyon[ek3] PASSED
+tests/test_takip.py::test_gecersiz_revizyon[ek4] PASSED
+tests/test_takip.py::test_gecersiz_revizyon[ek5] PASSED
+tests/test_takip.py::test_gecersiz_revizyon[ek6] PASSED
+tests/test_takip.py::test_revizyon_yanlis_kisi_ve_yanlis_durum PASSED
+tests/test_takip.py::test_ayni_anda_revizyon_ve_kabul PASSED
+tests/test_takip.py::test_bildirimler_olusur_ve_turkce_gorunur PASSED
+tests/test_takip.py::test_okundu_isaretleme PASSED
+tests/test_takip.py::test_hepsini_oku_sonradan_geleni_ve_baskasini_etkilemez PASSED
+tests/test_takip.py::test_devredilen_isin_bildirimi_eski_teknisyende_baglantisiz PASSED
+tests/test_takip.py::test_raporlar_kayitlarla_ayni PASSED
+tests/test_takip.py::test_yoneticiye_is_atanamaz PASSED
+
+======================== 38 passed in 63.03s (0:01:03) ========================

@@ -1,12 +1,12 @@
 # LLM Kullanım Kaydı (SVATMP-29)
 
-Teknik Servis ve Tamir Takip Sistemi – SE 342 Vize Projesi
+Teknik Servis ve Tamir Takip Sistemi – SE 342 Vize Projesi ve Final
 
 | | |
 |---|---|
 | **Kullanılan araç** | Claude (Anthropic), Claude masaüstü uygulaması (Code) |
-| **Kullanan** | Cengiz Derin |
-| **Tarih** | 09.12.2026 |
+| **Kullanan** | Vize: Cengiz Derin · Final: Alpay Erduran (Bölüm 2) |
+| **Tarih** | Vize: 09.12.2026 · Final: 28–29.12.2026 |
 | **İlke** | LLM'in her çıktısı çalıştırılarak, dosyalarla karşılaştırılarak veya gözle incelenerek kontrol edildi. Kontrol edilmeyen çıktı teslime girmedi. |
 
 ---
@@ -145,7 +145,61 @@ Teknik Servis ve Tamir Takip Sistemi – SE 342 Vize Projesi
 
 ---
 
-## 2. Sunum için örnek (5. slayt)
+## 2. Final kayıtları
+
+**Kullanan:** Alpay Erduran · **Tarih:** 28–29.12.2026 · **Araç:** Claude (Anthropic), Claude masaüstü uygulaması (Code)
+
+### L-17 · Web uygulaması (FR-01…FR-13)
+| | |
+|---|---|
+| **İstenen** | Vize gereksinimlerinin çalışan uygulamaya dönüştürülmesi: önce giriş, yetki ve ana akış, sonra kalan ekranlar. |
+| **LLM çıktısı** | Flask uygulaması, giriş için `user_credential` tablosu ve 99 otomatik test. |
+| **Doğrulama** | 99/99 test geçti (`uygulama/kanit/1_modul_oncesi`); ekranlar tarayıcıda denendi. |
+| **Düzeltme** | Testler, ödemeyle aynı dakikada yapılan teslimin reddedildiğini gösterdi; düzeltildi (SVATMP-152). Karara bağlanmış teklifin bildiriminde "kararınız bekleniyor" yazması görsel kontrolde bulundu ve düzeltildi. |
+
+### L-18 · Gecikme uyarısı: gereksinim, tasarım ve kod
+| | |
+|---|---|
+| **İstenen** | Final yönergesindeki seçeneklerden kurallı uyarı modülü (seçimi Alpay yaptı). |
+| **LLM çıktısı** | FR-14, FR-15, BR-15, BR-16 ve test tasarımı; ardından `fn_gecikmeler()`, Gecikmeler sayfası ve menü sayacı. |
+| **Doğrulama** | Beklenen sonuçlar koddan önce commit edildi (`49f3206`). Sınır değerler son tarihten 1 saniye önce, tam o anda ve 1 saniye sonra denendi. |
+| **Düzeltme** | Kontrol listesiyle statik inceleme, LLM'in kendi kodunda iki kusur buldu: S-01 (SVATMP-150) ve S-02 (SVATMP-151). İkisi de testle doğrulandıktan sonra düzeltildi. |
+
+### L-19 · Testlerin çalıştırılması ve kanıtlar
+| | |
+|---|---|
+| **İstenen** | Yönergedeki en az 8 test case, modül öncesi ve sonrası regresyon, kanıt. |
+| **LLM çıktısı** | 15 test case, 114 otomatik test; çıktılar ve 11 tarayıcı ekran görüntüsü. |
+| **Doğrulama** | Eski 99 test aynı dosya ve veriyle modülden önce ve sonra çalıştırıldı (SHA-256 özetleri `ortam.txt` dosyalarında). |
+| **Düzeltme** | TC-F05 ilk çalıştırmada LLM'in yazdığı test betiğindeki hata yüzünden kaldı; uygulama doğruydu, betik düzeltildi. Sonuç gizlenmedi, `final/test_sonuclari.md` Bölüm 3'te yazılı. |
+
+### L-20 · Belgeler, diyagramlar ve Jira
+| | |
+|---|---|
+| **İstenen** | SRS, UML, ERD, README, Jira kayıtları ve final raporunun güncellenmesi. |
+| **LLM çıktısı** | SRS v1.2, UC-18, `user_credential`; Jira'da SVATMP-142…153; PDF rapor. İşler bittikten sonra 10 kaydın açıklaması genişletildi ve 30 alt görev eklendi (SVATMP-166…195). |
+| **Doğrulama** | Use case betiğinin yerleşim denetimi 0 sorun verdi, diyagramlara gözle bakıldı. |
+| **Düzeltme** | İlk yerleşimde iki ilişki çizgisi başka elipslere değiyordu; elipsler kaydırıldı. Jira'daki iki hata kaydının adımları testin yaptığından farklı yazılmıştı; testle karşılaştırılıp düzeltildi. |
+
+### L-21 · Masaüstü uygulaması (Electron)
+| | |
+|---|---|
+| **İstenen** | Uygulamanın masaüstü programı olması ve baştan sona test edilmesi. |
+| **LLM çıktısı** | `masaustu/`: sunucuyu başlatıp kapatan Electron penceresi ve dört rolü gerçek pencerede deneyen uçtan uca test. |
+| **Doğrulama** | Beklenen sonuçlar testten önce commit edildi (`2adb947`). 35 kontrol geçti; ardından 114 otomatik test yeniden geçti. |
+| **Düzeltme** | Ekran görüntüsüne bakınca, veritabanı hatası ekranında İngilizce teknik bir satır olduğu görüldü; kaldırılıp test yinelendi. Alpay'ın isteğiyle Jira kayıtları "Tamamlandı"dan "Yapılacaklar"a geri alındı ve başlatılmamış bir sprint'e kondu. |
+
+### L-22 · Eş zamanlı kullanım testleri ve S-03
+| | |
+|---|---|
+| **İstenen** | Projenin geliştirilebilecek noktaları; seçilen ikisi: karar süresini tek yerde toplamak ve aynı anda gelen işlemleri sınamak. |
+| **LLM çıktısı** | `fn_karar_suresi()`, 7 test case ve 12 otomatik test (`tests/test_es_zamanli.py`, TC-F10). |
+| **Doğrulama** | Beklenen sonuçlar koddan önce commit edildi (`fcb83e4`). Bütün testler yinelendi: 126 geçti. Kilit kaldırılmış bir kopyada testlerin kaldığı görüldü. |
+| **Düzeltme** | LLM'in S-03 düzeltmesi hatalıydı: açık bağlantılar eski süreyi kullanıyordu. TC-F10 yakaladı, düzeltildi (SVATMP-162). TC-E05 betiği de planda olmayan bir koşul arıyordu; koşul çıkarıldı. |
+
+---
+
+## 3. Sunum için örnek (vize, 5. slayt)
 
 **L-06:** LLM «extend» ilişkisini diyagrama ve belgelere doğru ekledi, ama Jira kaydını güncellemeyi atladı. Ekip, Jira açıklamasını diyagramla karşılaştırırken bu tutarsızlığı yakaladı ve düzeltti. Bu örnek, LLM çıktısının teslimden önce belgeler arası tutarlılık açısından kontrol edildiğini gösteriyor.
 

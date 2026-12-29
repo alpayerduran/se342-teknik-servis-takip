@@ -1,0 +1,35 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Scripts\python.exe
+rootdir: C:\Users\Alpy\Desktop\Midterm project\uygulama
+configfile: pytest.ini
+collecting ... collected 16 items
+
+tests/test_gecikme.py::test_TC_F01_geciken_onarim_gorunur PASSED
+tests/test_gecikme.py::test_TC_F02_onarim_siniri[fark0-0] PASSED
+tests/test_gecikme.py::test_TC_F02_onarim_siniri[fark1-0] PASSED
+tests/test_gecikme.py::test_TC_F02_onarim_siniri[fark2-1] PASSED
+tests/test_gecikme.py::test_TC_F03_karar_siniri[fark0-0] PASSED
+tests/test_gecikme.py::test_TC_F03_karar_siniri[fark1-0] PASSED
+tests/test_gecikme.py::test_TC_F03_karar_siniri[fark2-1] PASSED
+tests/test_gecikme.py::test_TC_F04_onarim_bitince_uyari_kalkar PASSED
+tests/test_gecikme.py::test_TC_F05_karar_verilince_uyari_kalkar PASSED
+tests/test_gecikme.py::test_TC_F06_revizyon_sureyi_yeniden_baslatir PASSED
+tests/test_gecikme.py::test_TC_F07_geciken_is_yok PASSED
+tests/test_gecikme.py::test_TC_F08_yetki PASSED
+tests/test_gecikme.py::test_TC_F09_performans gecikme uyarilari: 2505 satir, en yavas 21.0 ms
+acik isler (FR-08 a): 100 satir, en yavas 1.9 ms
+bekleyen teklifler (FR-08 b): 1256 satir, en yavas 5.8 ms
+PASSED
+tests/test_gecikme.py::test_S01_veritabani_kopunca_hata_sayfasi PASSED
+tests/test_gecikme.py::test_S02_kurulu_veritabanina_modul_eklenir PASSED
+tests/test_gecikme.py::test_TC_F10_karar_suresi_tek_yerde FAILED
+
+================================== FAILURES ===================================
+_____________________ test_TC_F10_karar_suresi_tek_yerde ______________________
+tests\test_gecikme.py:185: in test_TC_F10_karar_suresi_tek_yerde
+    assert satir(kisi, GOREVLI, dort) is None
+E   AssertionError: assert ' 23 Test T1 Ayşe Yılmaz 0532 111 2201 Mert Kaya Teklif 3 günden uzun süredir karar bekliyor 28.12.2026 13:53 1 gün ' is None
+E    +  where ' 23 Test T1 Ayşe Yılmaz 0532 111 2201 Mert Kaya Teklif 3 günden uzun süredir karar bekliyor 28.12.2026 13:53 1 gün ' = satir(<function kisi.<locals>.<lambda> at 0x00000220FF8658A0>, 1, 23)
+=========================== short test summary info ===========================
+FAILED tests/test_gecikme.py::test_TC_F10_karar_suresi_tek_yerde - AssertionE...
+======================== 1 failed, 15 passed in 33.74s ========================

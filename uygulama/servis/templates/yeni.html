@@ -1,0 +1,30 @@
+{% extends "taban.html" %}
+{% block baslik %}Yeni talep{% endblock %}
+{% block icerik %}
+{% set secili = form.get("cihaz") or (cihazlar[0].device_id|string if cihazlar else "yeni") %}
+<p><a href="{{ url_for('talepler.liste') }}">← Taleplerim</a></p>
+<section class="kart orta">
+  <h1>Yeni servis talebi</h1>
+  <form method="post" class="form">
+    {% include "_csrf.html" %}
+    <label>Cihaz
+      <select name="cihaz" id="cihaz">
+        {% for c in cihazlar %}<option value="{{ c.device_id }}" {{ "selected" if secili == c.device_id|string }}>{{ c.brand }} {{ c.model }} ({{ c.serial_no }})</option>{% endfor %}
+        <option value="yeni" {{ "selected" if secili == "yeni" }}>Yeni cihaz ekle</option>
+      </select>
+    </label>
+    <fieldset id="yeni-cihaz">
+      <legend>Yeni cihaz</legend>
+      <label>Cihaz türü <input name="tur" maxlength="40" value="{{ form.get('tur', '') }}" placeholder="Dizüstü bilgisayar"></label>
+      <label>Marka <input name="marka" maxlength="40" value="{{ form.get('marka', '') }}"></label>
+      <label>Model <input name="model" maxlength="60" value="{{ form.get('model', '') }}"></label>
+      <label>Seri numarası <input name="seri" maxlength="60" value="{{ form.get('seri', '') }}"></label>
+    </fieldset>
+    <label>Arıza açıklaması
+      <textarea name="ariza" rows="4" maxlength="2000" required placeholder="Ne oluyor, ne zaman başladı?">{{ form.get('ariza', '') }}</textarea>
+    </label>
+    <button>Talebi gönder</button>
+  </form>
+</section>
+<script src="{{ url_for('static', filename='yeni.js') }}"></script>
+{% endblock %}

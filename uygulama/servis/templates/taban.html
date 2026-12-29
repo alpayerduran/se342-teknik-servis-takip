@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block baslik %}{% endblock %} · Teknik Servis</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='stil.css') }}">
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="{{ url_for('talepler.ana') }}">Teknik Servis</a>
+  {% if g.kullanici %}
+  <nav aria-label="Ana menü">
+    {% set yer = request.endpoint %}
+    <a href="{{ url_for('talepler.liste') }}" {% if yer == "talepler.liste" %}aria-current="page"{% endif %}>Talepler</a>
+    {% if g.kullanici.role in ("SERVICE_AGENT", "MANAGER") %}<a href="{{ url_for('takip.liste') }}" {% if yer == "takip.liste" %}aria-current="page"{% endif %}>İş takibi</a>{% endif %}
+    {% if g.kullanici.role == "MANAGER" %}<a href="{{ url_for('takip.raporlar') }}" {% if yer == "takip.raporlar" %}aria-current="page"{% endif %}>Raporlar</a>{% endif %}
+    {% if g.kullanici.role in GECIKME_GOREBILEN %}{% set geciken = gecikme_sayisi() %}<a href="{{ url_for('gecikme.liste') }}" {% if yer == "gecikme.liste" %}aria-current="page"{% endif %}>Gecikmeler{% if geciken %} <span class="adet">{{ geciken }}<span class="gizli"> geciken iş</span></span>{% endif %}</a>{% endif %}
+    <a href="{{ url_for('takip.bildirimler') }}" {% if yer == "takip.bildirimler" %}aria-current="page"{% endif %}>Bildirimler{% if g.kullanici.okunmamis %} <span class="adet">{{ g.kullanici.okunmamis }}<span class="gizli"> okunmamış</span></span>{% endif %}</a>
+  </nav>
+  <div class="kisi">
+    <span><strong>{{ g.kullanici.full_name }}</strong><small>{{ ROLLER[g.kullanici.role] }}</small></span>
+    <form method="post" action="{{ url_for('giris.cikis') }}">{% include "_csrf.html" %}<button class="duz">Çıkış yap</button></form>
+  </div>
+  {% endif %}
+</header>
+<main>
+  {% for tur, ileti in get_flashed_messages(with_categories=true) %}
+  <p class="ileti {{ tur }}" role="{{ 'alert' if tur == 'hata' else 'status' }}">{{ ileti }}</p>
+  {% endfor %}
+  {% block icerik %}{% endblock %}
+</main>
+</body>
+</html>

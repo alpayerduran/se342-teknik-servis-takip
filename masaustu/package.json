@@ -1,0 +1,16 @@
+{
+  "name": "teknik-servis-masaustu",
+  "productName": "Teknik Servis",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Teknik Servis ve Tamir Takip Sistemi, masaüstü sürümü",
+  "author": "Alpay Erduran",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/uctan_uca.js"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}

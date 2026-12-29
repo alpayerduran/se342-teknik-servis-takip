@@ -1,0 +1,27 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Scripts\python.exe
+rootdir: C:\Users\Alpy\Desktop\Midterm project\uygulama
+configfile: pytest.ini
+collecting ... collected 19 items
+
+tests/test_giris_yetki.py::test_girissiz_sayfa_giris_ekranina_gider PASSED
+tests/test_giris_yetki.py::test_hatali_giris[ayse.yilmaz@mail.example-yanlis] PASSED
+tests/test_giris_yetki.py::test_hatali_giris[yok@mail.example-Demo-2026] PASSED
+tests/test_giris_yetki.py::test_hatali_giris[-] PASSED
+tests/test_giris_yetki.py::test_hatali_giris[' OR 1=1 ---x] PASSED
+tests/test_giris_yetki.py::test_sifre_acik_saklanmaz PASSED
+tests/test_giris_yetki.py::test_cikis_oturumu_kapatir PASSED
+tests/test_giris_yetki.py::test_csrf_kodu_olmayan_form_reddedilir PASSED
+tests/test_giris_yetki.py::test_islemi_yalnizca_yetkili_rol_yapar[OPENED-ata-1] PASSED
+tests/test_giris_yetki.py::test_islemi_yalnizca_yetkili_rol_yapar[ASSIGNED-incele-3] PASSED
+tests/test_giris_yetki.py::test_islemi_yalnizca_yetkili_rol_yapar[IN_INSPECTION-teklif-3] PASSED
+tests/test_giris_yetki.py::test_islemi_yalnizca_yetkili_rol_yapar[QUOTED-karar-6] PASSED
+tests/test_giris_yetki.py::test_islemi_yalnizca_yetkili_rol_yapar[IN_REPAIR-onarildi-3] PASSED
+tests/test_giris_yetki.py::test_islemi_yalnizca_yetkili_rol_yapar[REPAIRED-odeme-1] PASSED
+tests/test_giris_yetki.py::test_islemi_yalnizca_yetkili_rol_yapar[ODENDI-teslim-1] PASSED
+tests/test_giris_yetki.py::test_talep_acma_yalnizca_musteride PASSED
+tests/test_giris_yetki.py::test_talebi_gorebilenler PASSED
+tests/test_giris_yetki.py::test_teknisyen_durum_gecmisini_gormez PASSED
+tests/test_giris_yetki.py::test_olmayan_kayit_ve_islem_404 PASSED
+
+============================= 19 passed in 28.37s =============================

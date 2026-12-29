@@ -1,11 +1,11 @@
 # Teknik Servis ve Tamir Takip Sistemi
-## Yazılım Gereksinim Belirtimi (SRS) – v1.1
+## Yazılım Gereksinim Belirtimi (SRS) – v1.2
 
 | | |
 |---|---|
-| **Ders** | SE 342 Yazılım Testi ve Doğrulama – Vize Projesi |
-| **Ekip** | ______________________ (No: ________) · ______________________ (No: ________) |
-| **Tarih** | 9 Aralık 2026 |
+| **Ders** | SE 342 Yazılım Testi ve Doğrulama – Vize projesi, final sürümü |
+| **Hazırlayan** | Vize (v1.0, v1.1): Alpay Erduran (230706002), Cengiz Derin (230706011) · Final (v1.2): Alpay Erduran (230706002) |
+| **Tarih** | 29 Aralık 2026 (vize sürümü: 9 Aralık 2026) |
 | **Jira projesi** | https://alpayerduran.atlassian.net/jira/software/projects/SVATMP/boards/35/backlog |
 | **Belge durumu** | Gözden geçirmeye hazır (statik inceleme: bkz. `statik_inceleme.md`) |
 
@@ -16,6 +16,7 @@
 | 0.1 | 09.12.2026 | İlk taslak | |
 | 1.0 | 09.12.2026 | Statik inceleme bulgularına göre düzeltildi | |
 | 1.1 | 09.12.2026 | FR-09…FR-13 eklendi (yeniden atama, teklif revizyonu, bildirim, ödeme, yönetici raporları); BR-12…BR-14, V-10, V-11, Q-06, Q-07 eklendi; V-02, V-03, BR-02, BR-04, BR-08 ve kapsam güncellendi; sequence diyagramına FR-09…FR-11 adımları eklendi (mesaj 01–50); v1.1 statik incelemesi (B-07: TRUNCATE koruması) | |
+| 1.2 | 29.12.2026 | Final: gecikme uyarısı modülü (FR-14, FR-15, BR-15, BR-16, UC-18); web uygulaması ve giriş kapsama alındı; ERD'ye `user_credential` eklendi; masaüstü sürümü (NFR-04); NFR-02, V-05, V-11, Q-02 ve izlenebilirlik matrisi güncellendi | Alpay Erduran |
 
 ---
 
@@ -75,6 +76,7 @@ Tüm kullanıcılar tek bir kullanıcı tablosunda (`app_user`) rol alanıyla tu
 | Teknisyene göre açık talepleri listeleme | – | ✔ | ✔ (yalnızca kendisi) | ✔ |
 | Karar bekleyen teklifleri listeleme | – | ✔ | – | ✔ |
 | Yönetici raporlarını görüntüleme (FR-13) | – | – | – | ✔ |
+| Gecikme uyarılarını görüntüleme (FR-14, FR-15) | – | ✔ (tümü) | ✔ (yalnızca kendi talepleri) | ✔ (tümü) |
 
 ### 2.2 Talep yaşam döngüsü (durum modeli)
 
@@ -107,7 +109,7 @@ Tüm kullanıcılar tek bir kullanıcı tablosunda (`app_user`) rol alanıyla tu
 **Durum değiştirmeyen işlemler:** Yeniden atama (FR-09), teklif revizyonu (FR-10) ve ödeme kaydı (FR-12) talebin durumunu değiştirmez; kendi tablolarına (`assignment_history`, `quote`, `payment`) kaydedilir.
 
 ### 2.3 Kısıtlar
-- **K-01:** Vize kapsamında web arayüzü veya çalışan uygulama geliştirilmez; gereksinimler veritabanı kısıtları, SQL sorguları ve tasarım belgeleri üzerinden doğrulanır.
+- **K-01:** Vize kapsamında web arayüzü veya çalışan uygulama geliştirilmez; gereksinimler veritabanı kısıtları, SQL sorguları ve tasarım belgeleri üzerinden doğrulanır. (v1.2: finalde web uygulaması geliştirildi; bkz. Bölüm 6.)
 - **K-02:** Veritabanı ilişkisel olmalı; `schema.sql` boş bir veritabanında hatasız çalışmalıdır.
 - **K-03:** Proje planı ve takibi Jira'da yapılır; her Jira kaydı ilgili gereksinim kimliğini taşır.
 
@@ -131,6 +133,8 @@ Tüm kullanıcılar tek bir kullanıcı tablosunda (`app_user`) rol alanıyla tu
 | **BR-12** | Talep yalnızca `ASSIGNED` veya `IN_INSPECTION` durumundayken, yalnızca servis görevlisi tarafından ve gerekçe yazılarak başka bir teknisyene yeniden atanabilir; her yeniden atama değiştirilemez biçimde kaydedilir. | Trigger `trg_request_update` + `trg_assignment_insert`, ertelenmiş `trg_request_assignment_complete` (kaydı eksik yeniden atama COMMIT edilemez), `CHECK reason`, `trg_assignment_readonly`, `trg_assignment_no_truncate` |
 | **BR-13** | Ödeme yalnızca `REPAIRED` durumundaki talep için, kabul edilen teklif tutarının tamamı olarak ve servis görevlisi tarafından alınır; ödeme alınmadan teslim yapılamaz. Ödeme kaydı değiştirilemez ve silinemez. | `payment` (`UNIQUE request_id`, `CHECK method`) + trigger `trg_payment_insert`, `trg_payment_readonly`, `trg_payment_no_truncate`, `trg_request_update` (T7 koşulu) |
 | **BR-14** | Teklif yalnızca talep `QUOTED` ve teklif `PENDING` iken, talebe atanmış teknisyen tarafından revize edilir: eski sürüm `SUPERSEDED` olur, yeni sürüm aynı işlemde `PENDING` olarak verilir. Teklifin içeriği yerinde değiştirilemez. | Trigger `trg_quote_insert`, `trg_quote_update`, ertelenmiş `trg_quote_revision_complete` |
+| **BR-15** | Gecikme uyarısı saklanmaz; her görüntülemede güncel veriden hesaplanır. Geciken iş yoksa sayı 0'dır. | `fn_gecikmeler()` (`uygulama/sql/02_gecikme.sql`) |
+| **BR-16** | Görevli ve yönetici tüm uyarıları, teknisyen yalnızca kendisine atanmış taleplerinkini görür; müşteri uyarıları görmez. | `uygulama/servis/gecikme.py` |
 
 ---
 
@@ -426,6 +430,48 @@ Tüm kullanıcılar tek bir kullanıcı tablosunda (`app_user`) rol alanıyla tu
 
 ---
 
+### FR-14 · Onarım gecikmesi uyarısı
+**Öncelik:** Should · **Jira:** SVATMP-143 · **Use case:** UC-18
+
+**Kullanıcı hikâyesi:** Bir servis görevlisi olarak, tahmini süresi aşılan onarımları görmek istiyorum, böylece teknisyeni ve müşteriyi zamanında bilgilendirebilirim.
+
+**Gereksinim:** Sistem, `IN_REPAIR` durumundaki bir talepte onarım başlangıcından itibaren kabul edilen teklifteki tahmini gün sayısı (`quote.estimated_days`) aşıldığında uyarı göstermelidir.
+
+**Kabul kriterleri:**
+
+| Kriter | Koşul | Beklenen sonuç |
+|--------|-------|----------------|
+| K1 | Şimdi > onarım başlangıcı + tahmini gün | Uyarı görünür: talep, müşteri, teknisyen, son tarih ve gecikme |
+| K2 – Sınır | Şimdi ≤ onarım başlangıcı + tahmini gün | Uyarı görünmez (tam son tarihte gecikme yoktur) |
+| K3 | Onarım tamamlanır (`REPAIRED`) | Uyarı kalkar |
+
+**İlgili kurallar:** BR-15, BR-16 · NFR-02
+**Doğrulama:** Statik inceleme (`final/statik_inceleme.md`) · otomatik ve elle test
+**Test durumları:** TC-F01, TC-F02, TC-F04, TC-F07, TC-F08, TC-F09
+
+---
+
+### FR-15 · Karar bekleyen teklif uyarısı
+**Öncelik:** Should · **Jira:** SVATMP-144 · **Use case:** UC-18
+
+**Kullanıcı hikâyesi:** Bir servis görevlisi olarak, uzun süredir karar bekleyen teklifleri görmek istiyorum, böylece müşteriyi arayıp sürecin ilerlemesini sağlayabilirim.
+
+**Gereksinim:** Sistem, müşteri kararı bekleyen (`PENDING`) bir teklif verilişinden itibaren 3 günü aştığında uyarı göstermelidir.
+
+**Kabul kriterleri:**
+
+| Kriter | Koşul | Beklenen sonuç |
+|--------|-------|----------------|
+| K1 – Sınır | Şimdi > teklif zamanı + 3 gün | Uyarı görünür; tam 3 günde görünmez |
+| K2 | Müşteri kabul veya ret kararı verir | Uyarı kalkar |
+| K3 | Teklif revize edilir (FR-10) | Süre yeni sürümün verilişinden yeniden başlar |
+
+**İlgili kurallar:** BR-15, BR-16 · NFR-02
+**Doğrulama:** Statik inceleme (`final/statik_inceleme.md`) · otomatik ve elle test
+**Test durumları:** TC-F03, TC-F05, TC-F06, TC-F08, TC-F09
+
+---
+
 ## 5. İşlevsel olmayan gereksinimler (NFR) – ölçülebilir
 
 ### NFR-01 · Veri bütünlüğü *(ISO/IEC 25010: Güvenilirlik – Bütünlük)*
@@ -456,7 +502,7 @@ Tüm kullanıcılar tek bir kullanıcı tablosunda (`app_user`) rol alanıyla tu
 | S2 | Aynı ortam | `EXPLAIN` çalıştırılır | Plan tam tablo taraması değil, indeks kullanımı gösterir |
 
 **İlgili:** FR-08
-**Doğrulama:** Vize: indekslerin `schema.sql` içinde statik kontrolü ve `tests/performance_test.sql` ile 10.000 talepte ölçüm (`EXPLAIN ANALYZE` + 5'er çalıştırma) · Final: uygulama üzerinden performans testi
+**Doğrulama:** Vize: indekslerin `schema.sql` içinde statik kontrolü ve `tests/performance_test.sql` ile 10.000 talepte ölçüm (`EXPLAIN ANALYZE` + 5'er çalıştırma) · Final: 10.000 talepte FR-08 ve gecikme uyarısı sorguları (TC-F09; en yavaş çalışma 21,6 ms)
 
 ### NFR-03 · Denetlenebilirlik ve izlenebilirlik *(ISO/IEC 25010: Güvenlik – Hesap verebilirlik)*
 **Öncelik:** Must · **Jira:** SVATMP-21
@@ -477,6 +523,15 @@ Tüm kullanıcılar tek bir kullanıcı tablosunda (`app_user`) rol alanıyla tu
 **İlgili:** FR-07, BR-10
 **Doğrulama:** SQL kontrol sorgusu + ERD statik incelemesi
 
+### NFR-04 · Masaüstünde çalışma *(ISO/IEC 25010: Taşınabilirlik – Kurulabilirlik)*
+**Öncelik:** Should · **Jira:** SVATMP-153
+
+**Gereksinim:** Uygulama Windows'ta kendi penceresinde açılmalı; sunucuyu kendisi başlatıp kapatmalı ve web sürümüyle aynı kuralları uygulamalıdır.
+
+**Ölçüt:** Pencere kapanınca sunucu süreci kalmamalı ve veri korunmalıdır. Veritabanına ulaşılamazsa pencere çökmeden Türkçe bir hata iletisi ve "Yeniden dene" göstermelidir. Pencere dış sitelere gidememelidir.
+
+**Doğrulama:** `masaustu/test/uctan_uca.js` (TC-D01…TC-D06)
+
 ---
 
 ## 6. Kapsam
@@ -489,12 +544,18 @@ Tüm kullanıcılar tek bir kullanıcı tablosunda (`app_user`) rol alanıyla tu
 - Durum geçmişi (2 kişilik ekip zorunlu kapsamı)
 - Gereksinim, UML ve ERD'nin statik incelemesi
 
+**Kapsam içinde (final):**
+- FR-01…FR-13'ün web uygulaması, e-posta ve şifreyle giriş, rol bazlı yetki (`uygulama/`)
+- Yeni modül: gecikme uyarısı (FR-14, FR-15)
+- Masaüstü uygulaması (NFR-04, `masaustu/`)
+- Statik inceleme, dinamik testler ve regresyon (`final/`)
+
 **Kapsam dışında:**
-- Web / mobil arayüz, çalışan uygulama ve dinamik testler (final kapsamı)
-- Kullanıcı kaydı, şifre ve oturum yönetimi (kullanıcılar seed verisiyle hazır)
+- Mobil uygulama
+- Yeni kullanıcı kaydı ve şifre sıfırlama (kullanıcılar seed verisiyle hazır)
 - Online ödeme (sanal POS), fatura kesme ve muhasebe (ödeme kaydı FR-12 ile kapsam içinde)
 - Yedek parça stok yönetimi
-- SMS / e-posta gönderimi (bildirim kayıtları FR-11 ile kapsam içinde; gönderim final uygulamasında)
+- SMS / e-posta gönderimi (bildirim kayıtları FR-11 ile kapsam içinde; uygulama içinde gösterilir)
 - Garanti takibi ve birden çok şube yönetimi
 
 ## 7. Varsayımlar
@@ -505,20 +566,20 @@ Tüm kullanıcılar tek bir kullanıcı tablosunda (`app_user`) rol alanıyla tu
 | V-02 | Bir talep aynı anda tek teknisyene atanır; teklif verilene kadar gerekçeyle başka teknisyene devredilebilir (FR-09). | Teklif teknisyene aittir; teklif sonrası devir, teklifin sahipliğini belirsizleştirir |
 | V-03 | Bir talebin aynı anda tek geçerli teklifi olur; müşteri karar verene kadar teklif en fazla 3 sürüme revize edilebilir (FR-10); reddedilirse talep kapanır. | Senaryo: "reddederse talep kapanır"; revizyon reddi önler |
 | V-04 | Teklif tutarı Türk lirasıdır ve KDV dahildir. | Para birimi belirtilmemiş |
-| V-05 | Teklifin geçerlilik süresi yoktur; karar verilene kadar `PENDING` kalır. | Süre aşımı kuralı senaryoda yok |
+| V-05 | Teklifin geçerlilik süresi yoktur; karar verilene kadar `PENDING` kalır. | Süre aşımı kuralı senaryoda yok. FR-15 yalnızca uyarır; teklifi geçersiz kılmaz |
 | V-06 | Tüm kullanıcılar tek `app_user` tablosunda rolle ayrılır. | Durum geçmişinde "değiştiren kişi" için tek FK yeterli olur |
 | V-07 | Reddedilen talepte cihaz müşteriye iade edilir; iade ayrı bir durum olarak izlenmez. | Senaryo yalnızca "talep kapanır" diyor |
 | V-08 | Müşteri kararı (kabul / ret) sistem üzerinden müşteri hesabıyla verilir. | Durum geçmişinde değiştiren kişi müşteri olur |
 | V-09 | Teslim alan kişinin kimlik doğrulaması kapsam dışıdır; yalnızca teslim tarihi kaydedilir. | Vize kapsamı sınırlı |
 | V-10 | Ödeme tek seferde ve kabul edilen teklif tutarının tamamı olarak alınır; kısmi ödeme ve iade yoktur. | Ödeme kuralını test edilebilir tutar |
-| V-11 | Bildirimler veritabanında kayıt olarak üretilir; e-posta / SMS gönderimi uygulama katmanının işidir. | Vizede çalışan uygulama yok (K-01) |
+| V-11 | Bildirimler veritabanında kayıt olarak üretilir; e-posta / SMS gönderimi uygulama katmanının işidir. | Final uygulaması bildirimleri ekranda gösterir; e-posta / SMS göndermez |
 
 ## 8. Belirsizlikler ve verilen kararlar
 
 | # | Soru | Karar | Bağlı kayıt |
 |---|------|-------|-------------|
 | Q-01 | Müşteri teklifi kabul ettikten sonra vazgeçebilir mi? | Hayır; karar geri alınamaz. | BR-06 |
-| Q-02 | Teknisyen inceleme sırasında onarılamaz derse ne olur? | Vize kapsamında yok; teklif verilir ve müşteri reddederse talep kapanır. Finalde değerlendirilecek. | V-03 |
+| Q-02 | Teknisyen inceleme sırasında onarılamaz derse ne olur? | Vize kapsamında yok; teklif verilir ve müşteri reddederse talep kapanır. Finalde de aynı bırakıldı. | V-03 |
 | Q-03 | Reddedilen talep yeniden açılabilir mi? | Hayır; müşteri yeni talep açar. | BR-07 |
 | Q-04 | "Açık talep" hangi durumları kapsar? | `DELIVERED` ve `CLOSED_REJECTED` dışındaki tüm durumlar. | BR-11 |
 | Q-05 | Teklif kabul edildiği anda mı onarım başlar? | Evet; kabulle talep aynı işlemde `IN_REPAIR` olur. | FR-04 |
@@ -544,19 +605,22 @@ Tüm kullanıcılar tek bir kullanıcı tablosunda (`app_user`) rol alanıyla tu
 | FR-11 | BR-10 | SVATMP-129 | UC-15 Bildirimleri görüntüle | Notlar: mesaj 10, 14, 29 sonrası | `notification`, bildirim trigger'ları | Sorgu 6 | TC-11-01…03 |
 | FR-12 | BR-08, BR-13 | SVATMP-130 | UC-16 Ödemeyi kaydet | – | `payment`, T7 koşulu, TRUNCATE koruması | Sorgu 7 | TC-12-01…07 |
 | FR-13 | BR-02, BR-11 | SVATMP-131 | UC-17 Raporları görüntüle | – | 4 görünüm (`v_…`) | Sorgu 8–11 | TC-13-01…02 |
-| NFR-01 | BR-02, BR-03, BR-04, BR-05, BR-06, BR-08, BR-09 | SVATMP-19 | – | – | Tüm CHECK / FK / trigger | negatif test betiği | TC-N1-01…12 (geçersiz veri), TC-BR-01…07 (iş kuralları), TC-N1-S2-01…05 (geçerli işlemlerin kabulü) |
+| FR-14 | BR-15, BR-16 | SVATMP-143 | UC-18 Gecikme uyarılarını görüntüle | – | `fn_gecikmeler()`: `status_history`, `quote.estimated_days` | `uygulama/sql/02_gecikme.sql` | TC-F01, F02, F04, F07…F09 |
+| FR-15 | BR-15, BR-16 | SVATMP-144 | UC-18 Gecikme uyarılarını görüntüle | – | `fn_gecikmeler()`, `fn_karar_suresi()`: `quote.created_at` | `uygulama/sql/02_gecikme.sql` | TC-F03, F05, F06, F08…F10 |
+| NFR-01 | BR-02, BR-03, BR-04, BR-05, BR-06, BR-08, BR-09 | SVATMP-19 | – | – | Tüm CHECK / FK / trigger | negatif test betiği | TC-N1-01…12 (geçersiz veri), TC-BR-01…07 (iş kuralları), TC-N1-S2-01…05 (geçerli işlemlerin kabulü), final: TC-E01…E05 (eş zamanlı işlemler) |
 | NFR-02 | – | SVATMP-20 | – | – | indeksler | `tests/performance_test.sql` (`EXPLAIN ANALYZE`, süre ölçümü) | TC-N2-01…02 |
 | NFR-03 | BR-10 | SVATMP-21 | UC-08, UC-11 | – | `status_history` NOT NULL + trigger'lar | kontrol sorgusu + negatif testler | TC-N3-01…06 |
+| NFR-04 | – | SVATMP-153 | – | – | – | – | TC-D01…06 |
 
 ## 10. Tasarım belgeleri
 
 | Belge | Dosya | Kaynak |
 |-------|-------|--------|
-| Use Case diyagramı (UC-01…UC-17) | `uml/use_case.png`, `uml/use_case.svg` | `uml/use_case.py` |
+| Use Case diyagramı (UC-01…UC-18) | `uml/use_case.png`, `uml/use_case.svg` | `uml/use_case.py` |
 | Sequence diyagramı (talep açılışı → teklif kararı, kabul / ret; v1.1: yeniden atama, teklif revizyonu, bildirimler) | `uml/sequence.png`, `uml/sequence.svg` | `uml/sequence.puml` |
 | ERD (crow's foot) | `uml/erd.png`, `uml/erd.svg` | `uml/erd.puml` |
 
-**Kullanım senaryoları:** UC-01 Servis talebi aç · UC-02 Talebi teknisyene ata · UC-03 Cihazı incele · UC-04 Fiyat teklifi hazırla · UC-05 Fiyat teklifine karar ver (kabul / ret) · UC-06 Onarımı tamamla · UC-07 Cihazı teslim et · UC-08 Durum geçmişini görüntüle · UC-09 Teknisyene atanmış açık talepleri listele · UC-10 Karar bekleyen teklifleri listele · UC-11 Durum değişikliğini kaydet («include»: UC-01…UC-07'deki her durum değişikliğinde zorunlu çalışır) · UC-12 Cihazı kaydet («extend» → UC-01; koşul: cihaz sistemde kayıtlı değil) · UC-13 Talebi yeniden ata · UC-14 Teklifi revize et · UC-15 Bildirimleri görüntüle · UC-16 Ödemeyi kaydet · UC-17 Yönetici raporlarını görüntüle.
+**Kullanım senaryoları:** UC-01 Servis talebi aç · UC-02 Talebi teknisyene ata · UC-03 Cihazı incele · UC-04 Fiyat teklifi hazırla · UC-05 Fiyat teklifine karar ver (kabul / ret) · UC-06 Onarımı tamamla · UC-07 Cihazı teslim et · UC-08 Durum geçmişini görüntüle · UC-09 Teknisyene atanmış açık talepleri listele · UC-10 Karar bekleyen teklifleri listele · UC-11 Durum değişikliğini kaydet («include»: UC-01…UC-07'deki her durum değişikliğinde zorunlu çalışır) · UC-12 Cihazı kaydet («extend» → UC-01; koşul: cihaz sistemde kayıtlı değil) · UC-13 Talebi yeniden ata · UC-14 Teklifi revize et · UC-15 Bildirimleri görüntüle · UC-16 Ödemeyi kaydet · UC-17 Yönetici raporlarını görüntüle · UC-18 Gecikme uyarılarını görüntüle.
 
 ## 11. Gereksinim kalite kontrolü (yazar öz kontrolü)
 
