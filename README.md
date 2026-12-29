@@ -8,10 +8,11 @@ Müşterilerin arızalı cihazları için servis talebi açtığı, talebin tekn
 
 ## Final (Alpay Erduran, 230706002)
 
+- **Dal:** bu bireysel final `final-alpay` dalındadır. Ortak vize teslimi `main` dalında ve `vize` etiketindedir.
 - **Web uygulaması:** FR-01…FR-13, giriş ve rol bazlı yetki (`uygulama/`, Flask + PostgreSQL).
 - **Yeni modül:** gecikme uyarısı (FR-14 onarım gecikmesi, FR-15 karar bekleyen teklif).
 - **Testler:** 15 test case (15 PASS), 114 otomatik test (114 geçti); modülden önceki 99 test modülden sonra tekrarlandı.
-- **Jira:** SVATMP-142 epiği ve altındaki SVATMP-143…152.
+- **Jira:** SVATMP-142 epiği ve altındaki SVATMP-143…152 (etiket: `final-alpay`).
 
 Çalıştırmak için (PostgreSQL ve Python 3 gerekir; ayrıntı `uygulama/README.md`):
 
