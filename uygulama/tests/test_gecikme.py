@@ -171,3 +171,20 @@ def test_S02_kurulu_veritabanina_modul_eklenir(db):
         assert db.execute("SELECT count(*) AS n FROM service_request").fetchone() == n
     finally:
         db.execute((kur.KLASOR / "sql" / "02_gecikme.sql").read_text(encoding="utf-8"))
+
+
+def test_TC_F10_karar_suresi_tek_yerde(kisi, talep, db):
+    """S-03: süre yalnızca fn_karar_suresi()'nde değişince kural da ekrandaki yazı da değişir."""
+    tanim = "CREATE OR REPLACE FUNCTION fn_karar_suresi() RETURNS INTEGER LANGUAGE sql IMMUTABLE AS 'SELECT %d'"
+    dort, alti = talep("QUOTED"), talep("QUOTED")
+    eskit(db, dort, 4)
+    eskit(db, alti, 6)
+    assert "3 günden uzun" in satir(kisi, GOREVLI, dort)
+    db.execute(tanim % 5)
+    try:
+        assert satir(kisi, GOREVLI, dort) is None
+        s = satir(kisi, GOREVLI, alti)
+        assert "Teklif 5 günden uzun süredir karar bekliyor" in s and s.endswith(" 1 gün ")
+        assert "5 günden uzun" in kisi(GOREVLI).get(f"/talepler/{alti}").text
+    finally:
+        db.execute(tanim % 3)

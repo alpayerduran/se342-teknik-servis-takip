@@ -9,7 +9,7 @@
     <tr><td>{{ x.request_id }}</td>
       <td><a href="{{ url_for('talepler.detay', talep_id=x.request_id) }}">{{ x.brand }} {{ x.model }}</a></td>
       <td class="genis">{{ x.musteri }}{% if x.phone and g.kullanici.role == "SERVICE_AGENT" %}<small>{{ x.phone }}</small>{% endif %}</td>
-      <td class="genis">{{ x.teknisyen }}</td><td>{{ GECIKME_TURLERI[x.tur] }}</td>
+      <td class="genis">{{ x.teknisyen }}</td><td>{{ x|uyari_metni }}</td>
       <td class="zaman genis">{{ x.son_tarih|tarih }}</td>
       <td class="sag zaman"><strong class="gec">{{ x.gecikme|sure }}</strong></td></tr>
   {% endfor %}</tbody>

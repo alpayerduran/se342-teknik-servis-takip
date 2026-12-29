@@ -1,0 +1,44 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Scripts\python.exe
+rootdir: C:\Users\Alpy\Desktop\Midterm project\uygulama
+configfile: pytest.ini
+collecting ... collected 11 items
+
+tests/test_es_zamanli.py::test_TC_E01_kabul_ve_revizyon[once_ilk] PASSED
+tests/test_es_zamanli.py::test_TC_E01_kabul_ve_revizyon[once_ikinci] PASSED
+tests/test_es_zamanli.py::test_TC_E02_iki_odeme[once_ilk] PASSED
+tests/test_es_zamanli.py::test_TC_E02_iki_odeme[once_ikinci] PASSED
+tests/test_es_zamanli.py::test_TC_E03_iki_atama[once_ilk] PASSED
+tests/test_es_zamanli.py::test_TC_E03_iki_atama[once_ikinci] PASSED
+tests/test_es_zamanli.py::test_TC_E04_kabul_ve_ret[once_ilk] PASSED
+tests/test_es_zamanli.py::test_TC_E04_kabul_ve_ret[once_ikinci] PASSED
+tests/test_es_zamanli.py::test_TC_E05_ayni_seri_numarasi[once_ilk] FAILED
+tests/test_es_zamanli.py::test_TC_E05_ayni_seri_numarasi[once_ikinci] PASSED
+tests/test_es_zamanli.py::test_TC_E06_yirmi_oturum 20 oturum: 200 istek, en yavas 170 ms
+PASSED
+
+================================== FAILURES ===================================
+__________________ test_TC_E05_ayni_seri_numarasi[once_ilk] ___________________
+tests\test_es_zamanli.py:129: in test_TC_E05_ayni_seri_numarasi
+    kazanan, ileti = yaristir(
+tests\test_es_zamanli.py:53: in yaristir
+    assert (once.status_code, sonra.status_code) == (302, 422), sonra.text
+E   AssertionError: <!doctype html>
+E     <html lang=en>
+E     <title>Redirecting...</title>
+E     <h1>Redirecting...</h1>
+E     <p>You should be redirected automatically to the target URL: <a href="/talepler/19">/talepler/19</a>. If not, click the link.
+E     
+E   assert (422, 302) == (302, 422)
+E     
+E     At index 0 diff: 422 != 302
+E     
+E     Full diff:
+E       (
+E     +     422,
+E           302,
+E     -     422,
+E       )
+=========================== short test summary info ===========================
+FAILED tests/test_es_zamanli.py::test_TC_E05_ayni_seri_numarasi[once_ilk] - A...
+======================== 1 failed, 10 passed in 29.71s ========================

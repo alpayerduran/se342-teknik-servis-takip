@@ -8,7 +8,6 @@ from .giris import rol_gerekli
 bp = Blueprint("gecikme", __name__)
 
 GOREBILEN = ("SERVICE_AGENT", "MANAGER", "TECHNICIAN")
-TURLER = {"ONARIM": "Onarım tahmini süreyi aştı", "KARAR": "Teklif 3 günden uzun süredir karar bekliyor"}
 
 
 def _kosul():
@@ -44,6 +43,13 @@ def sure(fark):
     return f"{saat} saat" if saat else "1 saatten az"
 
 
+def uyari_metni(x):
+    """Gün sayısı uyarının kendi verisinden gelir; süre yalnızca fn_karar_suresi()'nde tanımlıdır (S-03)."""
+    if x["tur"] == "ONARIM":
+        return "Onarım tahmini süreyi aştı"
+    return f"Teklif {(x['son_tarih'] - x['baslangic']).days} günden uzun süredir karar bekliyor"
+
+
 @bp.get("/gecikmeler")
 @rol_gerekli(*GOREBILEN)
 def liste():
@@ -61,5 +67,5 @@ def liste():
 
 
 def init_app(app):
-    app.jinja_env.filters["sure"] = sure
-    app.jinja_env.globals.update(gecikme_sayisi=sayi, GECIKME_TURLERI=TURLER, GECIKME_GOREBILEN=GOREBILEN)
+    app.jinja_env.filters.update(sure=sure, uyari_metni=uyari_metni)
+    app.jinja_env.globals.update(gecikme_sayisi=sayi, GECIKME_GOREBILEN=GOREBILEN)

@@ -1,5 +1,10 @@
 -- Gecikme uyarısı (FR-14, FR-15). Uyarı saklanmaz; her çağrıda güncel veriden hesaplanır (BR-15).
 -- p_simdi yalnızca sınır değer testlerinde verilir; uygulama varsayılanı (şimdi) kullanır.
+
+-- FR-15: teklifin karar için bekleyebileceği gün sayısı. Tek tanım yeridir; ekrandaki yazı da buradan gelir (S-03).
+CREATE OR REPLACE FUNCTION fn_karar_suresi() RETURNS INTEGER
+LANGUAGE sql IMMUTABLE AS $$ SELECT 3 $$;
+
 CREATE OR REPLACE FUNCTION fn_gecikmeler(p_simdi TIMESTAMP DEFAULT LOCALTIMESTAMP)
 RETURNS TABLE (request_id INTEGER, technician_id INTEGER, tur TEXT, baslangic TIMESTAMP, son_tarih TIMESTAMP)
 LANGUAGE sql STABLE AS $$
@@ -12,10 +17,11 @@ LANGUAGE sql STABLE AS $$
      WHERE r.status = 'IN_REPAIR'
        AND p_simdi > h.changed_at + make_interval(days => q.estimated_days)
     UNION ALL
-    -- FR-15: teklif 3 günü aşkın süredir müşteri kararı bekliyor.
-    SELECT r.request_id, r.technician_id, 'KARAR', q.created_at, q.created_at + INTERVAL '3 days'
+    -- FR-15: teklif, karar süresinden uzun süredir müşteri kararı bekliyor.
+    SELECT r.request_id, r.technician_id, 'KARAR', q.created_at,
+           q.created_at + make_interval(days => fn_karar_suresi())
       FROM quote q
       JOIN service_request r ON r.request_id = q.request_id
      WHERE q.status = 'PENDING'
-       AND p_simdi > q.created_at + INTERVAL '3 days'
+       AND p_simdi > q.created_at + make_interval(days => fn_karar_suresi())
 $$;
