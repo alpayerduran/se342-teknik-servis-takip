@@ -38,6 +38,13 @@ entity "app_user" as U {
   * created_at : TIMESTAMP
 }
 
+entity "user_credential" as UCR {
+  * <b><i>user_id</i></b> : INTEGER  <<PK, FK>>
+  --
+  * password_hash : TEXT
+  * updated_at : TIMESTAMP
+}
+
 entity "device" as D {
   * <b>device_id</b> : INTEGER  <<PK>>
   --
@@ -121,6 +128,7 @@ entity "notification" as N {
     read_at : TIMESTAMP
 }
 
+U  ||--o| UCR : "giriş bilgisi\n(final)"
 U  ||--o{ D  : "sahibidir\n(müşteri)"
 D  ||--o{ SR : "için açılır"
 U  |o--o{ SR : "atanır\n(teknisyen)"
@@ -163,6 +171,8 @@ legend bottom left
   status_history: kaydı eksik durum değişikliği COMMIT edilemez (ertelenmiş trigger); UPDATE / DELETE / TRUNCATE engelli (BR-10)
   device.customer_id: role = CUSTOMER kullanıcıyı gösterir; status_history.changed_by: işlemi yapan kullanıcı
   assignment_history: U ile ilişki üç ayrı FK'dir (old_technician_id, new_technician_id, changed_by)
+  user_credential (final): şifre yalnızca hash olarak tutulur; e-posta ve rol app_user tablosundadır
+  Gecikme uyarısı (final, FR-14, FR-15) yeni tablo eklemez: fn_gecikmeler() service_request, quote ve status_history üzerinden hesaplar (BR-15)
 endlegend
 
 @enduml

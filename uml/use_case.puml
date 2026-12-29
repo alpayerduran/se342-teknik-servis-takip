@@ -49,6 +49,7 @@ rectangle "Teknik Servis ve Tamir Takip Sistemi" {
   usecase "UC-15\nBildirimleri görüntüle" as UC15
   usecase "UC-16\nÖdemeyi kaydet" as UC16
   usecase "UC-17\nYönetici raporlarını\ngörüntüle" as UC17
+  usecase "UC-18\nGecikme uyarılarını\ngörüntüle" as UC18
 }
 
 MUS -- UC01
@@ -63,6 +64,7 @@ SG -- UC09
 SG -- UC10
 SG -- UC13
 SG -- UC16
+SG -- UC18
 
 UC03 -- TEK
 UC04 -- TEK
@@ -71,7 +73,9 @@ UC09 -- TEK
 UC14 -- TEK
 UC15 -- TEK
 
+UC18 -- TEK
 UC17 -- YON
+UC18 -- YON
 
 UC01 ..> UC11 : <<include>>
 UC02 ..> UC11 : <<include>>

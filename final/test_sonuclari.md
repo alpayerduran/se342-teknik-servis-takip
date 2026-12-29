@@ -1,0 +1,76 @@
+# Final – test sonuçları
+
+**Alpay Erduran · 230706002** · SE 342 Final · 29.12.2026
+Test tasarımı ve beklenen sonuçlar: `test_plani.md` (commit `49f3206`, kod yazılmadan önce). Kanıt yolları `uygulama/kanit/` klasörüne göredir.
+
+## 1. Ortam ve çalıştırmalar
+
+Windows 11, Python 3.11.9, Flask 3.1, PostgreSQL 18, pytest 8.4.2. Her test dosyası `schema.sql` + `seed.sql` + `uygulama/sql/*.sql` ile sıfırdan kurulan ayrı bir veritabanında çalışır.
+
+| Çalıştırma | Zaman | Sürüm | Otomatik test sonucu | Kanıt |
+|---|---|---|---|---|
+| 1. Modül öncesi | 13:03 | `0f23227` | 99 geçti, 0 kaldı | `1_modul_oncesi/` |
+| 2. Modülün ilk çalıştırması | 13:08 | `7d84b8b` | 12 geçti, 3 kaldı | `2_modul_ilk_calistirma/` |
+| 3. Modül sonrası | 13:10 | `8c08761` | 114 geçti, 0 kaldı (99 eski + 15 yeni) | `3_modul_sonrasi/` |
+| 4. Tarayıcıda elle | 13:12 | `8c08761` | 11 ekran görüntüsü | `ekran/` |
+
+1 ve 3 numaralı çalıştırmalardaki eski test dosyaları, `schema.sql` ve `seed.sql` aynıdır (SHA-256 özetleri `ortam.txt` dosyalarında).
+
+## 2. Test case sonuçları
+
+| Test ID | Gereksinim | Tür | Beklenen | Gerçek sonuç | Durum | Kanıt | Jira hata |
+|---|---|---|---|---|:--:|---|---|
+| TC-F01 | FR-14 K1 | Normal | Geciken onarım listede ve talep sayfasında görünür | Otomatik: 5 gün önce başlayan, 2 gün tahminli iş "3 gün" gecikmeyle listede. Elle: talep 4 "25 gün" gecikmeyle listede ve talep sayfasında | PASS | `ekran/TC-F01_*.jpg`, `3_…/test_gecikme.txt` | – |
+| TC-F02 | FR-14 K2 | Sınır değer | −1 sn yok, tam son tarih yok, +1 sn var | Yok, yok, var | PASS | `3_…/test_gecikme.txt` | – |
+| TC-F03 | FR-15 K1 | Sınır değer | 3 gün −1 sn yok, tam 3 gün yok, +1 sn var | Yok, yok, var | PASS | `3_…/test_gecikme.txt` | – |
+| TC-F04 | FR-14 K3, BR-15 | Entegrasyon | Onarım bitince uyarı ve sayaçtaki 1 kalkar | Durum `REPAIRED`; talep sayfasında uyarı yok, teknisyenin sayacı 2'den 1'e indi | PASS | `ekran/TC-F04_*.jpg`, `3_…/test_gecikme.txt` | – |
+| TC-F05 | FR-15 K2 | Entegrasyon | Müşteri karar verince uyarı kalkar | Talep 9 kabul edilince listeden çıktı; onarım uyarısı da oluşmadı. İlk otomatik çalıştırma kaldı; neden test betiğiydi (Bölüm 3) | PASS (2. çalıştırma) | `ekran/TC-F05_*.jpg`, `2_…`, `3_…/test_gecikme.txt` | – |
+| TC-F06 | FR-15 K3 | Entegrasyon | Revizyonda süre yeniden başlar | Revizyondan sonra uyarı kalktı; yeni sürüm 3 günü aşınca yeniden çıktı | PASS | `ekran/TC-F06_*.jpg`, `3_…/test_gecikme.txt` | – |
+| TC-F07 | BR-15 | Uç durum (boş) | "Geciken iş yok", 0, sayaç yok | Üç gecikme de giderilince sayfada "Geciken iş yok.", sayı 0, menüde sayaç yok | PASS | `ekran/TC-F07_*.jpg`, `3_…/test_gecikme.txt` | – |
+| TC-F08 | BR-16 | Negatif (yetki) | Müşteri 403; teknisyen yalnızca kendi işini görür | Müşteri 403 aldı; Elif Demir 3 gecikmeden yalnızca kendisine ait 2 tanesini gördü | PASS | `ekran/TC-F08_*.jpg`, `3_…/test_gecikme.txt` | – |
+| TC-F09 | FR-14, FR-15, NFR-02 | Performans | 10.000 talepte her çalışma < 1 sn | En yavaş çalışma: uyarılar 21,6 ms; açık işler 0,9 ms; bekleyen teklifler 5,3 ms | PASS | `3_…/test_gecikme.txt` | – |
+| TC-R01 | FR-01…07, FR-12 | Entegrasyon, regresyon | Talep açılışından teslime akış tamamlanır | Önce PASS, sonra PASS: `DELIVERED`, 7 geçmiş kaydı, 1250,50 TL | PASS | `1_…` ve `3_…/test_ana_akis.txt` | – |
+| TC-R02 | FR-03, BR-04 | Negatif, sınır, regresyon | Tutar 0 ve −50 reddedilir | Önce PASS, sonra PASS: 422, "Tutar 0'dan büyük olmalıdır (BR-04)" | PASS | `ekran/TC-R02_*.jpg`, `1_…` ve `3_…/test_ana_akis.txt` | – |
+| TC-R03 | FR-12, BR-13 | Negatif, regresyon | Ödemesiz teslim reddedilir | Önce PASS, sonra PASS: durum `REPAIRED` kaldı | PASS | `1_…` ve `3_…/test_ana_akis.txt` | – |
+| TC-R04 | FR-10, BR-14 | Sınır, regresyon | 4. sürüm reddedilir | Önce PASS, sonra PASS: sürüm 2 ve 3 kabul, 4 ret | PASS | `1_…` ve `3_…/test_takip.txt` | – |
+| TC-R05 | FR-08 | Uç durum, regresyon | Boş liste iletisi, hata yok | Önce PASS, sonra PASS: "Burak Şahin üzerinde açık iş yok." | PASS | `ekran/TC-R05_*.jpg`, `1_…` ve `3_…/test_takip.txt` | – |
+| TC-R06 | Giriş | Negatif, regresyon | Giriş reddedilir (401) | Önce PASS, sonra PASS: "E-posta veya şifre hatalı.", 401 | PASS | `ekran/TC-R06_*.jpg`, `1_…` ve `3_…/test_giris_yetki.txt` | – |
+
+TC-F01'in elle yapılan adımında örnek verideki talep 4 kullanıldı (tahmini 2 gün, son tarih 04.12.2026); bu yüzden gecikme 3 değil 25 gündür. TC-R01, TC-R03 ve TC-R04 yalnızca otomatik çalıştırıldı.
+
+### Statik bulguların doğrulama testleri ve bulunan hatalar
+
+| Test | Beklenen | Düzeltmeden önce | Düzeltmeden sonra | Jira hata |
+|---|---|---|---|---|
+| S-01: sayaç veritabanına ulaşamıyor | Sayfa 200 ile açılır | **FAIL** – 500 (`2_…`) | PASS (`3_…`) | SVATMP-150 |
+| S-02: modül kurulu veritabanına ekleniyor | Modül eklenir, veri korunur | **FAIL** – `UndefinedFunction` (`2_…`) | PASS (`3_…`) | SVATMP-151 |
+| Aynı dakikada ödeme ve teslim | Teslim kaydedilir | **FAIL** (`4_teslim_hatasi/duzeltmeden_once.txt`) | PASS (`duzeltmeden_sonra.txt`) | SVATMP-152 |
+
+Üçüncü hata modülden önce, 28.12.2026 21:14'teki test çalıştırmasında bulunup düzeltildi. O çalıştırmanın çıktısı dosyaya kaydedilmemişti; hata 29.12'de, düzeltme satırı çıkarılmış ayrı bir kopyada yeniden üretilerek belgelendi.
+
+## 3. Ürün hatası olmayan başarısızlık
+
+TC-F05 ilk çalıştırmada kaldı. Uygulama doğru sonucu gösteriyordu; test betiğindeki tarih silme ifadesi bir boşluğu da sildiği için karşılaştırma tutmadı. Test beklentisi değil, betikteki karşılaştırma düzeltildi. Ürün hatası olmadığı için Jira'da hata kaydı açılmadı.
+
+## 4. Değerlendirme
+
+| | Toplam | PASS | FAIL | BLOCKED |
+|---|:--:|:--:|:--:|:--:|
+| Test case (son durum) | 15 | 15 | 0 | 0 |
+| – ilk çalıştırma | 15 | 14 | 1 (TC-F05, test betiği) | 0 |
+| Otomatik test (son durum) | 114 | 114 | 0 | 0 |
+
+**Karşılanan gereksinimler:** FR-14 ve FR-15'in bütün kabul kriterleri, BR-15, BR-16 ve FR-08 ile yeni uyarı için NFR-02. Mevcut işlevlerde modül öncesi geçen 99 testin 99'u modülden sonra da geçti; bu testlerin kapsadığı işlevlerde regresyon görülmedi.
+
+**Kapsamın sınırları:**
+- Aynı anda birden çok kullanıcının aynı talebi değiştirmesi ve yük altında çalışma denenmedi.
+- Performans tek kullanıcıyla, geliştirme bilgisayarında ölçüldü.
+- Tarayıcı testleri yalnızca Chromium tabanlı tarayıcıda yapıldı; ekran okuyucuyla erişilebilirlik denenmedi.
+- Gecikme gerçek zaman beklenerek değil, kayıtların tarihi geriye alınarak veya hesaplama zamanı parametreyle verilerek sınandı.
+
+**Kalan riskler:**
+- 3 günlük eşik kodda üç yerde yazılı (S-03); eşik değişirse biri unutulabilir.
+- Gecikme takvim günüyle hesaplanır; hafta sonu ve tatiller düşülmez.
+- Uyarı yalnızca uygulama içinde görünür; e-posta veya SMS gönderilmez.
+
+Testler denenen durumlarda hata kalmadığını gösterir; sistemin hatasız olduğunu kanıtlamaz.

@@ -1,10 +1,36 @@
 # Teknik Servis ve Tamir Takip Sistemi
 
-SE 342 Yazılım Testi ve Doğrulama – Vize Projesi
+SE 342 Yazılım Testi ve Doğrulama – Vize projesi ve final çalışması
 
 Müşterilerin arızalı cihazları için servis talebi açtığı, talebin teknisyene atanıp incelendiği, fiyat teklifinin müşteri onayına sunulduğu ve onarım ile teslimin takip edildiği sistemin gereksinim, tasarım, veritabanı ve statik test çalışması.
 
-**Sürüm 1.1:** teknisyen değişikliği (yeniden atama), teklif revizyonu, bildirimler, ödeme takibi ve yönetici raporları gereksinim, tasarım, veritabanı ve test düzeyinde eklendi (FR-09…13). Uygulama (arayüz) final aşamasına bırakılmıştır.
+**Sürüm 1.1:** teknisyen değişikliği (yeniden atama), teklif revizyonu, bildirimler, ödeme takibi ve yönetici raporları gereksinim, tasarım, veritabanı ve test düzeyinde eklendi (FR-09…13).
+
+## Final (Alpay Erduran, 230706002)
+
+- **Web uygulaması:** FR-01…FR-13, giriş ve rol bazlı yetki (`uygulama/`, Flask + PostgreSQL).
+- **Yeni modül:** gecikme uyarısı (FR-14 onarım gecikmesi, FR-15 karar bekleyen teklif).
+- **Testler:** 15 test case (15 PASS), 114 otomatik test (114 geçti); modülden önceki 99 test modülden sonra tekrarlandı.
+- **Jira:** SVATMP-142 epiği ve altındaki SVATMP-143…152.
+
+Çalıştırmak için (PostgreSQL ve Python 3 gerekir; ayrıntı `uygulama/README.md`):
+
+```powershell
+cd uygulama
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python kur.py
+.venv\Scripts\python uygulama.py
+```
+
+| Yol | İçerik |
+|-----|--------|
+| `uygulama/` | Uygulama kodu, ek veritabanı betikleri (`sql/`), testler (`tests/`) ve test kanıtları (`kanit/`) |
+| `final/test_plani.md` | FR-14, FR-15 ve 15 test case (kod yazılmadan önce) |
+| `final/statik_inceleme.md` | Modülün statik incelemesi (S-01…S-07) |
+| `final/test_sonuclari.md` | Gerçek sonuçlar, hatalar, tekrar testler ve değerlendirme |
+
+Aşağıdaki bölümler iki kişilik vize çalışmasını anlatır.
 
 ## Ekip ve katkılar
 
@@ -28,10 +54,10 @@ Karar toplantısı (roller, durum modeli, iş kuralları) ve statik incelemenin 
 
 | Yol | İçerik |
 |-----|--------|
-| `gereksinimler.md` | SRS v1.1: roller (Servis Yöneticisi dahil) ve yetki matrisi, durum modeli (T0–T7), iş kuralları BR-01…14, FR-01…13, NFR-01…03, varsayımlar, izlenebilirlik matrisi |
-| `uml/use_case.png` (`.svg`, kaynak `use_case.py`) | Use Case diyagramı: 4 aktör, UC-01…UC-17, «include» ve «extend» (UC-12 Cihazı kaydet → UC-01) |
+| `gereksinimler.md` | SRS v1.2 (final: FR-14, FR-15): roller (Servis Yöneticisi dahil) ve yetki matrisi, durum modeli (T0–T7), iş kuralları BR-01…14, FR-01…13, NFR-01…03, varsayımlar, izlenebilirlik matrisi |
+| `uml/use_case.png` (`.svg`, kaynak `use_case.py`) | Use Case diyagramı: 4 aktör, UC-01…UC-18, «include» ve «extend» (UC-12 Cihazı kaydet → UC-01) |
 | `uml/sequence.png` (`.svg`, kaynak `.puml`) | Sequence diyagramı: talep açılışından teklif kararına, kabul ve ret yolları; v1.1: yeniden atama, teklif revizyonu ve bildirimler (mesaj 01–50) |
-| `uml/erd.png` (`.svg`, kaynak `.puml`) | ERD: 8 tablo, ilişkiler, kısıtlar |
+| `uml/erd.png` (`.svg`, kaynak `.puml`) | ERD: 8 vize tablosu ve finalde eklenen `user_credential`; ilişkiler, kısıtlar |
 | `veritabani/schema.sql` | Tablolar, `CHECK`/FK kısıtları, indeksler, iş kuralı ve bildirim trigger'ları, 4 rapor görünümü (view) |
 | `veritabani/seed.sql` | Örnek veri: 11 kullanıcı (1 yönetici), 10 cihaz, 10 talep, 8 teklif (1 revizyon), 44 durum geçmişi, 1 yeniden atama, 2 ödeme, 57 bildirim (trigger ile) |
 | `veritabani/queries.sql` | Sorgu 1–3 (istenen), Sorgu 4–11 (v1.1) + NFR-03 kontrol sorgusu + `EXPLAIN` |
@@ -42,7 +68,7 @@ Karar toplantısı (roller, durum modeli, iş kuralları) ve statik incelemenin 
 | `veritabani/sorgu_ciktilari/` | Kaydedilmiş çıktılar (aşağıya bakın) |
 | `veritabani/test_ekran_goruntuleri/` | Test çıktılarının ekran görüntüleri (gerçek PowerShell penceresi): `calistir.py` çalıştırması, 53/53 negatif test, NFR-02 performans testi (2 parça), Sorgu 1 ve 2 |
 | `statik_inceleme.md`, `statik_inceleme/` | Statik test raporu: 4 yöntem, kontrol listesi, 9 bulgu (B-01…B-06; v1.1 ek incelemesi B-07…B-09) ve önce/sonra kanıtları |
-| `llm_kullanim_kaydi.md` | LLM kullanım kaydı (SVATMP-29): her kullanımda istenen, LLM çıktısı, doğrulama ve yapılan düzeltmeler (L-01…L-16) |
+| `llm_kullanim_kaydi.md` | LLM kullanım kaydı (SVATMP-29): her kullanımda istenen, LLM çıktısı, doğrulama ve yapılan düzeltmeler (L-01…L-16 vize, L-17…L-20 final) |
 | `tools/plantuml.jar` | Diyagramları yeniden üretmek için PlantUML |
 
 ## Veritabanı

@@ -31,16 +31,17 @@ UC = {
     "UC02": (430, 608, "UC-02", "Talebi teknisyene ata"),
     "UC07": (530, 718, "UC-07", "Cihazı teslim et"),
     "UC12": (820, 300, "UC-12", "Cihazı kaydet"),
-    "UC13": (530, 850, "UC-13", "Talebi yeniden ata"),
+    "UC13": (520, 812, "UC-13", "Talebi yeniden ata"),
     "UC16": (420, 1160, "UC-16", "Ödemeyi kaydet"),
     "UC10": (480, 1040, "UC-10", "Karar bekleyen\nteklifleri listele"),
     "UC11": (760, 507, "UC-11", "Durum değişikliğini\nkaydet"),
     "UC03": (1090, 299, "UC-03", "Cihazı incele"),
     "UC04": (1090, 404, "UC-04", "Fiyat teklifi hazırla"),
     "UC14": (1060, 510, "UC-14", "Teklifi revize et"),
-    "UC06": (1060, 619, "UC-06", "Onarımı tamamla"),
+    "UC06": (1005, 638, "UC-06", "Onarımı tamamla"),
     "UC15": (1090, 161, "UC-15", "Bildirimleri görüntüle"),
     "UC09": (840, 1150, "UC-09", "Teknisyene atanmış\naçık talepleri listele"),
+    "UC18": (785, 1025, "UC-18", "Gecikme uyarılarını\ngörüntüle"),
     "UC17": (1100, 1215, "UC-17", "Yönetici raporlarını\ngörüntüle"),
 }
 ACTORS = {  # ad: (x, y) — y gövde alt noktası; bağlantı noktası omuz hizası
@@ -56,7 +57,8 @@ ASSOC = [
     ("Servis Görevlisi", "UC10"), ("Servis Görevlisi", "UC09"),
     ("Teknisyen", "UC15"), ("Teknisyen", "UC03"), ("Teknisyen", "UC04"), ("Teknisyen", "UC14"),
     ("Teknisyen", "UC06"), ("Teknisyen", "UC09"),
-    ("Servis Yöneticisi", "UC17"),
+    ("Servis Görevlisi", "UC18"), ("Teknisyen", "UC18"),
+    ("Servis Yöneticisi", "UC17"), ("Servis Yöneticisi", "UC18"),
 ]
 INCLUDES = [  # (temel senaryo, etiket konumu 0..1 kaynak tarafından)
     ("UC01", 0.62), ("UC05", 0.5), ("UC02", 0.5), ("UC07", 0.62),

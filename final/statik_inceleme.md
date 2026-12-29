@@ -5,8 +5,8 @@
 
 | No | Kontrol maddesi | İncelenen yer | Bulgu | Sonuç |
 |---|---|---|---|---|
-| S-01 | Hata yolları: veritabanına ulaşılamazsa hata sayfası açılabiliyor mu? | `gecikme.py` 21–24; `taban.html` 18; `servis/__init__.py` 503 işleyicisi | Menüdeki sayaç her sayfada, **hata sayfasında da** veritabanına sorgu atıyor. Bağlantı istek sırasında koparsa 503 sayfası çizilirken ikinci kez hata oluşur ve kullanıcı 500 alır | **Kusur** (orta). Düzeltildi |
-| S-02 | Kurulum: modül, daha önce kurulmuş veritabanıyla çalışıyor mu? | `kur.py` `kur()`; `02_gecikme.sql` 3 | `kur.py` veritabanı varsa hiçbir betik çalıştırmıyor; `fn_gecikmeler` oluşmaz ve görevli, yönetici, teknisyen sayfaları açılmaz. Tek çare veriyi silen `--sifirla` | **Kusur** (yüksek). Düzeltildi |
+| S-01 | Hata yolları: veritabanına ulaşılamazsa hata sayfası açılabiliyor mu? | `gecikme.py` 21–24; `taban.html` 18; `servis/__init__.py` 503 işleyicisi | Menüdeki sayaç her sayfada, **hata sayfasında da** veritabanına sorgu atıyor. Bağlantı istek sırasında koparsa 503 sayfası çizilirken ikinci kez hata oluşur ve kullanıcı 500 alır | **Kusur** (orta). Düzeltildi: SVATMP-150 |
+| S-02 | Kurulum: modül, daha önce kurulmuş veritabanıyla çalışıyor mu? | `kur.py` `kur()`; `02_gecikme.sql` 3 | `kur.py` veritabanı varsa hiçbir betik çalıştırmıyor; `fn_gecikmeler` oluşmaz ve görevli, yönetici, teknisyen sayfaları açılmaz. Tek çare veriyi silen `--sifirla` | **Kusur** (yüksek). Düzeltildi: SVATMP-151 |
 | S-03 | Tekrarlanan sabitler: 3 günlük eşik tek yerde mi? | `02_gecikme.sql` 16 ve 20; `gecikme.py` 11 | Eşik üç yerde yazılı; biri değişip diğeri unutulursa ekran ile kural çelişir | **İyileştirme** (düşük). Açık bırakıldı: eşik bu sürümde sabittir |
 | S-04 | Sınır koşulu gereksinimle aynı mı? | `02_gecikme.sql` 13 ve 20 | FR-14 K2 ve FR-15 K1 "tam son tarihte uyarı yok" diyor; kodda `>` kullanılmış (`>=` değil) | Uygun |
 | S-05 | Yetki (BR-16) her giriş noktasında uygulanıyor mu? | `gecikme.py` 14–18, 28–29, 44; `talepler.py` `talep_bul` | Liste ve sayaç aynı `_kosul()` süzgecini kullanıyor; müşteri 403 alıyor; talep sayfasında teknisyen yalnızca kendi talebine ulaşabiliyor | Uygun |

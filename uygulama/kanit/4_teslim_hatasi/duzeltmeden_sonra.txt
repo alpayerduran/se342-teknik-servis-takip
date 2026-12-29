@@ -1,0 +1,11 @@
+Duzeltilmis surum - 29.12.2026 13:12:51
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Scripts\python.exe
+rootdir: C:\Users\Alpy\Desktop\Midterm project\uygulama
+configfile: pytest.ini
+collecting ... collected 42 items / 40 deselected / 2 selected
+
+tests/test_ana_akis.py::test_bastan_sona_teslim PASSED                   [ 50%]
+tests/test_ana_akis.py::test_ayni_dakikada_odeme_ve_teslim PASSED        [100%]
+
+====================== 2 passed, 40 deselected in 9.96s =======================

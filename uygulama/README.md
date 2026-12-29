@@ -1,4 +1,4 @@
-# Web uygulaması (final, geliştiriliyor)
+# Web uygulaması (final)
 
 Python 3 + Flask + PostgreSQL. Vize dosyalarını (`../veritabani/schema.sql`, `seed.sql`) değiştirmeden kullanır.
 
@@ -11,7 +11,7 @@ python -m venv .venv
 .venv\Scripts\python kur.py
 ```
 
-`kur.py`, `servis_takip_uygulama` veritabanını örnek veriyle kurar. PostgreSQL şifresi `PGPASSWORD` değişkeninden veya `pgpass.conf` dosyasından okunur. Örnek veriye dönmek için: `kur.py --sifirla` (girilen talepler silinir).
+`kur.py`, `servis_takip_uygulama` veritabanını örnek veriyle kurar. PostgreSQL şifresi `PGPASSWORD` değişkeninden veya `pgpass.conf` dosyasından okunur. Veritabanı zaten kuruluysa veriye dokunmaz, yalnızca eksik modülü ekler. Örnek veriye dönmek için: `kur.py --sifirla` (girilen talepler silinir).
 
 ## Çalıştırma
 
@@ -38,5 +38,7 @@ Testler ayrı bir veritabanında (`servis_takip_uygulama_test`) çalışır.
 
 ## Durum
 
-- Hazır: giriş ve rol yetkileri, FR-01…FR-13.
+- Giriş ve rol yetkileri, FR-01…FR-13.
+- Yeni modül: gecikme uyarısı (FR-14, FR-15). Kod: `servis/gecikme.py`, `sql/02_gecikme.sql`.
+- Test kanıtları: `kanit/`; sonuç tablosu: `../final/test_sonuclari.md`.
 - Bildirimler uygulama içindedir; e-posta / SMS gönderimi yoktur.
