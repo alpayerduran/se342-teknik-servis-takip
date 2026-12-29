@@ -177,7 +177,7 @@ Teknik Servis ve Tamir Takip Sistemi – SE 342 Vize Projesi ve Final
 | | |
 |---|---|
 | **İstenen** | SRS, UML, ERD, README, Jira kayıtları ve final raporunun güncellenmesi. |
-| **LLM çıktısı** | SRS v1.2, UC-18, `user_credential`; Jira'da SVATMP-142…153; PDF rapor. |
+| **LLM çıktısı** | SRS v1.2, UC-18, `user_credential`; Jira'da SVATMP-142…153; PDF rapor. İşler bittikten sonra 10 kaydın açıklaması genişletildi ve 30 alt görev eklendi (SVATMP-166…195). |
 | **Doğrulama** | Use case betiğinin yerleşim denetimi 0 sorun verdi, diyagramlara gözle bakıldı. |
 | **Düzeltme** | İlk yerleşimde iki ilişki çizgisi başka elipslere değiyordu; elipsler kaydırıldı. Jira'daki iki hata kaydının adımları testin yaptığından farklı yazılmıştı; testle karşılaştırılıp düzeltildi. |
 
