@@ -71,3 +71,17 @@ Bu testlerin modül öncesi sonuçları `uygulama/kanit/1_modul_oncesi` klasör�
 | TC-D04 | NFR-04 | Negatif | Veritabanı portu yanlış | Uygulama açılır | Anlaşılır hata iletisi ve "Yeniden dene" görünür; pencere çökmez |
 | TC-D05 | NFR-04 | Uç durum | Tamamlanmış talep | Uygulama kapatılır ve yeniden açılır | Sunucu süreci kapanır; veri durur; yeniden giriş istenir |
 | TC-D06 | NFR-04 | Negatif (güvenlik) | – | Pencerede dış siteye gitme ve yeni pencere açma denenir | İkisi de engellenir; sayfa Node.js'e erişemez |
+
+### Eş zamanlı kullanım ve S-03 düzeltmesi
+
+29.12.2026'da, kod ve testler yazılmadan önce eklendi. Eş zamanlı testlerde iki istek aynı kaydın kilidinde bekletilir ve kilit ikisi de beklerken bırakılır; böylece çakışma şansa kalmaz. İki geliş sırası da denenir.
+
+| Test ID | Gereksinim | Tür | Ön koşul ve test verisi | Adımlar | Beklenen sonuç |
+|---|---|---|---|---|---|
+| TC-F10 | FR-15 K1, S-03 | Sınır, bakım | Karar süresi veritabanında geçici olarak 5 gün yapılır; 4 ve 6 gündür bekleyen iki teklif | Görevli Gecikmeler sayfasını açar | 4 günlük görünmez; 6 günlük "5 günden uzun" yazısıyla ve 1 gün gecikmeyle görünür |
+| TC-E01 | FR-04, FR-10, BR-14 | Eş zamanlılık | Bekleyen teklif sürüm 1 | Müşteri kabul ederken teknisyen aynı teklifi revize eder | Yalnızca önce gelen başarılı; diğeri 422 alır. Ya `IN_REPAIR` + sürüm 1 kabul ya da `QUOTED` + sürüm 2 bekliyor |
+| TC-E02 | FR-12, BR-13 | Eş zamanlılık | Onarılmış, ödenmemiş talep | İki görevli aynı anda ödeme alır | Tek ödeme kaydı; ikinci görevli "zaten alınmış" iletisini görür |
+| TC-E03 | FR-02, BR-02 | Eş zamanlılık | Açık talep | İki görevli aynı anda farklı teknisyen atar | Önce gelenin seçtiği teknisyen kalır; tek `ASSIGNED` geçmiş kaydı; diğeri 422 alır |
+| TC-E04 | FR-04, FR-05, BR-10 | Eş zamanlılık | Bekleyen teklif; müşterinin iki sekmesi açık | Bir sekmede kabul, diğerinde ret | Yalnızca önce gelen karar geçerli; tek karar geçmiş kaydı; diğeri 422 alır |
+| TC-E05 | FR-01, NFR-01 | Eş zamanlılık | Kayıtlı olmayan bir seri numarası | İki müşteri aynı seri numarasıyla aynı anda talep açar | Tek cihaz ve tek talep oluşur; diğeri "zaten kayıtlı" iletisini görür |
+| TC-E06 | FR-07, FR-08, FR-14 | Yük | 20 oturum, 4 rol | Hepsi aynı anda 10'ar sayfa açar | 200 isteğin hepsi 200 döner; sunucu hatası yok |
