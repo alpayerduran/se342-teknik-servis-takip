@@ -63,14 +63,16 @@ TC-F05 ilk çalıştırmada kaldı. Uygulama doğru sonucu gösteriyordu; test b
 **Karşılanan gereksinimler:** FR-14 ve FR-15'in bütün kabul kriterleri, BR-15, BR-16 ve FR-08 ile yeni uyarı için NFR-02. Mevcut işlevlerde modül öncesi geçen 99 testin 99'u modülden sonra da geçti; bu testlerin kapsadığı işlevlerde regresyon görülmedi.
 
 **Kapsamın sınırları:**
+
 - Aynı anda birden çok kullanıcının aynı talebi değiştirmesi ve yük altında çalışma denenmedi.
 - Performans tek kullanıcıyla, geliştirme bilgisayarında ölçüldü.
 - Tarayıcı testleri yalnızca Chromium tabanlı tarayıcıda yapıldı; ekran okuyucuyla erişilebilirlik denenmedi.
 - Gecikme gerçek zaman beklenerek değil, kayıtların tarihi geriye alınarak veya hesaplama zamanı parametreyle verilerek sınandı.
 
 **Kalan riskler:**
+
 - 3 günlük eşik kodda üç yerde yazılı (S-03); eşik değişirse biri unutulabilir.
 - Gecikme takvim günüyle hesaplanır; hafta sonu ve tatiller düşülmez.
 - Uyarı yalnızca uygulama içinde görünür; e-posta veya SMS gönderilmez.
 
-Testler denenen durumlarda hata kalmadığını gösterir; sistemin hatasız olduğunu kanıtlamaz.
+Testler yalnızca denenen durumların beklendiği gibi çalıştığını gösterir; sistemin hatasız olduğunu kanıtlamaz.

@@ -109,7 +109,7 @@ Tüm kullanıcılar tek bir kullanıcı tablosunda (`app_user`) rol alanıyla tu
 **Durum değiştirmeyen işlemler:** Yeniden atama (FR-09), teklif revizyonu (FR-10) ve ödeme kaydı (FR-12) talebin durumunu değiştirmez; kendi tablolarına (`assignment_history`, `quote`, `payment`) kaydedilir.
 
 ### 2.3 Kısıtlar
-- **K-01:** Vize kapsamında web arayüzü veya çalışan uygulama geliştirilmez; gereksinimler veritabanı kısıtları, SQL sorguları ve tasarım belgeleri üzerinden doğrulanır.
+- **K-01:** Vize kapsamında web arayüzü veya çalışan uygulama geliştirilmez; gereksinimler veritabanı kısıtları, SQL sorguları ve tasarım belgeleri üzerinden doğrulanır. (v1.2: finalde web uygulaması geliştirildi; bkz. Bölüm 6.)
 - **K-02:** Veritabanı ilişkisel olmalı; `schema.sql` boş bir veritabanında hatasız çalışmalıdır.
 - **K-03:** Proje planı ve takibi Jira'da yapılır; her Jira kaydı ilgili gereksinim kimliğini taşır.
 
