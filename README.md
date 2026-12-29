@@ -13,6 +13,7 @@ Müşterilerin arızalı cihazları için servis talebi açtığı, talebin tekn
 - **Yeni modül:** gecikme uyarısı (FR-14 onarım gecikmesi, FR-15 karar bekleyen teklif).
 - **Masaüstü uygulaması:** Electron penceresi, sunucuyu kendisi başlatır (`masaustu/`, NFR-04).
 - **Testler:** 28 test case (28 PASS), 126 otomatik test (126 geçti; eş zamanlı işlemler dahil), masaüstünde 35 uçtan uca kontrol; modülden önceki 99 test modülden sonra tekrarlandı.
+- **Video:** https://youtu.be/FTbo_4qLQuw
 - **Jira:** SVATMP-142 epiği ve altındaki SVATMP-143…153, 162, 163; 30 alt görev: SVATMP-166…195 (etiket: `final-alpay`).
 
 Çalıştırmak için (PostgreSQL ve Python 3 gerekir; ayrıntı `uygulama/README.md`):
