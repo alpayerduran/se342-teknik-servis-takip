@@ -1,0 +1,38 @@
+Masaüstü uçtan uca test – 29.12.2026 13:55:01
+Electron 45.8.2, veritabanı servis_takip_uygulama_test_masaustu (schema.sql + seed.sql ile sıfırdan)
+TC-D01  PASS  Giriş ekranı kendi penceresinde açıldı
+TC-D01  PASS  Yanlış şifre reddedildi
+TC-D01  PASS  Doğru şifreyle girildi
+TC-D02  PASS  FR-01 Müşteri talep 11 açtı
+TC-D02  PASS  Yetki: müşteri başkasının talebini göremiyor
+TC-D02  PASS  FR-02 Görevli Burak Şahin’e atadı
+TC-D02  PASS  FR-09 Gerekçeyle Mert Kaya’ya devretti
+TC-D02  PASS  FR-08 İş takibi yeni işi teknisyene göre listeliyor
+TC-D02  PASS  FR-03 Teknisyen incelemeyi başlattı
+TC-D02  PASS  FR-03 0 TL teklif reddedildi
+TC-D02  PASS  FR-03 1.250,50 TL teklif verildi
+TC-D02  PASS  FR-10 Teklif 1.100 TL olarak revize edildi
+TC-D02  PASS  FR-11 Bildirim okundu işaretlendi
+TC-D02  PASS  FR-04 Müşteri teklifi kabul etti, onarım başladı
+TC-D02  PASS  FR-05 İkinci teklif reddedildi, talep kapandı
+TC-D02  PASS  FR-06 Onarım tamamlandı
+TC-D02  PASS  FR-12 Ödeme alınmadan teslim düğmesi yok
+TC-D02  PASS  FR-12 Kartla ödeme kaydedildi
+TC-D02  PASS  FR-06 Cihaz teslim edildi
+TC-D02  PASS  FR-07 Durum geçmişinde 7 kayıt var
+TC-D03  PASS  Başlangıçta 3 gecikme
+TC-D03  PASS  FR-14 Talep 4’te uyarı görünüyor
+TC-D03  PASS  BR-16 Müşteri gecikmeleri göremiyor
+TC-D03  PASS  FR-14 Onarım bitince sayaç 2
+TC-D03  PASS  FR-15 Teklif kabul edilince sayaç 1
+TC-D03  PASS  FR-15 Revizyondan sonra sayaç 0, “Geciken iş yok”
+TC-D02  PASS  FR-13 Yönetici raporları açıldı
+TC-D06  PASS  Dış siteye geçiş engellendi
+TC-D06  PASS  Yeni pencere açma engellendi
+TC-D06  PASS  Sayfa Node.js’e erişemiyor
+TC-D05  PASS  Pencere kapanınca sunucu da kapandı
+TC-D05  PASS  Yeniden açılışta giriş isteniyor
+TC-D05  PASS  Teslim edilen talep kayıtlı duruyor
+TC-D04  PASS  Veritabanı yokken anlaşılır hata iletisi
+TC-D04  PASS  “Yeniden dene” çalıştı, pencere çökmedi
+Sonuç: 35 kontrol geçti, 0 kaldı

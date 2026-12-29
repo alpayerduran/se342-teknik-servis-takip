@@ -12,8 +12,8 @@ Müşterilerin arızalı cihazları için servis talebi açtığı, talebin tekn
 - **Web uygulaması:** FR-01…FR-13, giriş ve rol bazlı yetki (`uygulama/`, Flask + PostgreSQL).
 - **Yeni modül:** gecikme uyarısı (FR-14 onarım gecikmesi, FR-15 karar bekleyen teklif).
 - **Masaüstü uygulaması:** Electron penceresi, sunucuyu kendisi başlatır (`masaustu/`, NFR-04).
-- **Testler:** 21 test case (21 PASS), 114 otomatik test (114 geçti), masaüstünde 35 uçtan uca kontrol; modülden önceki 99 test modülden sonra tekrarlandı.
-- **Jira:** SVATMP-142 epiği ve altındaki SVATMP-143…153 (etiket: `final-alpay`).
+- **Testler:** 28 test case (28 PASS), 126 otomatik test (126 geçti; eş zamanlı işlemler dahil), masaüstünde 35 uçtan uca kontrol; modülden önceki 99 test modülden sonra tekrarlandı.
+- **Jira:** SVATMP-142 epiği ve altındaki SVATMP-143…153, 162, 163 (etiket: `final-alpay`).
 
 Çalıştırmak için (PostgreSQL ve Python 3 gerekir; ayrıntı `uygulama/README.md`):
 
@@ -37,7 +37,7 @@ npm start
 |-----|--------|
 | `uygulama/` | Uygulama kodu, ek veritabanı betikleri (`sql/`), testler (`tests/`) ve test kanıtları (`kanit/`) |
 | `masaustu/` | Electron masaüstü uygulaması ve uçtan uca testi (`npm test`) |
-| `final/test_plani.md` | FR-14, FR-15 ve 21 test case (çalıştırılmadan önce) |
+| `final/test_plani.md` | FR-14, FR-15 ve 28 test case (çalıştırılmadan önce) |
 | `final/statik_inceleme.md` | Modülün statik incelemesi (S-01…S-07) |
 | `final/test_sonuclari.md` | Gerçek sonuçlar, hatalar, tekrar testler ve değerlendirme |
 
@@ -79,7 +79,7 @@ Karar toplantısı (roller, durum modeli, iş kuralları) ve statik incelemenin 
 | `veritabani/sorgu_ciktilari/` | Kaydedilmiş çıktılar (aşağıya bakın) |
 | `veritabani/test_ekran_goruntuleri/` | Test çıktılarının ekran görüntüleri (gerçek PowerShell penceresi): `calistir.py` çalıştırması, 53/53 negatif test, NFR-02 performans testi (2 parça), Sorgu 1 ve 2 |
 | `statik_inceleme.md`, `statik_inceleme/` | Statik test raporu: 4 yöntem, kontrol listesi, 9 bulgu (B-01…B-06; v1.1 ek incelemesi B-07…B-09) ve önce/sonra kanıtları |
-| `llm_kullanim_kaydi.md` | LLM kullanım kaydı (SVATMP-29): her kullanımda istenen, LLM çıktısı, doğrulama ve yapılan düzeltmeler (L-01…L-16 vize, L-17…L-21 final) |
+| `llm_kullanim_kaydi.md` | LLM kullanım kaydı (SVATMP-29): her kullanımda istenen, LLM çıktısı, doğrulama ve yapılan düzeltmeler (L-01…L-16 vize, L-17…L-22 final) |
 | `tools/plantuml.jar` | Diyagramları yeniden üretmek için PlantUML |
 
 ## Veritabanı

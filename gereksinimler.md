@@ -606,8 +606,8 @@ Tüm kullanıcılar tek bir kullanıcı tablosunda (`app_user`) rol alanıyla tu
 | FR-12 | BR-08, BR-13 | SVATMP-130 | UC-16 Ödemeyi kaydet | – | `payment`, T7 koşulu, TRUNCATE koruması | Sorgu 7 | TC-12-01…07 |
 | FR-13 | BR-02, BR-11 | SVATMP-131 | UC-17 Raporları görüntüle | – | 4 görünüm (`v_…`) | Sorgu 8–11 | TC-13-01…02 |
 | FR-14 | BR-15, BR-16 | SVATMP-143 | UC-18 Gecikme uyarılarını görüntüle | – | `fn_gecikmeler()`: `status_history`, `quote.estimated_days` | `uygulama/sql/02_gecikme.sql` | TC-F01, F02, F04, F07…F09 |
-| FR-15 | BR-15, BR-16 | SVATMP-144 | UC-18 Gecikme uyarılarını görüntüle | – | `fn_gecikmeler()`: `quote.created_at` | `uygulama/sql/02_gecikme.sql` | TC-F03, F05, F06, F08, F09 |
-| NFR-01 | BR-02, BR-03, BR-04, BR-05, BR-06, BR-08, BR-09 | SVATMP-19 | – | – | Tüm CHECK / FK / trigger | negatif test betiği | TC-N1-01…12 (geçersiz veri), TC-BR-01…07 (iş kuralları), TC-N1-S2-01…05 (geçerli işlemlerin kabulü) |
+| FR-15 | BR-15, BR-16 | SVATMP-144 | UC-18 Gecikme uyarılarını görüntüle | – | `fn_gecikmeler()`, `fn_karar_suresi()`: `quote.created_at` | `uygulama/sql/02_gecikme.sql` | TC-F03, F05, F06, F08…F10 |
+| NFR-01 | BR-02, BR-03, BR-04, BR-05, BR-06, BR-08, BR-09 | SVATMP-19 | – | – | Tüm CHECK / FK / trigger | negatif test betiği | TC-N1-01…12 (geçersiz veri), TC-BR-01…07 (iş kuralları), TC-N1-S2-01…05 (geçerli işlemlerin kabulü), final: TC-E01…E05 (eş zamanlı işlemler) |
 | NFR-02 | – | SVATMP-20 | – | – | indeksler | `tests/performance_test.sql` (`EXPLAIN ANALYZE`, süre ölçümü) | TC-N2-01…02 |
 | NFR-03 | BR-10 | SVATMP-21 | UC-08, UC-11 | – | `status_history` NOT NULL + trigger'lar | kontrol sorgusu + negatif testler | TC-N3-01…06 |
 | NFR-04 | – | SVATMP-153 | – | – | – | – | TC-D01…06 |

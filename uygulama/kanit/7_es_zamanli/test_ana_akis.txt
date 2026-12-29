@@ -1,0 +1,50 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Scripts\python.exe
+rootdir: C:\Users\Alpy\Desktop\Midterm project\uygulama
+configfile: pytest.ini
+collecting ... collected 42 items
+
+tests/test_ana_akis.py::test_bastan_sona_teslim PASSED
+tests/test_ana_akis.py::test_eksik_ariza_kaydedilmez PASSED
+tests/test_ana_akis.py::test_eksik_cihaz_bilgisi[tur] PASSED
+tests/test_ana_akis.py::test_eksik_cihaz_bilgisi[marka] PASSED
+tests/test_ana_akis.py::test_eksik_cihaz_bilgisi[model] PASSED
+tests/test_ana_akis.py::test_eksik_cihaz_bilgisi[seri] PASSED
+tests/test_ana_akis.py::test_kayitli_cihazla_talep PASSED
+tests/test_ana_akis.py::test_baskasinin_cihazi_ve_serisi PASSED
+tests/test_ana_akis.py::test_teknisyen_olmayana_atanmaz[6] PASSED
+tests/test_ana_akis.py::test_teknisyen_olmayana_atanmaz[1] PASSED
+tests/test_ana_akis.py::test_teknisyen_olmayana_atanmaz[9999] PASSED
+tests/test_ana_akis.py::test_teknisyen_olmayana_atanmaz[] PASSED
+tests/test_ana_akis.py::test_teknisyen_olmayana_atanmaz[abc] PASSED
+tests/test_ana_akis.py::test_baska_teknisyen_inceleyemez PASSED
+tests/test_ana_akis.py::test_gecersiz_tutar[0] PASSED
+tests/test_ana_akis.py::test_gecersiz_tutar[-50] PASSED
+tests/test_ana_akis.py::test_gecersiz_tutar[] PASSED
+tests/test_ana_akis.py::test_gecersiz_tutar[abc] PASSED
+tests/test_ana_akis.py::test_gecersiz_tutar[NaN] PASSED
+tests/test_ana_akis.py::test_gecersiz_tutar[Infinity] PASSED
+tests/test_ana_akis.py::test_gecersiz_tutar[1e99] PASSED
+tests/test_ana_akis.py::test_gecersiz_tutar[10,555] PASSED
+tests/test_ana_akis.py::test_gecersiz_tutar[100000000] PASSED
+tests/test_ana_akis.py::test_eksik_teklif[form0] PASSED
+tests/test_ana_akis.py::test_eksik_teklif[form1] PASSED
+tests/test_ana_akis.py::test_eksik_teklif[form2] PASSED
+tests/test_ana_akis.py::test_ikinci_teklif_verilemez PASSED
+tests/test_ana_akis.py::test_baskasinin_teklifine_karar_verilemez PASSED
+tests/test_ana_akis.py::test_ret_talebi_kapatir_ve_geri_alinamaz PASSED
+tests/test_ana_akis.py::test_eski_ya_da_yabanci_teklif_numarasi_reddedilir PASSED
+tests/test_ana_akis.py::test_kabul_edilmeden_onarim_bitirilemez PASSED
+tests/test_ana_akis.py::test_ayni_dakikada_odeme_ve_teslim PASSED
+tests/test_ana_akis.py::test_erken_teslim_ve_erken_odeme PASSED
+tests/test_ana_akis.py::test_odemesiz_teslim PASSED
+tests/test_ana_akis.py::test_tanimsiz_yontem_ve_ikinci_odeme PASSED
+tests/test_ana_akis.py::test_gecersiz_teslim_tarihi[] PASSED
+tests/test_ana_akis.py::test_gecersiz_teslim_tarihi[d\xfcn] PASSED
+tests/test_ana_akis.py::test_gecersiz_teslim_tarihi[2026-12-30T13:53] PASSED
+tests/test_ana_akis.py::test_gecersiz_teslim_tarihi[2026-12-28T13:53] PASSED
+tests/test_ana_akis.py::test_ayni_anda_iki_atama_yalnizca_biri_gecer PASSED
+tests/test_ana_akis.py::test_html_icerigi_etkisizlestirilir PASSED
+tests/test_ana_akis.py::test_tum_ornek_talepler_her_rolde_acilir PASSED
+
+============================= 42 passed in 59.03s =============================

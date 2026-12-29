@@ -1,0 +1,36 @@
+Karsi deney: servis/islemler.py icindeki FOR UPDATE kilidi kaldirilmis kopyada (proje degismedi)
+
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Scripts\python.exe
+rootdir: C:\Users\Alpy\AppData\Local\Temp\claude\s\439879418944\scratchpad\kilitsiz\uygulama
+collecting ... collected 11 items
+
+tests/test_es_zamanli.py::test_TC_E01_kabul_ve_revizyon[once_ilk] FAILED [  9%]
+tests/test_es_zamanli.py::test_TC_E01_kabul_ve_revizyon[once_ikinci] PASSED [ 18%]
+tests/test_es_zamanli.py::test_TC_E02_iki_odeme[once_ilk] FAILED         [ 27%]
+tests/test_es_zamanli.py::test_TC_E02_iki_odeme[once_ikinci] FAILED      [ 36%]
+tests/test_es_zamanli.py::test_TC_E03_iki_atama[once_ilk] FAILED         [ 45%]
+tests/test_es_zamanli.py::test_TC_E03_iki_atama[once_ikinci] FAILED      [ 54%]
+tests/test_es_zamanli.py::test_TC_E04_kabul_ve_ret[once_ilk] FAILED      [ 63%]
+tests/test_es_zamanli.py::test_TC_E04_kabul_ve_ret[once_ikinci] FAILED   [ 72%]
+tests/test_es_zamanli.py::test_TC_E05_ayni_seri_numarasi[once_ilk] PASSED [ 81%]
+tests/test_es_zamanli.py::test_TC_E05_ayni_seri_numarasi[once_ikinci] PASSED [ 90%]
+tests/test_es_zamanli.py::test_TC_E06_yirmi_oturum PASSED                [100%]
+
+================================== FAILURES ===================================
+test_es_zamanli.py:81: assert 'Bu işlem yapılamaz' -> sayfadaki ileti: İşlem veritabanı kuralları nedeniyle reddedildi; hiçbir değişiklik yapılmadı.
+test_es_zamanli.py:96: assert 'Bu talebin ödemesi zaten alınmış' -> sayfadaki ileti: İşlem veritabanı kuralları nedeniyle reddedildi; hiçbir değişiklik yapılmadı.
+test_es_zamanli.py:96: assert 'Bu talebin ödemesi zaten alınmış' -> sayfadaki ileti: İşlem veritabanı kuralları nedeniyle reddedildi; hiçbir değişiklik yapılmadı.
+test_es_zamanli.py:109: assert 'Bu işlem yapılamaz' -> sayfadaki ileti: İşlem veritabanı kuralları nedeniyle reddedildi; hiçbir değişiklik yapılmadı.
+test_es_zamanli.py:109: assert 'Bu işlem yapılamaz' -> sayfadaki ileti: İşlem veritabanı kuralları nedeniyle reddedildi; hiçbir değişiklik yapılmadı.
+test_es_zamanli.py:122: assert 'Bu işlem yapılamaz' -> sayfadaki ileti: Bu teklif artık geçerli değil; güncel teklifi inceleyin.
+test_es_zamanli.py:122: assert 'Bu işlem yapılamaz' -> sayfadaki ileti: Bu teklif artık geçerli değil; güncel teklifi inceleyin.
+=========================== short test summary info ===========================
+FAILED tests/test_es_zamanli.py::test_TC_E01_kabul_ve_revizyon[once_ilk] - as...
+FAILED tests/test_es_zamanli.py::test_TC_E02_iki_odeme[once_ilk] - assert 'Bu...
+FAILED tests/test_es_zamanli.py::test_TC_E02_iki_odeme[once_ikinci] - assert ...
+FAILED tests/test_es_zamanli.py::test_TC_E03_iki_atama[once_ilk] - assert 'Bu...
+FAILED tests/test_es_zamanli.py::test_TC_E03_iki_atama[once_ikinci] - assert ...
+FAILED tests/test_es_zamanli.py::test_TC_E04_kabul_ve_ret[once_ilk] - assert ...
+FAILED tests/test_es_zamanli.py::test_TC_E04_kabul_ve_ret[once_ikinci] - asse...
+======================== 7 failed, 4 passed in 28.99s =========================

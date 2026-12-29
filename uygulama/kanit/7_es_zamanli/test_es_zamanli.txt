@@ -1,0 +1,20 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\Alpy\Desktop\Midterm project\uygulama\.venv\Scripts\python.exe
+rootdir: C:\Users\Alpy\Desktop\Midterm project\uygulama
+configfile: pytest.ini
+collecting ... collected 11 items
+
+tests/test_es_zamanli.py::test_TC_E01_kabul_ve_revizyon[once_ilk] PASSED
+tests/test_es_zamanli.py::test_TC_E01_kabul_ve_revizyon[once_ikinci] PASSED
+tests/test_es_zamanli.py::test_TC_E02_iki_odeme[once_ilk] PASSED
+tests/test_es_zamanli.py::test_TC_E02_iki_odeme[once_ikinci] PASSED
+tests/test_es_zamanli.py::test_TC_E03_iki_atama[once_ilk] PASSED
+tests/test_es_zamanli.py::test_TC_E03_iki_atama[once_ikinci] PASSED
+tests/test_es_zamanli.py::test_TC_E04_kabul_ve_ret[once_ilk] PASSED
+tests/test_es_zamanli.py::test_TC_E04_kabul_ve_ret[once_ikinci] PASSED
+tests/test_es_zamanli.py::test_TC_E05_ayni_seri_numarasi[once_ilk] PASSED
+tests/test_es_zamanli.py::test_TC_E05_ayni_seri_numarasi[once_ikinci] PASSED
+tests/test_es_zamanli.py::test_TC_E06_yirmi_oturum 20 oturum: 200 istek, en yavas 218 ms
+PASSED
+
+============================= 11 passed in 28.44s =============================

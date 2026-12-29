@@ -189,6 +189,14 @@ Teknik Servis ve Tamir Takip Sistemi – SE 342 Vize Projesi ve Final
 | **Doğrulama** | Beklenen sonuçlar testten önce commit edildi (`2adb947`). 35 kontrol geçti; ardından 114 otomatik test yeniden geçti. |
 | **Düzeltme** | Ekran görüntüsüne bakınca, veritabanı hatası ekranında İngilizce teknik bir satır olduğu görüldü; kaldırılıp test yinelendi. Alpay'ın isteğiyle Jira kayıtları "Tamamlandı"dan "Yapılacaklar"a geri alındı ve başlatılmamış bir sprint'e kondu. |
 
+### L-22 · Eş zamanlı kullanım testleri ve S-03
+| | |
+|---|---|
+| **İstenen** | Projenin geliştirilebilecek noktaları; seçilen ikisi: karar süresini tek yerde toplamak ve aynı anda gelen işlemleri sınamak. |
+| **LLM çıktısı** | `fn_karar_suresi()`, 7 test case ve 12 otomatik test (`tests/test_es_zamanli.py`, TC-F10). |
+| **Doğrulama** | Beklenen sonuçlar koddan önce commit edildi (`fcb83e4`). Bütün testler yinelendi: 126 geçti. Kilit kaldırılmış bir kopyada testlerin kaldığı görüldü. |
+| **Düzeltme** | LLM'in S-03 düzeltmesi hatalıydı: açık bağlantılar eski süreyi kullanıyordu. TC-F10 yakaladı, düzeltildi (SVATMP-162). TC-E05 betiği de planda olmayan bir koşul arıyordu; koşul çıkarıldı. |
+
 ---
 
 ## 3. Sunum için örnek (vize, 5. slayt)
