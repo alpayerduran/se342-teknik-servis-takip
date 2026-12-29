@@ -89,8 +89,8 @@ def test_TC_F04_onarim_bitince_uyari_kalkar(kisi, talep, db, durum):
 def test_TC_F05_karar_verilince_uyari_kalkar(kisi, talep, db):
     no = talep("QUOTED")
     eskit(db, no, 4)
-    assert "Teklif 3 günden uzun süredir karar bekliyor 1 gün" in re.sub(
-        r" \d\d\.\d\d\.\d{4} \d\d:\d\d ", "", satir(kisi, YONETICI, no)).replace("  ", " ")
+    s = satir(kisi, YONETICI, no)
+    assert "Teklif 3 günden uzun süredir karar bekliyor" in s and s.endswith(" 1 gün ")
     assert kisi(MUSTERI).post(f"/talepler/{no}/karar", karar="kabul", teklif=teklif_no(db, no)).status_code == 302
     assert satir(kisi, YONETICI, no) is None and uyarilar(db, no) == []
 
@@ -170,5 +170,4 @@ def test_S02_kurulu_veritabanina_modul_eklenir(db):
         assert db.execute("SELECT count(*) AS n FROM fn_gecikmeler()").fetchone()["n"] >= 0
         assert db.execute("SELECT count(*) AS n FROM service_request").fetchone() == n
     finally:
-        db.execute((kur.KLASOR / "sql" / "02_gecikme.sql").read_text(encoding="utf-8")
-                   .replace("CREATE FUNCTION", "CREATE OR REPLACE FUNCTION"))
+        db.execute((kur.KLASOR / "sql" / "02_gecikme.sql").read_text(encoding="utf-8"))

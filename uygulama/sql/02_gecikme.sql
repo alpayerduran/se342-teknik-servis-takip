@@ -1,6 +1,6 @@
 -- Gecikme uyarısı (FR-14, FR-15). Uyarı saklanmaz; her çağrıda güncel veriden hesaplanır (BR-15).
 -- p_simdi yalnızca sınır değer testlerinde verilir; uygulama varsayılanı (şimdi) kullanır.
-CREATE FUNCTION fn_gecikmeler(p_simdi TIMESTAMP DEFAULT LOCALTIMESTAMP)
+CREATE OR REPLACE FUNCTION fn_gecikmeler(p_simdi TIMESTAMP DEFAULT LOCALTIMESTAMP)
 RETURNS TABLE (request_id INTEGER, technician_id INTEGER, tur TEXT, baslangic TIMESTAMP, son_tarih TIMESTAMP)
 LANGUAGE sql STABLE AS $$
     -- FR-14: onarım, kabul edilen teklifteki tahmini günü aştı.

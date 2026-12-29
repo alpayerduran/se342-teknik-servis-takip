@@ -1,4 +1,5 @@
 """Yeni modül: gecikme uyarısı (FR-14, FR-15, BR-15, BR-16)."""
+import psycopg
 from flask import Blueprint, g, render_template
 
 from .db import baglanti
@@ -19,9 +20,12 @@ def _kosul():
 
 
 def sayi():
-    """Menüdeki sayaç."""
+    """Menüdeki sayaç. Hata sayfasında da çağrılır; bağlantı kopuksa sayfayı düşürmez (S-01)."""
     kosul, deger = _kosul()
-    return baglanti().execute(f"SELECT count(*) AS n FROM fn_gecikmeler() x{kosul}", deger).fetchone()["n"]
+    try:
+        return baglanti().execute(f"SELECT count(*) AS n FROM fn_gecikmeler() x{kosul}", deger).fetchone()["n"]
+    except psycopg.OperationalError:
+        return 0
 
 
 def talebin_uyarisi(talep_id):
