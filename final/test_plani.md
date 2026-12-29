@@ -56,3 +56,18 @@ Bu testlerin modül öncesi sonuçları `uygulama/kanit/1_modul_oncesi` klasör�
 | TC-R04 | FR-10, BR-14 | Sınır, regresyon | Teklif sürüm 1 | Üç kez revize edilmeye çalışılır | Sürüm 2 ve 3 kabul, 4. sürüm reddedilir |
 | TC-R05 | FR-08 | Uç durum, regresyon | Teknisyen 5'in açık işi yok | Görevli teknisyen 5'i süzer | Boş liste iletisi; hata yok |
 | TC-R06 | Giriş | Negatif, regresyon | Yanlış şifre; `' OR 1=1 --` | Giriş denenir | Reddedilir (401); oturum açılmaz |
+
+### Masaüstü sürümü (NFR-04)
+
+29.12.2026'da, masaüstü testleri çalıştırılmadan önce eklendi. **NFR-04:** Uygulama Windows'ta kendi penceresinde açılmalı; sunucuyu kendisi başlatıp kapatmalı ve web sürümüyle aynı kuralları uygulamalıdır.
+
+Ön koşul: örnek veriyle sıfırdan kurulan ayrı veritabanı. Testler gerçek Electron penceresinde çalışır.
+
+| Test ID | Gereksinim | Tür | Ön koşul ve test verisi | Adımlar | Beklenen sonuç |
+|---|---|---|---|---|---|
+| TC-D01 | NFR-04 | Normal | Sunucu kapalı | Masaüstü uygulaması açılır; yanlış, sonra doğru şifre girilir | Giriş ekranı kendi penceresinde açılır; yanlış şifre reddedilir, doğru şifreyle girilir |
+| TC-D02 | FR-01…FR-13, NFR-04 | Sistem, uçtan uca | Yeni cihaz; tutar 0, 1250,50 ve revize 1100 TL | Dört rol sırayla: aç, ata, devret, incele, teklif, revize, kabul, onar, öde, teslim; ikinci talepte ret; bildirim, iş takibi, raporlar | Talep `DELIVERED`, ikinci talep `CLOSED_REJECTED`; 0 TL reddedilir; bütün ekranlar açılır |
+| TC-D03 | FR-14, FR-15, BR-16 | Sistem | Örnek verideki 3 gecikme | Onarım biter, teklif kabul edilir, teklif revize edilir; müşteri sayfayı açmayı dener | Sayaç 3 → 2 → 1 → 0; müşteri "yetkiniz yok" görür |
+| TC-D04 | NFR-04 | Negatif | Veritabanı portu yanlış | Uygulama açılır | Anlaşılır hata iletisi ve "Yeniden dene" görünür; pencere çökmez |
+| TC-D05 | NFR-04 | Uç durum | Tamamlanmış talep | Uygulama kapatılır ve yeniden açılır | Sunucu süreci kapanır; veri durur; yeniden giriş istenir |
+| TC-D06 | NFR-04 | Negatif (güvenlik) | – | Pencerede dış siteye gitme ve yeni pencere açma denenir | İkisi de engellenir; sayfa Node.js'e erişemez |
