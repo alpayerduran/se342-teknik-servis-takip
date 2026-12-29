@@ -2,8 +2,9 @@
 -- p_simdi yalnızca sınır değer testlerinde verilir; uygulama varsayılanı (şimdi) kullanır.
 
 -- FR-15: teklifin karar için bekleyebileceği gün sayısı. Tek tanım yeridir; ekrandaki yazı da buradan gelir (S-03).
+-- STABLE: IMMUTABLE olursa açık bağlantılar değeri hazır planda sabitler ve değişikliği görmez.
 CREATE OR REPLACE FUNCTION fn_karar_suresi() RETURNS INTEGER
-LANGUAGE sql IMMUTABLE AS $$ SELECT 3 $$;
+LANGUAGE sql STABLE AS $$ SELECT 3 $$;
 
 CREATE OR REPLACE FUNCTION fn_gecikmeler(p_simdi TIMESTAMP DEFAULT LOCALTIMESTAMP)
 RETURNS TABLE (request_id INTEGER, technician_id INTEGER, tur TEXT, baslangic TIMESTAMP, son_tarih TIMESTAMP)

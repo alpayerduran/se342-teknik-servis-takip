@@ -39,8 +39,8 @@ def _kilit(sorgu, deger):
         c.rollback()
 
 
-def yaristir(db, istekler, ters, sorgu, deger):
-    """İki isteği verilen sırayla kilide sokar, birlikte bırakır; yanıtları istek sırasıyla döner."""
+def yaristir(db, istekler, ters, sorgu, deger, sirali=True):
+    """İki isteği verilen sırayla kilide sokar ve birlikte bırakır; (kazanan, kaybedenin sayfası) döner."""
     sira = [1, 0] if ters else [0, 1]
     with ThreadPoolExecutor(2) as havuz:
         with _kilit(sorgu, deger):
@@ -49,9 +49,11 @@ def yaristir(db, istekler, ters, sorgu, deger):
                 isler[i] = havuz.submit(istekler[i])
                 _bekleyen(db, n)
         yanit = [isler[i].result(timeout=15) for i in (0, 1)]
-    once, sonra = yanit[sira[0]], yanit[sira[1]]
-    assert (once.status_code, sonra.status_code) == (302, 422), sonra.text
-    return sira[0], sonra.text
+    assert sorted(y.status_code for y in yanit) == [302, 422]
+    kazanan = [y.status_code for y in yanit].index(302)
+    if sirali:
+        assert kazanan == sira[0]  # satır kilidi geliş sırasını korur
+    return kazanan, yanit[1 - kazanan].text
 
 
 def talepte(db, no, istekler, ters):
@@ -129,7 +131,7 @@ def test_TC_E05_ayni_seri_numarasi(kisi, db, ters):
     kazanan, ileti = yaristir(
         db, [lambda: a.post("/talepler/yeni", **form), lambda: b.post("/talepler/yeni", **form)], ters,
         "INSERT INTO device (customer_id, device_type, brand, model, serial_no) VALUES (%s, 'x', 'x', 'x', %s)",
-        (MUSTERI, seri))
+        (MUSTERI, seri), sirali=False)  # benzersizlik denetiminde PostgreSQL sıra garantisi vermez
     kayit = db.execute("""SELECT d.customer_id, count(r.request_id) AS talep FROM device d
                             LEFT JOIN service_request r USING (device_id)
                            WHERE d.serial_no = %s GROUP BY d.device_id""", (seri,)).fetchall()
