@@ -1,14 +1,15 @@
 # Video metni (en çok 3 dakika)
 
-Hazırlık: `uygulama` klasöründe `.venv\Scripts\python kur.py --sifirla` ile örnek veriye dönün, uygulamayı açın. Tarayıcıda iki pencere hazırlayın: normal pencerede servis görevlisi (selin.aydin), gizli pencerede teknisyen (elif.demir). Şifreyi önceden girin; kayıtta görünmesin.
+**Hazırlık:** `uygulama` klasöründe `.venv\Scripts\python kur.py --sifirla` ile örnek veriye dönün. Masaüstündeki **Teknik Servis** kısayolunu açıp servis görevlisi (selin.aydin@servis.example) olarak girin. Demo şifresi `uygulama/ayar.py` dosyasında; giriş ekranında noktalı görünür.
 
 | Süre | Ekran | Söylenecek |
 |---|---|---|
-| 0:00–0:20 | Talepler (görevli) | "Ben Alpay Erduran, 230706002. Teknik servis takip sistemim. Vizede tasarladığım sistem finalde çalışan bir uygulama oldu: talep açılıyor, teknisyene atanıyor, teklif veriliyor, onarılıp teslim ediliyor." |
-| 0:20–0:50 | Gecikmeler | "Yeni modülüm gecikme uyarısı. Onarım, teklifteki tahmini günü aşınca ya da teklif üç günden uzun karar bekleyince uyarı çıkıyor. Şu an üç gecikme var." |
-| 0:50–1:20 | Talep 4'ü açın | "**TC-F01**, normal durum. Tahmin iki gündü, son tarih 4 Aralık. Beklenen sonuç uyarının burada da görünmesiydi, görünüyor. Test geçti." |
-| 1:20–1:50 | Teknisyen penceresi, talep 4, "Onarımı tamamla"; sonra görevlide Gecikmeler'i yenileyin | "**TC-F04**, entegrasyon testi. Teknisyen onarımı bitiriyor. Görevlinin listesinde sayı üçten ikiye indi, uyarı kalktı." |
-| 1:50–2:20 | Teknisyen, talep 6, tutar 0, "Teklifi gönder" | "**TC-R02**, mevcut işlevin negatif testi. Sıfır liralık teklif reddediliyor. Bu test modülden önce de sonra da geçti, yani regresyon yok." |
-| 2:20–2:50 | `final/test_sonuclari.md` veya rapor, hata tablosu | "15 test case'in hepsi son durumda geçti. Statik inceleme ve testler üç gerçek hata buldu; Jira'ya kaydettim, düzelttim ve yeniden test ettim. Eş zamanlı kullanım ise test edilmedi." |
+| 0:00–0:25 | Talepler | "Ben Alpay Erduran, 230706002. Vizede tasarladığım teknik servis sistemi finalde çalışan bir masaüstü uygulaması oldu. Talep açılıyor, teknisyene atanıyor, teklif veriliyor, onarılıp teslim ediliyor." |
+| 0:25–0:50 | Gecikmeler | "Yeni modülüm gecikme uyarısı. Onarım, teklifteki tahmini günü aşınca ya da teklif üç günden uzun karar bekleyince uyarı çıkıyor. Şu an üç gecikme var." |
+| 0:50–1:15 | Talep 4 | "**TC-F01**, normal durum. Tahmin iki gündü, son tarih 4 Aralık. Beklenen sonuç uyarının burada da görünmesi. Gerçek sonuç aynı, test geçti." |
+| 1:15–1:30 | Çıkış; teknisyen elif.demir@servis.example ile giriş | "Teknisyen olarak giriyorum. Yalnızca kendi iki gecikmesini görüyor." |
+| 1:30–1:55 | Talep 6: tutar 0, gün 2, açıklama; "Teklifi gönder" | "**TC-R02**, mevcut işlevin negatif testi. Beklenen sonuç sıfır liranın reddedilmesi. Reddedildi. Modülden önce de sonra da geçti, bu işlevde regresyon yok." |
+| 1:55–2:20 | Talep 4: "Onarımı tamamla" | "**TC-F04**, entegrasyon testi. Beklenen sonuç, onarım bitince uyarının kalkması. Uyarı kalktı, sayaç ikiden bire indi." |
+| 2:20–2:50 | Rapordaki hata ve sonuç tablosu | "21 test case'in hepsi son durumda geçti. İnceleme ve testler üç gerçek hata buldu; Jira'ya kaydettim, düzeltip yeniden test ettim. Eş zamanlı kullanım test edilmedi, sistem hatasızdır demiyorum." |
 
-YouTube'a **Liste dışı (Unlisted)** olarak yükleyin ve linki gizli pencerede açıp deneyin.
+YouTube'a **Liste dışı (Unlisted)** yükleyin ve linki gizli pencerede açıp deneyin.

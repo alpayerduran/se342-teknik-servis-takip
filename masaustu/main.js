@@ -36,8 +36,8 @@ async function sunucuyuBaslat() {
   // Veritabanı yoksa kurar; varsa veriye dokunmaz, yalnızca eksik modülü ekler.
   const kurulum = calistir('kur.py');
   if (await kurulum.bitti !== 0) {
-    throw new Error("Veritabanı açılamadı. PostgreSQL'in çalıştığını ve şifrenin tanımlı olduğunu kontrol edin.\n\n"
-      + kurulum.cikti.trim().split('\n').pop());
+    console.error(kurulum.cikti);
+    throw new Error("Veritabanı açılamadı. PostgreSQL'in çalıştığını ve şifresinin tanımlı olduğunu kontrol edin.");
   }
   const port = await bosPort();
   const p = sunucu = calistir('uygulama.py', { PORT: String(port) });
@@ -51,7 +51,8 @@ async function sunucuyuBaslat() {
     if (yanit?.ok) { adres = `http://127.0.0.1:${port}`; return; }
     await new Promise((r) => setTimeout(r, 150));
   }
-  throw new Error('Uygulama sunucusu başlamadı.\n\n' + p.cikti.trim().split('\n').pop());
+  console.error(p.cikti);
+  throw new Error('Uygulama sunucusu başlamadı. Ayrıntı için uygulamayı terminalden npm start ile açın.');
 }
 
 const sunucuyuDurdur = () => { const p = sunucu; sunucu = adres = null; p?.kill(); };

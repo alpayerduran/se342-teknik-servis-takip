@@ -13,6 +13,8 @@ Windows 11, Python 3.11.9, Flask 3.1, PostgreSQL 18, pytest 8.4.2. Her test dosy
 | 2. Modülün ilk çalıştırması | 13:08 | `7d84b8b` | 12 geçti, 3 kaldı | `2_modul_ilk_calistirma/` |
 | 3. Modül sonrası | 13:10 | `8c08761` | 114 geçti, 0 kaldı (99 eski + 15 yeni) | `3_modul_sonrasi/` |
 | 4. Tarayıcıda elle | 13:12 | `8c08761` | 11 ekran görüntüsü | `ekran/` |
+| 5. Masaüstü uygulaması, uçtan uca | 13:37 | Electron 45.8.2 | 35 kontrol geçti, 0 kaldı | `5_masaustu/` |
+| 6. Masaüstünden sonra bütün testler | 13:33 | `2adb947` | 114 geçti, 0 kaldı | `6_son_kontrol/` |
 
 1 ve 3 numaralı çalıştırmalardaki eski test dosyaları, `schema.sql` ve `seed.sql` aynıdır (SHA-256 özetleri `ortam.txt` dosyalarında).
 
@@ -35,6 +37,12 @@ Windows 11, Python 3.11.9, Flask 3.1, PostgreSQL 18, pytest 8.4.2. Her test dosy
 | TC-R04 | FR-10, BR-14 | Sınır, regresyon | 4. sürüm reddedilir | Önce PASS, sonra PASS: sürüm 2 ve 3 kabul, 4 ret | PASS | `1_…` ve `3_…/test_takip.txt` | – |
 | TC-R05 | FR-08 | Uç durum, regresyon | Boş liste iletisi, hata yok | Önce PASS, sonra PASS: "Burak Şahin üzerinde açık iş yok." | PASS | `ekran/TC-R05_*.jpg`, `1_…` ve `3_…/test_takip.txt` | – |
 | TC-R06 | Giriş | Negatif, regresyon | Giriş reddedilir (401) | Önce PASS, sonra PASS: "E-posta veya şifre hatalı.", 401 | PASS | `ekran/TC-R06_*.jpg`, `1_…` ve `3_…/test_giris_yetki.txt` | – |
+| TC-D01 | NFR-04 | Normal | Kendi penceresinde açılır, yanlış şifre reddedilir | Giriş ekranı açıldı; yanlış şifrede "E-posta veya şifre hatalı.", doğru şifreyle girildi | PASS | `5_masaustu/TC-D01_*.jpg`, `5_masaustu/uctan_uca.txt` | – |
+| TC-D02 | FR-01…FR-13, NFR-04 | Sistem, uçtan uca | Akış `DELIVERED`, ikinci talep `CLOSED_REJECTED`; 0 TL ret; bütün ekranlar açılır | Bütün adımlar tamamlandı; 0 TL reddedildi; 7 durum geçmişi kaydı; raporlar açıldı | PASS | `5_masaustu/TC-D02_*.jpg`, `5_masaustu/uctan_uca.txt` | – |
+| TC-D03 | FR-14, FR-15, BR-16 | Sistem | Sayaç 3 → 2 → 1 → 0; müşteri göremez | Sayaç 3, 2, 1, 0; müşteri "yetkiniz yok" gördü | PASS | `5_masaustu/TC-D03_*.jpg`, `5_masaustu/uctan_uca.txt` | – |
+| TC-D04 | NFR-04 | Negatif | Anlaşılır hata ve "Yeniden dene"; pencere çökmez | "Uygulama açılamadı" ekranı çıktı; "Yeniden dene" çalıştı | PASS | `5_masaustu/TC-D04_*.jpg`, `5_masaustu/uctan_uca.txt` | – |
+| TC-D05 | NFR-04 | Uç durum | Sunucu kapanır, veri durur, yeniden giriş istenir | Üçü de gerçekleşti | PASS | `5_masaustu/uctan_uca.txt` | – |
+| TC-D06 | NFR-04 | Negatif (güvenlik) | Dış site ve yeni pencere engellenir; Node.js erişimi yok | Üçü de doğrulandı | PASS | `5_masaustu/uctan_uca.txt` | – |
 
 TC-F01'in elle yapılan adımında örnek verideki talep 4 kullanıldı (tahmini 2 gün, son tarih 04.12.2026); bu yüzden gecikme 3 değil 25 gündür. TC-R01, TC-R03 ve TC-R04 yalnızca otomatik çalıştırıldı.
 
@@ -56,16 +64,17 @@ TC-F05 ilk çalıştırmada kaldı. Uygulama doğru sonucu gösteriyordu; test b
 
 | | Toplam | PASS | FAIL | BLOCKED |
 |---|:--:|:--:|:--:|:--:|
-| Test case (son durum) | 15 | 15 | 0 | 0 |
-| – ilk çalıştırma | 15 | 14 | 1 (TC-F05, test betiği) | 0 |
+| Test case (son durum) | 21 | 21 | 0 | 0 |
+| – ilk çalıştırma | 21 | 20 | 1 (TC-F05, test betiği) | 0 |
 | Otomatik test (son durum) | 114 | 114 | 0 | 0 |
 
-**Karşılanan gereksinimler:** FR-14 ve FR-15'in bütün kabul kriterleri, BR-15, BR-16 ve FR-08 ile yeni uyarı için NFR-02. Mevcut işlevlerde modül öncesi geçen 99 testin 99'u modülden sonra da geçti; bu testlerin kapsadığı işlevlerde regresyon görülmedi.
+**Karşılanan gereksinimler:** FR-01…FR-13 masaüstü uygulamasında uçtan uca çalıştırıldı (TC-D02). FR-14 ve FR-15'in bütün kabul kriterleri, BR-15, BR-16, NFR-04 ve FR-08 ile yeni uyarı için NFR-02. Mevcut işlevlerde modül öncesi geçen 99 testin 99'u modülden sonra da geçti; bu testlerin kapsadığı işlevlerde regresyon görülmedi.
 
 **Kapsamın sınırları:**
 
 - Aynı anda birden çok kullanıcının aynı talebi değiştirmesi ve yük altında çalışma denenmedi.
 - Performans tek kullanıcıyla, geliştirme bilgisayarında ölçüldü.
+- Masaüstü sürümü yalnızca Windows 11'de denendi. Kurulum paketi (setup.exe) yoktur; Python ve PostgreSQL kurulu olmalıdır.
 - Tarayıcı testleri yalnızca Chromium tabanlı tarayıcıda yapıldı; ekran okuyucuyla erişilebilirlik denenmedi.
 - Gecikme gerçek zaman beklenerek değil, kayıtların tarihi geriye alınarak veya hesaplama zamanı parametreyle verilerek sınandı.
 

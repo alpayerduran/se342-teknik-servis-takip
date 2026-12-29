@@ -16,7 +16,7 @@
 | 0.1 | 09.12.2026 | İlk taslak | |
 | 1.0 | 09.12.2026 | Statik inceleme bulgularına göre düzeltildi | |
 | 1.1 | 09.12.2026 | FR-09…FR-13 eklendi (yeniden atama, teklif revizyonu, bildirim, ödeme, yönetici raporları); BR-12…BR-14, V-10, V-11, Q-06, Q-07 eklendi; V-02, V-03, BR-02, BR-04, BR-08 ve kapsam güncellendi; sequence diyagramına FR-09…FR-11 adımları eklendi (mesaj 01–50); v1.1 statik incelemesi (B-07: TRUNCATE koruması) | |
-| 1.2 | 29.12.2026 | Final: gecikme uyarısı modülü (FR-14, FR-15, BR-15, BR-16, UC-18); web uygulaması ve giriş kapsama alındı; ERD'ye `user_credential` eklendi; NFR-02, V-05, V-11, Q-02 ve izlenebilirlik matrisi güncellendi | Alpay Erduran |
+| 1.2 | 29.12.2026 | Final: gecikme uyarısı modülü (FR-14, FR-15, BR-15, BR-16, UC-18); web uygulaması ve giriş kapsama alındı; ERD'ye `user_credential` eklendi; masaüstü sürümü (NFR-04); NFR-02, V-05, V-11, Q-02 ve izlenebilirlik matrisi güncellendi | Alpay Erduran |
 
 ---
 
@@ -523,6 +523,15 @@ Tüm kullanıcılar tek bir kullanıcı tablosunda (`app_user`) rol alanıyla tu
 **İlgili:** FR-07, BR-10
 **Doğrulama:** SQL kontrol sorgusu + ERD statik incelemesi
 
+### NFR-04 · Masaüstünde çalışma *(ISO/IEC 25010: Taşınabilirlik – Kurulabilirlik)*
+**Öncelik:** Should · **Jira:** SVATMP-153
+
+**Gereksinim:** Uygulama Windows'ta kendi penceresinde açılmalı; sunucuyu kendisi başlatıp kapatmalı ve web sürümüyle aynı kuralları uygulamalıdır.
+
+**Ölçüt:** Pencere kapanınca sunucu süreci kalmamalı ve veri korunmalıdır. Veritabanına ulaşılamazsa pencere çökmeden Türkçe bir hata iletisi ve "Yeniden dene" göstermelidir. Pencere dış sitelere gidememelidir.
+
+**Doğrulama:** `masaustu/test/uctan_uca.js` (TC-D01…TC-D06)
+
 ---
 
 ## 6. Kapsam
@@ -538,6 +547,7 @@ Tüm kullanıcılar tek bir kullanıcı tablosunda (`app_user`) rol alanıyla tu
 **Kapsam içinde (final):**
 - FR-01…FR-13'ün web uygulaması, e-posta ve şifreyle giriş, rol bazlı yetki (`uygulama/`)
 - Yeni modül: gecikme uyarısı (FR-14, FR-15)
+- Masaüstü uygulaması (NFR-04, `masaustu/`)
 - Statik inceleme, dinamik testler ve regresyon (`final/`)
 
 **Kapsam dışında:**
@@ -600,6 +610,7 @@ Tüm kullanıcılar tek bir kullanıcı tablosunda (`app_user`) rol alanıyla tu
 | NFR-01 | BR-02, BR-03, BR-04, BR-05, BR-06, BR-08, BR-09 | SVATMP-19 | – | – | Tüm CHECK / FK / trigger | negatif test betiği | TC-N1-01…12 (geçersiz veri), TC-BR-01…07 (iş kuralları), TC-N1-S2-01…05 (geçerli işlemlerin kabulü) |
 | NFR-02 | – | SVATMP-20 | – | – | indeksler | `tests/performance_test.sql` (`EXPLAIN ANALYZE`, süre ölçümü) | TC-N2-01…02 |
 | NFR-03 | BR-10 | SVATMP-21 | UC-08, UC-11 | – | `status_history` NOT NULL + trigger'lar | kontrol sorgusu + negatif testler | TC-N3-01…06 |
+| NFR-04 | – | SVATMP-153 | – | – | – | – | TC-D01…06 |
 
 ## 10. Tasarım belgeleri
 
