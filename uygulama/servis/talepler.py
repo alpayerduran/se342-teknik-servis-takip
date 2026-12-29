@@ -5,7 +5,7 @@ import psycopg
 from flask import (Blueprint, abort, current_app, flash, g, redirect,
                    render_template, request, url_for)
 
-from . import islemler
+from . import gecikme, islemler
 from .db import baglanti
 from .giris import rol_gerekli
 from .islemler import IslemHatasi
@@ -114,7 +114,7 @@ def _detay(talep_id, form=None, kod=200):
                       AND r.status NOT IN ('DELIVERED', 'CLOSED_REJECTED')
                 WHERE u.role = 'TECHNICIAN'
                 GROUP BY u.user_id ORDER BY acik_is, u.full_name""").fetchall()
-    return render_template("detay.html", t=t, teklifler=teklifler, odeme=odeme, gecmis=gecmis,
+    return render_template("detay.html", t=t, teklifler=teklifler, odeme=odeme, gecmis=gecmis, uyari=gecikme.talebin_uyarisi(talep_id),
                            devirler=devirler, en_fazla_surum=islemler.EN_FAZLA_SURUM,
                            teknisyenler=teknisyenler, form=form or {},
                            simdi=datetime.datetime.now().strftime("%Y-%m-%dT%H:%M")), kod

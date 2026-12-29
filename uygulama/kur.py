@@ -19,6 +19,7 @@ SQL_DOSYALARI = [
     KLASOR.parent / "veritabani" / "schema.sql",
     KLASOR.parent / "veritabani" / "seed.sql",
     KLASOR / "sql" / "01_giris.sql",
+    KLASOR / "sql" / "02_gecikme.sql",
 ]
 
 

@@ -15,6 +15,9 @@
   <span class="durum {{ t.status }}">{{ DURUMLAR[t.status] }}</span>
 </div>
 
+{% if uyari %}
+<p class="ileti uyari" role="status"><strong>{{ GECIKME_TURLERI[uyari.tur] }}.</strong> Son tarih {{ uyari.son_tarih|tarih }}, gecikme {{ uyari.gecikme|sure }}.</p>
+{% endif %}
 {% set adimlar = ANA_AKIS[:4] + ["CLOSED_REJECTED"] if t.status == "CLOSED_REJECTED" else ANA_AKIS %}
 {% set sira = adimlar.index(t.status) %}
 <ol class="adimlar">

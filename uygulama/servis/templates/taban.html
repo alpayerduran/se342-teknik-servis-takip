@@ -15,6 +15,7 @@
     <a href="{{ url_for('talepler.liste') }}" {% if yer == "talepler.liste" %}aria-current="page"{% endif %}>Talepler</a>
     {% if g.kullanici.role in ("SERVICE_AGENT", "MANAGER") %}<a href="{{ url_for('takip.liste') }}" {% if yer == "takip.liste" %}aria-current="page"{% endif %}>İş takibi</a>{% endif %}
     {% if g.kullanici.role == "MANAGER" %}<a href="{{ url_for('takip.raporlar') }}" {% if yer == "takip.raporlar" %}aria-current="page"{% endif %}>Raporlar</a>{% endif %}
+    {% if g.kullanici.role in GECIKME_GOREBILEN %}{% set geciken = gecikme_sayisi() %}<a href="{{ url_for('gecikme.liste') }}" {% if yer == "gecikme.liste" %}aria-current="page"{% endif %}>Gecikmeler{% if geciken %} <span class="adet">{{ geciken }}<span class="gizli"> geciken iş</span></span>{% endif %}</a>{% endif %}
     <a href="{{ url_for('takip.bildirimler') }}" {% if yer == "takip.bildirimler" %}aria-current="page"{% endif %}>Bildirimler{% if g.kullanici.okunmamis %} <span class="adet">{{ g.kullanici.okunmamis }}<span class="gizli"> okunmamış</span></span>{% endif %}</a>
   </nav>
   <div class="kisi">

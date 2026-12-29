@@ -6,7 +6,7 @@ import psycopg
 from flask import Flask, render_template
 
 import ayar
-from . import db, giris, sabitler, takip, talepler
+from . import db, gecikme, giris, sabitler, takip, talepler
 
 
 def _gizli_anahtar(klasor):
@@ -31,7 +31,9 @@ def create_app(test_ayari=None):
     app.register_blueprint(giris.bp)
     app.register_blueprint(talepler.bp)
     app.register_blueprint(takip.bp)
+    app.register_blueprint(gecikme.bp)
     sabitler.init_app(app)
+    gecikme.init_app(app)
 
     def hata(kod, baslik, metin):
         return lambda e: (render_template("hata.html", baslik=baslik, metin=metin), kod)
