@@ -1,0 +1,58 @@
+# Final – yeni modül gereksinimleri ve test tasarımı
+
+**Alpay Erduran · 230706002** · SE 342 Final · 29.12.2026
+Bu belge modülün kodu yazılmadan ve testler çalıştırılmadan önce hazırlandı. Gerçek sonuçlar `test_sonuclari.md` dosyasındadır.
+
+## 1. Yeni modül: Gecikme uyarısı (Seçenek 3 – Kurallı uyarı)
+
+### FR-14 · Onarım gecikmesi uyarısı
+Sistem, `IN_REPAIR` durumundaki bir talepte onarım başlangıcından itibaren kabul edilen teklifteki tahmini gün sayısı (`quote.estimated_days`) aşıldığında uyarı göstermelidir.
+
+| Kabul kriteri | Beklenen |
+|---|---|
+| K1 | Şimdi > onarım başlangıcı + tahmini gün ise uyarı görünür; talep, müşteri, teknisyen, son tarih ve gecikme gösterilir |
+| K2 | Şimdi ≤ onarım başlangıcı + tahmini gün ise uyarı görünmez (tam son tarihte henüz gecikme yoktur) |
+| K3 | Onarım tamamlanınca (`REPAIRED`) uyarı kalkar |
+
+### FR-15 · Karar bekleyen teklif uyarısı
+Sistem, müşteri kararı bekleyen (`PENDING`) bir teklif verilişinden itibaren 3 günü aştığında uyarı göstermelidir.
+
+| Kabul kriteri | Beklenen |
+|---|---|
+| K1 | Şimdi > teklif zamanı + 3 gün ise uyarı görünür; tam 3 günde görünmez |
+| K2 | Müşteri karar verince uyarı kalkar |
+| K3 | Teklif revize edilince süre yeni sürümün verilişinden yeniden başlar |
+
+**BR-15:** Uyarı saklanmaz; her görüntülemede güncel veriden hesaplanır. Geciken iş yoksa sayı 0'dır ve "geciken iş yok" yazılır.
+**BR-16:** Görevli ve yönetici tüm uyarıları, teknisyen yalnızca kendisine atanmış taleplerinkini görür; müşteri uyarıları görmez.
+
+## 2. Test case'ler
+
+Ortak ön koşul: `schema.sql` + `seed.sql` + `uygulama/sql/*.sql` ile sıfırdan kurulan veritabanı. Teknisyen 3 = Mert Kaya, 4 = Elif Demir; müşteri 6 = Ayşe Yılmaz.
+
+### Yeni modül
+
+| Test ID | Gereksinim | Tür | Ön koşul ve test verisi | Adımlar | Beklenen sonuç |
+|---|---|---|---|---|---|
+| TC-F01 | FR-14 K1 | Normal | Onarımı 5 gün önce başlamış, tahmini 2 gün olan talep | Görevli Gecikmeler sayfasını ve talebi açar | Talep listede "3 gün" gecikmeyle görünür; talep sayfasında uyarı vardır |
+| TC-F02 | FR-14 K2 | Sınır değer | Tahmini 2 gün; zaman = son tarih − 1 sn, son tarih, son tarih + 1 sn | Uyarı üç zaman için hesaplanır | Yok, yok, var |
+| TC-F03 | FR-15 K1 | Sınır değer | Bekleyen teklif; zaman = 3 gün − 1 sn, tam 3 gün, 3 gün + 1 sn | Uyarı üç zaman için hesaplanır | Yok, yok, var |
+| TC-F04 | FR-14 K3, BR-15 | Entegrasyon | TC-F01'deki geciken talep | Teknisyen "Onarımı tamamla"ya basar; görevli sayfayı yeniler | Uyarı ve sayaçtaki 1 kalkar; durum `REPAIRED` |
+| TC-F05 | FR-15 K2 | Entegrasyon | 4 gündür bekleyen teklif | Müşteri teklifi kabul eder; görevli sayfayı yeniler | Teklif uyarısı kalkar; onarım yeni başladığı için onarım uyarısı da yoktur |
+| TC-F06 | FR-15 K3 | Entegrasyon | 4 gündür bekleyen teklif | Teknisyen teklifi revize eder | Uyarı kalkar; yeni sürüm 3 günü aşınca yeniden çıkar |
+| TC-F07 | BR-15 | Uç durum (boş) | Hiçbir talep gecikmemiş | Görevli Gecikmeler sayfasını açar | "Geciken iş yok", sayı 0, menüde sayaç yok; hata yok |
+| TC-F08 | BR-16 | Negatif (yetki) | Teknisyen 3'ün geciken işi | Müşteri sayfayı açmayı dener; teknisyen 3 ve 4 sayfayı açar | Müşteri 403 alır, kendi talebinde uyarı görmez; teknisyen 3 görür, 4 görmez |
+| TC-F09 | FR-14, FR-15, NFR-02 | Performans | 10.000 talep, 50 teknisyen | Uyarı sorgusu ve iş takibi sorguları 5'er kez çalıştırılır | Her çalışma 1 saniyenin altında |
+
+### Mevcut işlevler (regresyon)
+
+Bu testlerin modül öncesi sonuçları `uygulama/kanit/1_modul_oncesi` klasöründedir (29.12.2026, 13:03). Modülden sonra aynı testler aynı kurulumla tekrarlanır.
+
+| Test ID | Gereksinim | Tür | Ön koşul ve test verisi | Adımlar | Beklenen sonuç |
+|---|---|---|---|---|---|
+| TC-R01 | FR-01…FR-07, FR-12 | Entegrasyon, regresyon | Yeni cihaz; tutar 1250,50 TL; 3 gün; kart | Talep aç → ata → incele → teklif → kabul → onar → öde → teslim | Durum `DELIVERED`; 7 geçmiş kaydı doğru kişilerle; ödeme 1250,50 TL |
+| TC-R02 | FR-03, BR-04 | Negatif, sınır, regresyon | Tutar 0 ve −50 | Teknisyen teklif göndermeye çalışır | Reddedilir (422); teklif oluşmaz; durum `IN_INSPECTION` kalır |
+| TC-R03 | FR-12, BR-13 | Negatif, regresyon | Onarılmış, ödemesi alınmamış talep | Görevli teslim etmeye çalışır | Reddedilir ("Ödeme alınmadan"); durum `REPAIRED` kalır |
+| TC-R04 | FR-10, BR-14 | Sınır, regresyon | Teklif sürüm 1 | Üç kez revize edilmeye çalışılır | Sürüm 2 ve 3 kabul, 4. sürüm reddedilir |
+| TC-R05 | FR-08 | Uç durum, regresyon | Teknisyen 5'in açık işi yok | Görevli teknisyen 5'i süzer | Boş liste iletisi; hata yok |
+| TC-R06 | Giriş | Negatif, regresyon | Yanlış şifre; `' OR 1=1 --` | Giriş denenir | Reddedilir (401); oturum açılmaz |
